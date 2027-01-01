@@ -45,7 +45,7 @@ dialog h2{font:900 20px PXL;color:var(--mint);margin:0 15px 14px 0}
 dialog strong{color:#dc7f57}
 dialog p{margin:10px 0}
 dialog label{display:grid;grid-template-columns:110px 1fr 52px;align-items:center;gap:5px;margin:12px 0}
-dialog button:not(#close),dialog select{padding:9px 13px;background:#2d3237;border:1px solid #54565a;margin:5px 5px 0 0;font-weight:bold;border-radius:7px}
+dialog button:not(#close):not(.routeEditor *),dialog select{padding:9px 13px;background:#2d3237;border:1px solid #54565a;margin:5px 5px 0 0;font-weight:bold;border-radius:7px}
 dialog button.active{background:#da6b48!important;color:#101013}
 dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-height:45vh;overflow:auto;user-select:text}
 input{min-width:0;accent-color:#d25f3e}
@@ -123,11 +123,6 @@ dialog small{font-size:12px;color:#c0bfaf}
 #rack .gridInfo,#rack .percent,#rack .blendValue,#rack .recallTag{background:#060809;box-shadow:inset 0 3px 3px #000,0 2px 1px #ffffff24;font:900 23px monospace;letter-spacing:1px;border-radius:7px}
 #rack .percent{font-size:29px}
 #rack .mixPlate{background:linear-gradient(92deg,#222932,#10141b 70%);box-shadow:inset 0 2px 0 #fff3,inset 2px 0 2px #0007}
-#rack .mixReadout{touch-action:none;cursor:ns-resize;background:linear-gradient(90deg,transparent 44%,#050606 44% 56%,transparent 56%),repeating-linear-gradient(#777e83 0px 2px,transparent 2px 17.4px) center 45px / 60% 350px no-repeat,#0b0e12;border-radius:13px;box-shadow:0 2px #fff2,inset 0 4px 5px #000}
-#rack .mixReadout:before,#rack .mixReadout:after{font:900 26px PXL;position:absolute;left:9px;top:11px;color:#dc8158}
-#rack .mixReadout:before{content:'A'}
-#rack .mixReadout:after{content:'B';top:auto;bottom:11px;color:#79d7bf}
-#rack .mixReadout i{width:93px;height:53px;position:absolute;translate:0 -50%;background:linear-gradient(#df9c61,#d86534 14%,#2d2925 15%,#080909 44%,#fff5ce 45% 54%,#121517 55%,#363833 83%,#5aab90 84%,#8ee6ce);box-shadow:0 0 0 4px #030607,0 11px 9px #0009;border-radius:7px}
 #rack .sceneRail{background:linear-gradient(180deg,#1d2027,#101317);box-shadow:inset 0 5px var(--ink),0 0 0 5px #070a0d}
 #rack .sceneKey{font:900 32px PXL;box-shadow:inset 0 3px 2px #fff4,inset 0 -7px 0 #0005,0 5px 0 #0008}
 #rack .enginePlate{background:linear-gradient(110deg,color-mix(in srgb,var(--ink) 28%,#171c24),#19315a);box-shadow:inset 0 4px 2px #ffffff50,0 0 0 5px #090b10}
@@ -162,6 +157,53 @@ dialog small{font-size:12px;color:#c0bfaf}
 #rack .chassis{background:var(--graphic),#10131c;overflow:hidden}
 #rack .chassis:after{content:'';position:absolute;inset:5px;border-radius:10px;box-shadow:inset 0 0 12px #000b}
 #rack .chassis.active:after{box-shadow:inset 0 0 18px var(--h)}
+
+/* Center strip. Orange always gates deck A and mint always gates deck B. */
+#rack .router{display:grid;place-items:stretch;grid-template-columns:1fr;grid-template-rows:47px 26px 1fr repeat(3,41px);gap:4px;padding:1px 2px}
+.routeHead{display:grid;grid-template-columns:1fr 44px;gap:4px}
+.router button,.routeEditor button{font:900 20px Arial;touch-action:manipulation}
+.router button:not([data-step]){border:3px solid #060809;background:linear-gradient(#373d44,#191e26);border-radius:8px;box-shadow:inset 0 2px #fff3,inset 0 -3px #0005,0 1px #fff2}
+.router button:not([data-step]):hover,#rack .blendValue:hover{outline:2px solid #ffe7ae}
+#routeExpand svg{display:block;width:25px;margin:auto}
+#routePower{font:900 19px monospace}
+#routePower[aria-pressed=true],.routeEditor [data-act=power][aria-pressed=true]{color:#10231f;background:linear-gradient(#92dfc7,#60b59b)}
+#routeMode{color:#e8c1f4}
+#routeLink{color:#a7d6e8}
+#routeRandom{color:#ebc27a}
+.routeLabels,.router .routeRow{display:grid;grid-template-columns:1fr 38px 1fr;align-items:center;text-align:center}
+.routeLabels{font:900 23px/1 PXL;color:#ed9568}
+.routeLabels span{font:900 17px monospace;color:#949a9e}
+.routeLabels b:last-child{color:#80d2bc}
+.routeGrid{display:grid;background:#06080c;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.router .routeGrid{grid-template-rows:repeat(16,1fr);padding:3px 4px;box-shadow:0 1px #ffffff38,inset 0 3px 5px #000}
+.router .routeRow{padding:1px 0;min-height:0}
+.router .routeRow:nth-child(4n+5){border-top:3px solid #494b4e}
+.routeRow b{font:900 18px/1.1 monospace;color:#92999f;border-radius:4px;font-variant-numeric:tabular-nums}
+.routeRow:nth-child(4n+1) b{color:#f3e6ce}
+.router .routeRow button,.routeEditor .routeRow button[data-step]{margin:0;padding:0;position:relative;background:linear-gradient(#292f35,#14181d);height:100%;border-radius:5px;border:1px solid #393f43;box-shadow:inset 0 -2px #0007;touch-action:none}
+.routeRow button[data-side="0"]{--pad:#df8254;--dim:#875238}
+.routeRow button[data-side="1"]{--pad:#71cbb1;--dim:#396f64}
+.routeRow button span{pointer-events:none}
+.router .routeRow span{display:block;width:16px;height:4px;background:#050609;border-radius:2px;margin:auto;color:transparent;font-size:0}
+.routeRow button[data-step][aria-pressed=true]{background:linear-gradient(#fff3,transparent 60%),var(--pad);border-color:#fff3;color:#0b0d12;box-shadow:inset 0 -3px #0004}
+.bypass .routeRow button[data-step][aria-pressed=true]{background:var(--dim);color:#fff3d3}
+.routeRow button[aria-pressed=true] span{background:#12131499}
+.routeRow button[data-step]:hover{border-color:white;filter:brightness(1.2)}
+.routeRow.now b{color:#15110c;background:#ffe69a;box-shadow:0 0 9px #ffaa436b}
+.routeRow.now button[data-step][aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff6d8,0 0 8px var(--pad)}
+#rack .fade.linked i{background:linear-gradient(#dd8555 45%,#101317 45% 55%,#74c5aa 55%);opacity:.66}
+.routeEditor .routeGrid{padding:8px;gap:6px;grid-template-columns:repeat(8,1fr);margin:14px 0}
+.routeEditor .routeRow{display:grid;grid-template-rows:22px 40px 40px;gap:4px;text-align:center}
+.routeEditor .routeRow b{grid-row:1;align-self:center;font-size:14px}
+.routeEditor .routeRow button[data-step] span{font:900 15px PXL;background:transparent}
+.routeTools{display:flex;gap:5px;flex-wrap:wrap}
+.routeTools button[data-act]{flex:1 0 auto;margin:0;padding:10px 8px;font:800 13px Arial;border:1px solid #54565a;background:linear-gradient(#373d44,#191e26)}
+.routeEditor button[data-act=mode]{color:#e8c1f4}
+.routeEditor button[data-act=link]{color:#a7d6e8}
+.routeEditor button[data-act=random]{color:#ebc27a}
+.routeEditor button[data-act=play]{background:#e6895b;color:#171012}
+.routeEditor p{min-height:3em;font-size:14px}
+@media(max-width:440px){dialog:has(.routeEditor){padding:15px}.routeEditor .routeGrid{gap:3px;padding:5px}}
 </style>
 <body><main id="box"><section id="rack" aria-label="PXL LIFE percussion machine"></section></main>
 <div id="tip" role="status"></div>
@@ -908,10 +950,11 @@ document.documentElement.style.setProperty('--art','url("'+faceArt.src+'")')
 const nativeMode=false
 const storage=nativeMode?new Map():null
 const store={setItem:(k,v)=>nativeMode?storage.set(k,v):localStorage.setItem(k,v),getItem:k=>nativeMode?storage.get(k):localStorage.getItem(k)}
-// Both engines use identical controls. The sequencer and the mix bus are shared.
+// Both engines use identical controls. A two-bit mask selects A and/or B per step.
 const voiceKeys=['levels','tune','pan','gates','chance']
 const engineKeys=['kit','bend','tail','impact',...voiceKeys]
 const defaults={
+ routeOn:false,routeLink:true,routePoly:false,route:[1,1,1,2,1,1,2,2,2,2,1,2,1,2,2,1],
  bend:0,tail:.5,impact:.5,pan:[0,.03,.35,-.29,-.39,.18,.44,0],gates:Array(8).fill(.5),chance:Array(8).fill(1),
  kitB:2,bendB:-.15,tailB:.33,impactB:.80,
  levelsB:[.94,.76,.53,.78,.62,.86,.54,.91],tuneB:[-.16,.25,.46,-.25,.25,-.41,.33,-.25],
@@ -949,14 +992,14 @@ class Life {
   const alive=this.w.life_step(b,100,b+800,100,b+1600,100,b+2400,100,b+3200,4)
   return alive?Uint8Array.from(this.next):a.slice()
  }
- read(g,n,p){
+ read(g,n,p,morph=p.morph){
   this.current.set(g);this.random(93047+(n%p.length)*11993)
   this.params.set([n%16,p.life*1.52,p.beast,p.anchor?1:0])
   const b=this.b
   this.w.life_hits(b+800,100,b+3360,8,b+2400,8,b+3200,4)
-  return Array.from(this.vel,(v,i)=>p.mutes[i]||(p.solo?.some(Boolean)&&!p.solo[i])||(p.chance&&this.dice[80+i]>=voiceAt(p,i).chance)?0:v)
+  return Array.from(this.vel,(v,i)=>p.mutes[i]||(p.solo?.some(Boolean)&&!p.solo[i])||(p.chance&&this.dice[80+i]>=voiceAt(p,i,morph).chance)?0:v)
  }
- dual(a,b,left,right,s,n,p,division){
+ dual(a,b,left,right,s,n,p,division,routeStep=s%16){
   const evolve=s%division===0
   if(s===0)n=0
   else if(evolve&&(!p.freeze||!p.freezeB))n++
@@ -966,6 +1009,15 @@ class Life {
    return this.evolve(seed,board,n,p)
   }
   left=advance(a,left,p.freeze);right=advance(b,right,p.freezeB)
+  // Both grids keep evolving even when their triggers are gated off.
+  if(p.routeOn){
+   const step=p.route[routeStep%16],mask=p.routePoly?step:step===2?2:1
+   const va=mask&1?this.read(left,s,p,p.routeLink?0:p.morph):Array(8).fill(0)
+   const vb=mask&2?this.read(right,s,p,p.routeLink?1:p.morph):Array(8).fill(0)
+   // MIDI and unlinked voices use one hit per key. Linked audio keeps both kits.
+   const v=va.map((x,i)=>Math.max(x,vb[i]))
+   return {a:left,b:right,n,va,vb,v,linked:p.routeLink?mask:null}
+  }
   const va=this.read(left,s,p),vb=this.read(right,s,p)
   const v=va.map((x,i)=>x*(1-p.morph)+vb[i]*p.morph)
   return {a:left,b:right,n,va,vb,v}
@@ -1071,15 +1123,21 @@ class Rack {
    buf.copyToChannel(pcm,0);return buf
   })
  }
- play(v,t,p){
+ playStep({v,va,vb,linked},t,p){
+  if(linked==null)return this.play(v,t,p)
+  const level=linked===3?Math.SQRT1_2:1
+  if(linked&1)this.play(va,t,p,0,level)
+  if(linked&2)this.play(vb,t,p,1,level)
+ }
+ play(v,t,p,morph=p.morph,trim=1){
   const c=this.c
   v.forEach((speed,i)=>{
    if(!speed)return
-   const v=voiceAt(p,i)
-   for(const [k,weight] of [[p.kit,1-p.morph],[p.kitB,p.morph]]){
+   const v=voiceAt(p,i,morph)
+   for(const [k,weight] of [[p.kit,1-morph],[p.kitB,morph]]){
     if(!weight)continue
     this.kit(k)
-    const src=c.createBufferSource(), level=speed*v.level*weight, gain=this.gain(level), pan=c.createStereoPanner()
+    const src=c.createBufferSource(), level=speed*v.level*weight*trim, gain=this.gain(level), pan=c.createStereoPanner()
     pan.pan.value=v.pan;src.buffer=this.cache[k][i];src.playbackRate.value=v.rate
     const release=src.buffer.duration*v.release/v.rate
     gain.gain.setValueAtTime(level*v.attack,t)
@@ -1237,6 +1295,152 @@ function showFrames(id){
  return frames
 }
 
+// A and B run continuously. This strip selects which strikes get through.
+function routeMask(i){
+ const mask=p.route[i]
+ return p.routePoly?mask:mask===2?2:1
+}
+function mountRoute(){
+ const root=el('div','router',875,287,154,656)
+ root.setAttribute('role','group')
+ root.setAttribute('aria-label','A/B step sequencer')
+ root.innerHTML=`
+  <div class="routeHead"><button id="routePower" data-act="power"></button>
+  <button id="routeExpand" aria-label="Expand the A/B sequencer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 10V3h7M14 3h7v7M21 14v7h-7M10 21H3v-7"/></svg></button></div>
+  <div class="routeLabels"><b>A</b><span>16</span><b>B</b></div>
+  <div class="routeGrid"></div>
+  <button id="routeMode" data-act="mode"></button>
+  <button id="routeLink" data-act="link"></button>
+  <button id="routeRandom" data-act="random">RANDOM</button>`
+ const descriptions={
+  power:'A/B sequencer · off restores manual Morph',
+  mode:'Mono picks one side. Poly allows both or a rest.',
+  link:'Link switches kits with patterns. Seq only keeps the Morph sound.',
+  random:'Randomize only the 16 A/B steps'
+ }
+ function change(fn,enable=true){
+  checkpoint()
+  fn()
+  if(enable)p.routeOn=true
+  updateScenes();paint()
+ }
+ function randomize(){
+  // Alternate short runs, with a different answer in the last four steps.
+  const before=p.route.join('')
+  let side=Math.random()<.5?1:2
+  for(let i=0;i<16;i++){
+   if(Math.random()<(i%4===0?.73:.45))side=3-side
+   p.route[i]=side
+  }
+  if(p.route.every(v=>v===side))p.route[8]=3-side
+  if(p.routePoly){
+   p.route[Math.floor(Math.random()*4)*4]=3
+   p.route[Math.floor(Math.random()*4)*4+2]=3
+   p.route[Math.floor(Math.random()*4)*4+3]=0
+  }
+  if(p.route.join('')===before)p.route[15]=p.route[15]===1?2:1
+ }
+ const actions={
+  power:()=>change(()=>p.routeOn=!p.routeOn,false),
+  mode:()=>change(()=>p.routePoly=!p.routePoly),
+  link:()=>change(()=>p.routeLink=!p.routeLink),
+  random:()=>change(randomize),
+  flip:()=>change(()=>p.route.forEach((v,i)=>{const mask=routeMask(i);p.route[i]=mask===1?2:mask===2?1:mask})),
+  undo:()=>undo(),
+  play:()=>toggle()
+ }
+ function bind(view){
+  for(const button of view.querySelectorAll('[data-act]')){
+   const act=button.dataset.act
+   if(descriptions[act]&&view===root)hint(button,descriptions[act])
+   button.onclick=()=>actions[act]()
+  }
+  const grid=view.querySelector('.routeGrid')
+  grid.innerHTML=p.route.map((_,i)=>{
+   const pad=j=>`<button data-step="${i}" data-side="${j}" aria-label="Step ${i+1} ${deckId(j)}"><span>${deckId(j)}</span></button>`
+   return `<div class="routeRow">${pad(0)}<b>${String(i+1).padStart(2,'0')}</b>${pad(1)}</div>`
+  }).join('')
+  let stroke=null
+  function mark(btn){
+   const index=+btn.dataset.step,side=+btn.dataset.side
+   if(stroke.last===index&&stroke.side===side)return
+   // Interpolate fast vertical strokes within a lane, one undo per gesture.
+   const sameLane=stroke.side===side&&(view===root||(stroke.last>>3)===(index>>3))
+   const last=sameLane?stroke.last:index
+   const bit=1<<side
+   for(let i=Math.min(last,index);i<=Math.max(last,index);i++){
+    p.route[i]=!p.routePoly?bit:stroke.erase?p.route[i]&~bit:p.route[i]|bit
+   }
+   stroke.last=index;stroke.side=side
+   p.routeOn=true;updateScenes();paint()
+  }
+  grid.onpointerdown=e=>{
+   const btn=e.target.closest('button')
+   if(!btn||stroke||e.button!==0)return
+   e.preventDefault();grid.setPointerCapture(e.pointerId);checkpoint()
+   stroke={id:e.pointerId,erase:p.routePoly&&!!(p.route[btn.dataset.step]&(1<<btn.dataset.side))}
+   mark(btn)
+  }
+  grid.onpointermove=e=>{
+   if(stroke?.id!==e.pointerId)return
+   const btn=document.elementFromPoint(e.clientX,e.clientY)?.closest('button[data-step]')
+   if(btn&&grid.contains(btn))mark(btn)
+  }
+  grid.onlostpointercapture=()=>stroke=null
+  grid.onclick=e=>{
+   // Accessible clicks have no preceding pointer stroke.
+   const btn=e.target.closest('button')
+   if(!btn||e.detail)return
+   const i=+btn.dataset.step,bit=1<<btn.dataset.side
+   change(()=>p.route[i]=p.routePoly?p.route[i]^bit:bit)
+  }
+  const rows=[...grid.children],get=act=>view.querySelector('[data-act="'+act+'"]')
+  const power=get('power'),mode=get('mode'),link=get('link'),transport=get('play')
+  let previous='',cursor=-1
+  return ()=>{
+   const key=[+p.routeOn,+p.routePoly,+p.routeLink,...p.route].join('')
+   if(previous!==key){
+    previous=key
+    view.classList.toggle('bypass',!p.routeOn)
+    for(const [button,label,state] of [[power,p.routeOn?'SEQ ON':'SEQ OFF',p.routeOn],[mode,p.routePoly?'POLY':'MONO',p.routePoly],[link,p.routeLink?'SEQ + KIT':'SEQ ONLY',p.routeLink]]){
+     button.textContent=label;button.setAttribute('aria-pressed',String(state))
+    }
+    rows.forEach((row,i)=>{
+     row.firstChild.setAttribute('aria-pressed',String(!!(routeMask(i)&1)))
+     row.lastChild.setAttribute('aria-pressed',String(!!(routeMask(i)&2)))
+    })
+    if(view!==root){
+     view.querySelector('p').textContent=(p.routePoly?'Poly lets you layer A and B or turn both off for a rest. ':'Mono plays one side at a time. ')+(p.routeLink?'Each side plays its own kit and voice settings.':'Only the rhythm switches. Morph sets the sound for both sides.')
+    }
+   }
+   const next=p.routeOn?routeStep:-1
+   if(cursor!==next){
+    rows[cursor]?.classList.remove('now')
+    rows[next]?.classList.add('now')
+    cursor=next
+   }
+   if(transport){
+    const host=nativeMode&&hasHost
+    transport.disabled=!!host
+    const label=host?'DAW':running?'Pause':'Play'
+    if(transport.textContent!==label)transport.textContent=label
+   }
+  }
+ }
+ const redraw=bind(root)
+ let enlarged
+ root.querySelector('#routeExpand').onclick=()=>{
+  modal('A / B sequencer',`<section class="routeEditor">
+   <div class="routeTools"><button data-act="power"></button><button data-act="mode"></button><button data-act="link"></button></div>
+   <p></p><div class="routeGrid"></div>
+   <div class="routeTools"><button data-act="play">Play</button><button data-act="random">Random</button><button data-act="flip">Swap A/B</button><button data-act="undo">Undo</button></div>
+   </section>`)
+  enlarged=bind(body.querySelector('.routeEditor'));enlarged()
+  panel.addEventListener('close',()=>enlarged=null,{once:true})
+ }
+ return ()=>{redraw();if(panel.open)enlarged?.()}
+}
+
 const $=s=>document.querySelector(s), rack=$('#rack'),box=$('#box'),tip=$('#tip'), panel=$('#panel'), body=$('#body')
 const amber='#e1af41', mint='#76ceb9', peach='#dc7d51', pink='#dc9bb1', periwinkle='#acaddf'
 const patches={
@@ -1253,6 +1457,9 @@ const p={...structuredClone(defaults),life:.63,chaos:.19,gravity:.11,rate:1/3,dn
  levels:[1,.8,.69,.65,.52,.73,.6,.7],tune:Array(8).fill(0),mutes:Array(8).fill(false),fx:Array(9).fill(false),wet:Array(9).fill(.55)}
 let name=names[0],nameB=names[1],A=decode(name),B=decode(nameB),audio=null,running=false,gen=0,step=0,nextTime=0,timer=0,current=-1,volume=0,toast,undoStack=[],view='play',queue=[]
 let hits=Array(8).fill(0),hitsA=hits.slice(),hitsB=hits.slice(),liveA=A.slice(),liveB=B.slice(),displayA=A.slice(),display=B.slice(),shown=0,star=0
+// The selector always covers a full bar, including two passes of an 8-step loop.
+let routeStep=-1,nextRoute=0
+const deckWeight=j=>p.routeOn?1:j?p.morph:1-p.morph
 const divs=[1,2,4,8],division=()=>divs[Math.round(p.rate*3)]
 function el(tag,css,x,y,w,h,content=''){
  const e=document.createElement(tag);e.className=css
@@ -1362,7 +1569,7 @@ function restore(s){
 function undo(){if(undoStack.length)restore(undoStack.pop());else notice('Nothing to undo')}
 function refresh(){
  window.forceBoard?.();window.resetClock?.();updateScenes()
- queue=[];gen=shown=step=0;current=-1
+ queue=[];gen=shown=step=nextRoute=0;current=routeStep=-1
  displayA=A.slice();display=B.slice();liveA=A.slice();liveB=B.slice()
  hits.fill(0);hitsA.fill(0);hitsB.fill(0);paint();lights()
 }
@@ -1399,15 +1606,15 @@ function freeze(j){
  notice(deckId(j)+(p[k]?'  ·  Pattern held':'  ·  Evolution on'))
 }
 function tick(t){
- const r=engine.dual(A,B,liveA,liveB,step,gen,p,division())
+ const r=engine.dual(A,B,liveA,liveB,step,gen,p,division(),nextRoute)
  liveA=r.a;liveB=r.b;gen=r.n
- if(audio)audio.play(r.v,t??audio.c.currentTime,p)
- const frame={...r,t,s:step}
+ if(audio)audio.playStep(r,t??audio.c.currentTime,p)
+ const frame={...r,t,s:step,routeStep:nextRoute}
  if(t==null)showFrame(frame);else queue.push(frame)
- step=(step+1)%p.length
+ step=(step+1)%p.length;nextRoute=(nextRoute+1)%16
 }
 function showFrame(f){
- displayA=f.a;display=f.b;shown=f.n;current=f.s
+ displayA=f.a;display=f.b;shown=f.n;current=f.s;routeStep=f.routeStep??f.s%16
  hits=f.v;hitsA=f.va;hitsB=f.vb;paint();if(!running)lights()
 }
 function schedule(){
@@ -1456,6 +1663,7 @@ async function arm(){
  watchOutput(audio)
 }
 function stop(){
+ nextRoute=(routeStep+1)%16
  clearTimeout(timer);running=false;queue=[];audio?.stop();hits.fill(0);hitsA.fill(0);hitsB.fill(0);liveA=displayA.slice();liveB=display.slice();step=current<0?0:(current+1)%p.length;gen=shown;paint()
 }
 async function toggle(){
@@ -1468,14 +1676,14 @@ async function toggle(){
 }
 function midi(){
  let a=A,b=B,n=0
- const seq=Array.from({length:p.length},(_,s)=>{
-  const r=engine.dual(A,B,a,b,s,n,p,division());a=r.a;b=r.b;n=r.n;return r.v
+ const seq=Array.from({length:p.routeOn?Math.max(16,p.length):p.length},(_,i)=>{
+  const r=engine.dual(A,B,a,b,i%p.length,n,p,division(),i%16);a=r.a;b=r.b;n=r.n;return r.v
  })
  const data=writeMidi(seq,nativeMode&&hasHost?{...p,bpm:Number(bpm.textContent)}:p)
  if(nativeMode)return post({midi:[...data]})
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type:'audio/midi'}))
  link.download='PXL LIFE - '+name+' - '+p.bpm+' BPM.mid';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)
- notice('MIDI   ·   '+p.length+' steps / channel 10')
+ notice('MIDI   ·   '+seq.length+' steps / channel 10')
 }
 function modal(title,html){
  body.innerHTML='<h2>'+title+'</h2>'+html
@@ -1500,12 +1708,12 @@ function choose(j){
  },(j?nameB:name)===art.title))
 }
 function memoryMenu(){
- modal('Snapshot','<p>Save both patterns, sounds, Morph and the effects together. '+(nativeMode?'Stored with this plug-in instance.':'Stored in this browser.')+'</p>')
+ modal('Snapshot','<p>Save both patterns, the A/B sequence, sounds, Morph and effects together. '+(nativeMode?'Stored with this plug-in instance.':'Stored in this browser.')+'</p>')
  option('Save snapshot',()=>{try{store.setItem('pxl-life-1',JSON.stringify(snapshot()));panel.close();notice('Snapshot saved')}catch{notice('Storage unavailable')}})
  option('Recall',()=>{try{const s=JSON.parse(store.getItem('pxl-life-1'));if(!s)return notice('Save a snapshot first');checkpoint();restore(s);panel.close()}catch{notice('Snapshot unavailable')}})
 }
 function help(){
- modal('PXL LIFE','<p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>Morph</strong> blends the rhythms and the sound settings on each new hit. Use A ONLY or B ONLY to hear one deck. The middle button restores an even split.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports one loop of blended triggers.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.3.2</small><br>')
+ modal('PXL LIFE','<p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>A/B sequencer</strong> · Drag down the center strip to choose a deck for each sixteenth. It repeats every 16 steps. Mono plays one deck. Poly lets you turn on both decks or leave a rest. Random rewrites only this strip. Use the corner icon for larger pads.</p><p><strong>Seq + Kit</strong> uses each deck’s own sound. <strong>Seq Only</strong> switches rhythms while the lower Morph fader blends the sounds. Moving it unlinks the kits. Switch Seq off to blend both rhythms and sounds again. A Only, B Only and the numeric split restore manual mode.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports the selected drum hits, combining matching notes.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.4.0</small><br>')
  option('Credits & licenses',()=>{modal('Licenses','<pre></pre>');body.querySelector('pre').textContent=$('#notices').textContent})
 }
 function tempo(){
@@ -1638,34 +1846,28 @@ function sunBadge(){
 function catBadge(){
  return '<svg viewBox="0 0 140 136"><g stroke="#fff4cc" stroke-width="3"><path d="M110 20h18m-9-9v18M9 113h18m-9-10v20"/><ellipse cx="70" cy="68" rx="66" ry="17" fill="none" transform="rotate(-32 70 68)"/></g><path d="M28 66L31 22L57 39Q70 36 83 39L109 22L112 66Q123 110 70 111Q17 110 28 66Z" fill="#77d1b3" stroke="#11101c" stroke-width="4"/><path d="M36 32l14 11-13 9m66-20-14 11 13 9" fill="#df8ca2"/><path d="M21 71h16m78 0h-13M19 85l18-5m65 0 19 5M55 84q6 12 15 0q8 12 15 0" fill="none" stroke="#16121e" stroke-width="4"/><path d="M63 74h14l-7 8Z" fill="#16121e"/><g stroke="#14111b" stroke-width="9" stroke-linecap="round"><path d="M51 61v9m38-9v9"/></g></svg>'
 }
-// Shared morph strip, scene plate and actual engine section.
 plate(865,275,174,680,'mixPlate')
-el('div','legend',872,299,160,40,'MORPH')
-const mixReadout=el('div','mixReadout',882,359,140,438,'<i></i>')
-const halfway=key('50 / 50',881,838,142,76,'Equal blend of both decks',()=>setBlend(.5))
-halfway.style.setProperty('--h','#e7d4a6')
-const mixKeys=(e,vertical)=>{
- let t=p.morph
- if(e.key==='Home')t=0
- else if(e.key==='End')t=1
- else if(e.key.startsWith('Arrow'))t+=(e.key==='ArrowRight'||e.key===(vertical?'ArrowDown':'ArrowUp')?1:-1)*(e.shiftKey?.01:.05)
- else return
- e.preventDefault();if(!e.repeat)checkpoint();morph(t)
-}
-function bindMorph(e,vertical){
- hint(e,'Morph · blend patterns and sound settings')
+const paintRoute=mountRoute()
+function bindMorph(e){
+ hint(e,'Morph · manual blend, or mix the sounds with Seq Only')
  e.setAttribute('role','slider');e.tabIndex=0;e.setAttribute('aria-valuemin',0);e.setAttribute('aria-valuemax',100)
- e.setAttribute('aria-orientation',vertical?'vertical':'horizontal')
+ e.setAttribute('aria-orientation','horizontal')
  function slide(ev){
   const r=e.getBoundingClientRect()
-  morph(vertical?((ev.clientY-r.top)*438/r.height-45)/348:((ev.clientX-r.left)*159/r.width-23)/112)
+  morph(((ev.clientX-r.left)*159/r.width-23)/112)
  }
  e.onpointerdown=ev=>{ev.preventDefault();checkpoint();e.setPointerCapture(ev.pointerId);slide(ev)}
  e.onpointermove=ev=>{if(e.hasPointerCapture(ev.pointerId))slide(ev)}
- e.onkeydown=ev=>mixKeys(ev,vertical)
+ e.onkeydown=ev=>{
+  let t=p.morph
+  if(ev.key==='Home')t=0
+  else if(ev.key==='End')t=1
+  else if(ev.key.startsWith('Arrow'))t+=(['ArrowRight','ArrowUp'].includes(ev.key)?1:-1)*(ev.shiftKey?.01:.05)
+  else return
+  ev.preventDefault();if(!ev.repeat)checkpoint();morph(t)
+ }
  e.ondblclick=()=>morph(.5)
 }
-bindMorph(mixReadout,true)
 for(const j of [0,1]){
  const x=j?1723:34
  plate(x,960,147,487,'sceneRail',j?mint:peach)
@@ -1715,6 +1917,13 @@ function drawGrid(j,board){
  }
 }
 function paint(){
+ paintRoute()
+ fractions.forEach((e,j)=>{
+  const enabled=routeStep>=0&&(routeMask(routeStep)&(1<<j))
+  const value=p.routeOn?(routeStep<0?'SEQ':enabled?'ON':'—'):Math.round(100*(j?p.morph:1-p.morph))+'%'
+  if(e.textContent!==value)e.textContent=value
+  e.style.color=j?mint:peach
+ })
  window.redrawPanels?.()
  play.textContent=running?'Ⅱ':'▶';on(play,running)
  const host=nativeMode&&hasHost
@@ -1731,7 +1940,7 @@ function paint(){
   on(holdButtons[j].live,!hold);on(holdButtons[j].hold,hold)
   sums[j].textContent=deckId(j)+'   /   '+pop+' CELLS     ·     '+(!pop?'EMPTY':hold?'HELD PATTERN':'EVOLVING   1/'+(16/division()))
   rowLamps[j].forEach((lamp,i)=>{
-   lamp.classList.toggle('hit',h[i]>0&&(j?p.morph:1-p.morph)>0)
+   lamp.classList.toggle('hit',h[i]>0&&deckWeight(j)>0)
    lamp.classList.toggle('muted',p.mutes[i]||p.solo.some(Boolean)&&!p.solo[i])
   })
  }
@@ -1751,10 +1960,11 @@ let sceneBank=Array.from(letters,(_,i)=>{
 const factoryScenes=structuredClone(sceneBank);try{const saved=JSON.parse(store.getItem('pxl-life-scenes-1'));if(saved?.length===8)sceneBank=saved}catch{}
 let from=0,to=1,mix=0,mode=''
 const storeButton=key('STORE',882,998,140,67,'Store current settings into the next scene you click',()=>action('store'),amber)
-const pairs=el('div','blendValue',875,1430,154,54)
-el('div','legend',874,1483,156,32,'MORPH')
+const pairs=key('',875,1430,154,54,'Reset manual Morph to 50 / 50',()=>setBlend(.5))
+pairs.className='blendValue'
+const morphTitle=el('div','legend',874,1483,156,32,'MORPH')
 const fader=el('div','fade',873,1521,159,78,'<i></i>')
-bindMorph(fader,false)
+bindMorph(fader)
 const memoryStatus=el('div','recallTag',875,1084,154,57)
 key('MACROS ↓',876,1157,152,69,'Go to shared macros',()=>jump(1628))
 const vu=el('div','vu',881,1264,142,130,'<i></i><b>VU</b>')
@@ -1767,14 +1977,11 @@ function updateScenes(){
  const b=Math.round(100*mix),a=100-b
  memoryStatus.textContent=mode?'PICK A–H':'SLOT '+letters[from]
  pairs.textContent=a+' / '+b
- fractions.forEach((e,j)=>{e.textContent=(j?b:a)+'%';e.style.color=j?mint:peach})
- solos.forEach((b,j)=>on(b,mix===j%2))
- on(halfway,mix===.5)
+ morphTitle.textContent=p.routeOn?(p.routeLink?'KIT LINK':'SOUND'):'MORPH'
+ fader.classList.toggle('linked',p.routeOn&&p.routeLink)
+ solos.forEach((btn,j)=>on(btn,!p.routeOn&&mix===j%2))
  fader.firstChild.style.left=(7+mix*112)+'px'
- mixReadout.firstChild.style.top=(45+mix*348)+'px'
- for(const el of [fader,mixReadout]){
-  el.setAttribute('aria-valuenow',b);el.setAttribute('aria-valuetext','A '+a+'%, B '+b+'%')
- }
+ fader.setAttribute('aria-valuenow',b);fader.setAttribute('aria-valuetext','A '+a+'%, B '+b+'%')
 }
 function scene(i,save=false){
  if(save||mode==='store'){
@@ -1794,11 +2001,12 @@ for(let i=0;i<8;i++){
  btn.style.setProperty('--h',i<4?peach:mint);btn.classList.add('sceneKey');sceneButtons.push(btn)
 }
 function morph(t){
+ if(p.routeOn)p.routeLink=false
  p.morph=clamp(t)
  updateScenes();paint()
- notice('Engine A  '+Math.round(100-100*mix)+'%     /     B  '+Math.round(100*mix)+'%',800)
+ notice((p.routeOn?'Seq only · sound A  ':'Engine A  ')+Math.round(100-100*mix)+'%     /     B  '+Math.round(100*mix)+'%',800)
 }
-function setBlend(v){checkpoint();morph(v)}
+function setBlend(v){checkpoint();p.routeOn=false;morph(v)}
 function lights(){
  if(audio){
   while(queue.length&&queue[0].t<=audio.c.currentTime)showFrame(queue.shift())
@@ -1984,7 +2192,7 @@ for(let j=0;j<2;j++){
   let s=selected[j]
   titleBar.textContent=side+'   /   '+voiceNames[s].toUpperCase()
   on(mut,p.mutes[s]);on(solo,p.solo[s])
-  pads.forEach((b,i)=>{on(b,i===s);b.classList.toggle('muted',p.mutes[i]||p.solo.some(Boolean)&&!p.solo[i]);b.classList.toggle('hit',(j?hitsB:hitsA)[i]>0&&!!(j?p.morph:1-p.morph))})
+  pads.forEach((b,i)=>{on(b,i===s);b.classList.toggle('muted',p.mutes[i]||p.solo.some(Boolean)&&!p.solo[i]);b.classList.toggle('hit',(j?hitsB:hitsA)[i]>0&&deckWeight(j)>0)})
  })
  ;[['levels','Level',0,percent],['tune','Tune',-1,semi],['gates','Decay',0,percent],['pan','Pan',-1,posn],['chance','Odds',0,percent]].forEach(([k,n,min,fmt],i)=>{
   trim(x+86+i*122,1509,51,col,title+n,()=>p[k+z][selected[j]],v=>p[k+z][selected[j]]=v,()=>initialPatch[k+z][selected[j]],min,1,fmt)
@@ -2009,7 +2217,7 @@ window.drawMonitor=j=>{
   const h=Math.min(48,peak*env*v.level*52*(1+(v.attack-1)*Math.exp(-t*buf.length/432)))
   g.fillRect(x,54-h,1,1+2*h)
  }
- if((j?hitsB:hitsA)[i]&&running){g.fillStyle='#fffcde';g.fillRect(0,101,296*(j?hitsB:hitsA)[i]*(j?p.morph:1-p.morph),4)}
+ if((j?hitsB:hitsA)[i]&&running){g.fillStyle='#fffcde';g.fillRect(0,101,296*(j?hitsB:hitsA)[i]*deckWeight(j),4)}
 }
 window.redrawPanels=()=>{refreshers.forEach(f=>f());for(let i=0;i<2;i++)drawMonitor(i)}
 repaintEngines()
