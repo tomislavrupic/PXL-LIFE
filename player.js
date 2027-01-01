@@ -50,7 +50,7 @@ function select(demo) {
   ).join(''));
   seek.max = demo.duration;
   seek.setAttribute('aria-label', 'Seek ' + demo.title);
-  openDemo.href = 'play.html?v=031#demo=' + demo.slug;
+  openDemo.href = 'play.html?v=032#demo=' + demo.slug;
   openDemo.setAttribute('aria-label', 'Open in rack, ' + demo.title);
   showState();
   showPosition();

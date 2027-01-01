@@ -21,14 +21,18 @@ button:active{translate:0 2px}
 .key.on,.pad{background:linear-gradient(#fff2,transparent 65%),var(--h,#d75738);color:#110f0b;text-shadow:0 1px #fff5}
 .key.on{box-shadow:inset 0 2px 3px #fff5,inset 0 -5px 2px #0004,0 0 15px color-mix(in srgb,var(--h,#d75738) 45%,transparent)}
 #rack .num{font:bold 55px 'Courier New',monospace;letter-spacing:4px;color:#e4ca47;background:#050505;text-shadow:0 0 12px #ffcc2266}
-#rack .dial{border-radius:50%;cursor:ns-resize;touch-action:none;z-index:1}
-.dial .face{position:absolute;inset:0;border-radius:50%;box-shadow:0 2px 4px #0008}
-.dial .face:after{content:'';position:absolute;top:3%;left:47%;width:7%;height:28%;border-radius:6px;background:#fff7da;box-shadow:0 0 1px 2px #171511}
+#rack .dial,#rack .trim{border-radius:50%;cursor:ns-resize;touch-action:none}
+#rack .dial{z-index:1;--ink:#e1aa60}
+#rack .dial:not(.macro),#rack .trim{background:conic-gradient(from 225deg,var(--ink) var(--sweep),#36393e var(--sweep) 270deg,#090a0d 270deg);box-shadow:0 0 0 4px #07080a,0 8px 8px #000b}
+#rack .dial:not(.macro):before,#rack .trim:before{content:'';position:absolute;inset:4%;border-radius:50%;background:repeating-conic-gradient(from -1deg,#111 0 2deg,transparent 2deg 13.5deg);mask-image:conic-gradient(from 224deg,black 272deg,transparent 272deg)}
+#rack .face{position:absolute;inset:var(--inset);border-radius:50%;pointer-events:none}
+#rack .face b{position:absolute;inset:0;transform-origin:50% 50%}
+#rack .face b:after{content:'';position:absolute;top:5%;left:50%;transform:translateX(-50%);width:9%;height:38%;border-radius:8px;background:#fffadd;box-shadow:0 1px 3px #000,0 0 0 1px #171511}
 .dial:hover,.dial:focus-visible{box-shadow:0 0 0 4px #e8dbb1}
 #rack .dialval{background:#0c0c11;color:#fff4d5;border:2px solid #030303;border-radius:5px;font:900 20px monospace;pointer-events:none}
 #rack .board{touch-action:none;cursor:crosshair;border-radius:4px}
 #rack .meter{border-radius:10px}
-#rack .step{gap:4px;background:#030406;border-radius:7px;overflow:hidden;padding:5px}
+#rack .step{z-index:1;gap:4px;background:#030406;border-radius:7px;overflow:hidden;padding:5px}
 .step i{display:block;flex:1;background:#272624;box-shadow:inset 1px 2px 3px #000a;height:100%;border-radius:4px}
 .step i.lit{background:var(--mint)}
 .step i.now{background:#d85f36}
@@ -50,10 +54,8 @@ dialog small{font-size:12px;color:#c0bfaf}
 .fade:before{content:'';position:absolute;inset:30px 6px;background:#020202;box-shadow:0 2px 2px #fff3}
 .fade i{position:absolute;background:linear-gradient(#fff5d8,#bbb09c 47%,#121212 48% 52%,#fff5d8 53%,#aa9672);width:29px;height:53px;border-radius:4px;box-shadow:0 4px 5px #000}
 #rack .key{letter-spacing:0}
-#rack .trim{touch-action:none;cursor:ns-resize;border-radius:50%;background:conic-gradient(from 221deg,var(--ink) var(--deg),#303237 var(--deg) 278deg,#090a0d 278deg);box-shadow:0 0 0 4px #07080a,0 8px 8px #000b}
-.trim:before{content:'';position:absolute;inset:4%;border-radius:50%;background:repeating-conic-gradient(#111 0deg 2deg,transparent 2deg 14deg)}
-.trim i{position:absolute;inset:11%;border-radius:50%;border:3px solid #020202;background:radial-gradient(circle at 43% 34%,#34363e 0%,#111217 57%,#030406 62%,#252527 66%,black 72%);box-shadow:0 0 0 1px #9995}
-.trim i:after{content:'';position:absolute;left:45%;top:3%;height:39%;width:10%;background:#fffadd;border-radius:8px;box-shadow:0 1px 3px #000}
+#rack .trim .face{background:radial-gradient(circle at 44% 34%,#40424caa,transparent 47%),radial-gradient(circle closest-side,#202229,#121318 76%,#040507 86%,#27282a 91%,#020202 95%);box-shadow:0 0 0 1px #9995}
+#rack .trim .face b:after{top:7%;height:36%}
 .trim:hover{filter:brightness(1.16)}
 #rack .scale{background:#090b0e;color:#ffeacc;font:bold 18px monospace;border-radius:5px;pointer-events:none}
 #rack .compact{font:900 17px Arial;width:76px!important;margin-left:4px;box-shadow:0 2px 3px #000}
@@ -92,7 +94,7 @@ dialog small{font-size:12px;color:#c0bfaf}
 .touchField b{right:4px;bottom:4px}
 .touchField em{left:4px;top:4px}
 #rack .trim{contain:layout;isolation:isolate}
-#rack .trim:hover i,#rack .trim:active i,.fade i,.needle{will-change:transform}
+.fade i,.needle{will-change:transform}
 #rack canvas{transform:translateZ(0)}
 
 /* LIFE • working panels */
@@ -144,14 +146,10 @@ dialog small{font-size:12px;color:#c0bfaf}
 .vu b{color:#352427;font:900 18px monospace;margin-top:24px}
 .vu i{width:5px;height:92px;position:absolute;bottom:6px;background:#a22112;transform-origin:50% 100%}
 .vu:after{content:"";position:absolute;bottom:-12px;width:33px;height:33px;border-radius:50%;background:#151312}
-#rack .macroPlate{background:linear-gradient(118deg,#dcb09c,#ad9dc7 39%,#8fa7cb 63%,#68b2bf);box-shadow:0 0 0 4px #12151a,inset 0 4px 0 #fff6}
-#rack .macroTitle{font:900 22px PXL;letter-spacing:2px;color:#101217}
-#rack .macroTitle:after,#rack .macroTitle:before{content:"✦";margin:0 20px;font-size:35px}
-#rack .dial{--ink:#e1aa60;background:conic-gradient(from 225deg,var(--ink) var(--sweep),#464b53 var(--sweep) 270deg,#0b0d0f 270deg);box-shadow:0 0 0 5px #07080b,0 9px 10px #0009}
-#rack .dial:before{content:"";position:absolute;inset:1%;border-radius:50%;background:repeating-conic-gradient(from 224deg,#0c0d0f 0 1.8deg,transparent 2deg 9deg)}
-#rack .dial .face{inset:12%;border-radius:50%;background:radial-gradient(circle at 34% 20%,#fff2,transparent 54%),conic-gradient(#101219,#565450 15%,#0b0c0e 17%,#121317 31%,#393834 40%,#070709 49%,#292929 75%,#060609 80%,#343332 93%,#161717);box-shadow:0 0 0 3px #08080b,inset 0 0 0 1px #ffffff30,0 4px 5px #000}
-#rack .dial .face:after{width:9%;height:39%;left:45.5%;top:3%;background:#fffadd}
-#rack .dialval{letter-spacing:.3px;font-size:21px}
+#rack .dial .face{background:radial-gradient(circle at 34% 20%,#fff2,transparent 54%),conic-gradient(#101219,#565450 15%,#0b0c0e 17%,#121317 31%,#393834 40%,#070709 49%,#292929 75%,#060609 80%,#343332 93%,#161717);box-shadow:0 0 0 3px #08080b,inset 0 0 0 1px #ffffff30,0 4px 5px #000}
+#rack:before{content:'';position:absolute;left:195px;top:1632px;width:1526px;height:345px;border-radius:17px;background:#1a203215;pointer-events:none}
+#rack .macro .face{inset:0;background:radial-gradient(circle closest-side,#fff5 0%,transparent 6%,transparent 84%,#0009 100%),conic-gradient(from var(--grain),#080809,#45413e 8%,#131313 17%,#050505 25%,#3d3a38 34%,#060609 45%,#050505 66%,#766f62 74%,#0a0a0a 80%,#070707 90%,#8c887f 97%,#191918);box-shadow:inset 0 0 0 3px #000b,0 1px 5px #000}
+#rack .macro .face b:after{width:7%;top:4%;height:34%;border-radius:20% 20% 55% 55%}
 #rack .tiny{font-size:20px;letter-spacing:0}
 #rack .endCap{border-radius:5px;background:repeating-linear-gradient(45deg,#b8a785 0 9px,#15171a 9px 18px)}
 #rack .chassis.active{box-shadow:0 0 18px var(--h),inset 0 0 0 4px var(--h)}
@@ -160,11 +158,6 @@ dialog small{font-size:12px;color:#c0bfaf}
 #rack .key.drumpad{font:900 18px Arial}
 #rack button[aria-label*="copy sound"]{font-size:19px}
 #rack button[aria-label^="Play Candy"]{font-size:20px}
-#rack .macroPlate{z-index:0}
-#rack .step{z-index:1;gap:6px;padding:12px 10px;background:#0a0c11;border-radius:10px}
-#rack .step i{border-radius:1px;background:repeating-linear-gradient(90deg,transparent 0 5px,#11141a 5px 7px),#283137}
-#rack .step i.lit{background-color:#6dc4ac}
-#rack .step i.now{background-color:#d96c3f;box-shadow:0 0 10px #ff712f88}
 #rack button.lane:hover{outline:2px solid var(--ink)}
 #rack .chassis{background:var(--graphic),#10131c;overflow:hidden}
 #rack .chassis:after{content:'';position:absolute;inset:5px;border-radius:10px;box-shadow:inset 0 0 12px #000b}
@@ -1310,12 +1303,24 @@ function drag(e,get,set,min,max,reset,inc=1){
   if(ev.key==='Home'){checkpoint();home()}
  }
 }
+// The bezel and its reflections stay fixed. Only the index turns around the shaft.
+function makeKnob(css,x,y,size){
+ const knob=el('div',css,x-size/2,y-size/2,size,size,'<i class="face" aria-hidden="true"><b></b></i>')
+ // Keep a whole-pixel cap diameter so WebKit doesn't round the rotated center.
+ knob.style.setProperty('--inset',Math.round(size*(css==='trim'?.11:.12))+'px')
+ return knob
+}
+function setAngle(knob,value){
+ const sweep=value*270
+ knob.style.setProperty('--sweep',sweep+'deg')
+ knob.firstChild.firstChild.style.transform='rotate('+(sweep-135)+'deg)'
+}
 function dial(k,title,x,y,size,legend,fmt=v=>Math.round(v*100),target=p,idx=k){
- const e=el('div','dial',x-size/2,y-size/2,size,size,'<i class="face"></i>'),face=e.firstChild
+ const e=makeKnob('dial',x,y,size)
  const lab=legend?el('span','dialval',legend[0],legend[1],legend[2],legend[3]):null
- hint(e,title+' · drag to adjust, double-click to reset')
+ hint(e,title+(k==='groove'?' · swing the offbeats':'')+' · drag to adjust, double-click to reset')
  if(lab&&y<150)lab.classList.add('tiny'); const renderDial=()=>{
-  const v=target[idx];face.style.transform='rotate('+((v-.5)*270)+'deg)';e.style.setProperty('--sweep',v*270+'deg')
+  const v=target[idx];setAngle(e,v)
   e.setAttribute('aria-valuenow',v.toFixed(3));e.setAttribute('aria-valuetext',fmt(v))
   if(lab)lab.textContent=title+' '+fmt(v)
  }
@@ -1500,7 +1505,7 @@ function memoryMenu(){
  option('Recall',()=>{try{const s=JSON.parse(store.getItem('pxl-life-1'));if(!s)return notice('Save a snapshot first');checkpoint();restore(s);panel.close()}catch{notice('Snapshot unavailable')}})
 }
 function help(){
- modal('PXL LIFE','<p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>Morph</strong> blends the rhythms and the sound settings on each new hit. Use A ONLY or B ONLY to hear one deck. The middle button restores an even split.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Swing delays offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports one loop of blended triggers.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.3.1</small><br>')
+ modal('PXL LIFE','<p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>Morph</strong> blends the rhythms and the sound settings on each new hit. Use A ONLY or B ONLY to hear one deck. The middle button restores an even split.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports one loop of blended triggers.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.3.2</small><br>')
  option('Credits & licenses',()=>{modal('Licenses','<pre></pre>');body.querySelector('pre').textContent=$('#notices').textContent})
 }
 function tempo(){
@@ -1543,7 +1548,7 @@ const pulse=key('PULSE',1213,54,159,74,'Pulse · add kick, snare and hat to popu
 pulse.style.setProperty('--h','#e6d476')
 key('ZOOM',1394,54,119,74,'Zoom · whole rack / detail / play view',zoom)
 key('HELP',1524,54,119,74,'How to play PXL LIFE',help)
-dial('volume','OUT',1777,85,72,[1705,126,144,26])
+dial('volume','OUT',1777,84,72,[1705,124,144,29])
 const play=key('▶',54,173,111,71,'Play or pause · Space',()=>performing?endShow():toggle(),aColor);play.id='play'
 key('I◀',170,173,88,71,'Restart the clock from both patterns',rewind)
 const advance=key('+1',262,173,86,71,'Pause and advance one step',async()=>{if(nativeMode)return post({step:true});if(running)stop();await arm();tick(null)})
@@ -1671,13 +1676,16 @@ for(const j of [0,1]){
 plate(865,960,174,668,'mixPlate')
 const pos=el('div','step',220,1901,1471,53)
 for(let i=0;i<64;i++)pos.append(document.createElement('i'))
-plate(195,1632,1526,345,'macroPlate')
-el('div','macroTitle',691,1648,520,36,'SHARED PERFORMANCE')
-const params=['life','chaos','gravity','rate','dna','groove','beast']
-params.forEach((k,i)=>{
- const x=313+213*i,title=['LIFE','CHAOS','GRAVITY','TIME','DNA','SWING','BEAST'][i]
- const d=dial(k,title,x,1770,137,[x-91,1858,182,34],k==='rate'?v=>'1/'+(16/divs[Math.round(v*3)]):undefined)
- d.style.setProperty('--ink',['#da7343','#e3ba60','#da7c96','#9e8fdd','#5fc8b2','#e6d170','#d86245'][i])
+// Shaft center, cap diameter and fixed metal grain in the 1904 × 2544 artwork.
+const macros=[
+ ['life',359,1767,85,35],['chaos',561,1764,125,-84],['gravity',785,1764,126,-105],
+ ['rate',1008,1764,126,-45],['dna',1234,1764,126,-40],['groove',1416,1767,83,-86],['beast',1598,1764,126,-124]
+]
+macros.forEach(([k,x,y,size,grain])=>{
+ const title=k==='rate'?'TIME':k.toUpperCase()
+ const d=dial(k,title,x,y,size,[x-85,1859,170,34],k==='rate'?v=>'1/'+(16/divs[Math.round(v*3)]):undefined)
+ d.classList.add('macro')
+ d.style.setProperty('--grain',grain+'deg')
 })
 plate(1842,2010,32,368,'endCap')
 key('↑    BACK TO GRIDS',834,2426,253,66,'Back to grids',()=>jump(0),'#c84d33')
@@ -1911,14 +1919,13 @@ if(!nativeMode){
 const initialPatch=structuredClone(p),selected=[0,0],refreshers=[]
 const percent=v=>Math.round(v*100),semi=v=>(v>0?'+':'')+(v*12).toFixed(1),posn=v=>Math.abs(v)<.005?'C':Math.round(Math.abs(v)*100)+(v<0?'L':'R')
 function trim(x,y,r,color,title,read,write,home,min=0,max=1,fmt=percent,compact=false){
- const knob=el('div','trim',x-r,y-r,2*r,2*r,'<i></i>')
+ const knob=makeKnob('trim',x,y,2*r)
  knob.style.setProperty('--ink',color)
  const lab=el('span','scale'+(compact?' compact':''),x-(compact?42:56),y+r+6,compact?84:112,compact?25:30)
  if(r===35){lab.style.width='98px';lab.style.left=x-49+'px';lab.style.fontSize='16px'};const name=title.split(' ').pop().toUpperCase()
  const render=()=>{
-  const v=read(),deg=(v-min)/(max-min)*278-139
-  knob.firstChild.style.transform='rotate('+deg+'deg)'
-  knob.style.setProperty('--deg',deg+139+'deg')
+  const v=read()
+  setAngle(knob,(v-min)/(max-min))
   knob.setAttribute('aria-valuenow',v.toFixed(3));knob.setAttribute('aria-valuetext',fmt(v))
   lab.textContent=compact?name:name+' '+fmt(v)
  }

@@ -2,7 +2,7 @@
 
 A cellular drum machine by Pixel Records. Two independent grids share a clock. Draw a beat on each side, let either pattern evolve, and move Morph to blend the rhythms and drum settings. Each deck has eight drum voices. Nine pedals process the mix.
 
-[Play in your browser](https://tomislavrupic.github.io/PXL-LIFE/play.html) · [Download AU and VST3 for Mac](https://github.com/tomislavrupic/PXL-LIFE/releases/download/v0.3.1/PXL-LIFE-0.3.1-macOS-arm64.zip) · [Installation guide](https://tomislavrupic.github.io/PXL-LIFE/#install)
+[Play in your browser](https://tomislavrupic.github.io/PXL-LIFE/play.html) · [Download AU and VST3 for Mac](https://github.com/tomislavrupic/PXL-LIFE/releases/download/v0.3.2/PXL-LIFE-0.3.2-macOS-arm64.zip) · [Installation guide](https://tomislavrupic.github.io/PXL-LIFE/#install)
 
 ## First play
 
