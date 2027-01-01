@@ -12,8 +12,9 @@
   <meta property="og:url" content="https://tomislavrupic.github.io/PXL-LIFE/">
   <link rel="icon" href="cat.svg">
   <link rel="preload" href="Display.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="player.js"></script>
+  <link rel="stylesheet" href="style.css?v=031">
+  <script defer src="demos.js?v=031"></script>
+  <script defer src="player.js?v=031"></script>
 </head>
 <body>
   <header>
@@ -26,46 +27,72 @@
       <h1>PXL <em>LIFE</em></h1>
       <p class="lead">Draw two beats. Let both evolve or lock one in place. Slide between them to morph the rhythm and the sound.</p>
       <div class="actions">
-        <a class="play" href="play.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l16 10L5 22z" fill="currentColor"/></svg>Play in browser</a>
-        <a class="download" href="https://github.com/tomislavrupic/PXL-LIFE/releases/download/v0.3.0/PXL-LIFE-0.3.0-macOS-arm64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Download for Mac</a>
+        <a class="play" href="play.html?v=031"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l16 10L5 22z" fill="currentColor"/></svg>Play in browser</a>
+        <a class="download" href="https://github.com/tomislavrupic/PXL-LIFE/releases/download/v0.3.1/PXL-LIFE-0.3.1-macOS-arm64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Download for Mac</a>
       </div>
-      <p class="compat">AU + VST3 <b>·</b> Apple Silicon <b>·</b> macOS 15+ <b>·</b> 29.5 MB</p>
-      <div class="demo">
-        <div class="track"><span>Listen <b>/</b> <strong>Candy Claws</strong></span><time id="clock">0:00 / 0:32</time></div>
-        <div class="transport">
-          <button type="button" aria-label="Play Candy Claws" id="listen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3l15 9L6 21z" fill="currentColor"/></svg></button>
-          <div class="wave">
-            <svg viewBox="0 0 384 48" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tint"><stop id="played" stop-color="#ff7046"/><stop id="unplayed" stop-color="#78e4cb"/></linearGradient></defs><path fill="url(#tint)" d="M0 8h2.5v32h-2.5ZM4 15.5h2.5v17h-2.5ZM8 15h2.5v18h-2.5ZM12 13.5h2.5v21h-2.5ZM16 15.5h2.5v17h-2.5ZM20 18h2.5v12h-2.5ZM24 9h2.5v30h-2.5ZM28 16h2.5v16h-2.5ZM32 12h2.5v24h-2.5ZM36 11.5h2.5v25h-2.5ZM40 16.5h2.5v15h-2.5ZM44 13h2.5v22h-2.5ZM48 7.5h2.5v33h-2.5ZM52 16h2.5v16h-2.5ZM56 9.5h2.5v29h-2.5ZM60 11.5h2.5v25h-2.5ZM64 15h2.5v18h-2.5ZM68 20h2.5v8h-2.5ZM72 9h2.5v30h-2.5ZM76 12.5h2.5v23h-2.5ZM80 12h2.5v24h-2.5ZM84 11h2.5v26h-2.5ZM88 14h2.5v20h-2.5ZM92 15.5h2.5v17h-2.5ZM96 10h2.5v28h-2.5ZM100 17h2.5v14h-2.5ZM104 10h2.5v28h-2.5ZM108 13.5h2.5v21h-2.5ZM112 15.5h2.5v17h-2.5ZM116 19.5h2.5v9h-2.5ZM120 6h2.5v36h-2.5ZM124 16.5h2.5v15h-2.5ZM128 8.5h2.5v31h-2.5ZM132 8.5h2.5v31h-2.5ZM136 15h2.5v18h-2.5ZM140 11h2.5v26h-2.5ZM144 3.5h2.5v41h-2.5ZM148 15.5h2.5v17h-2.5ZM152 6.5h2.5v35h-2.5ZM156 7.5h2.5v33h-2.5ZM160 10.5h2.5v27h-2.5ZM164 15.5h2.5v17h-2.5ZM168 3h2.5v42h-2.5ZM172 8h2.5v32h-2.5ZM176 7.5h2.5v33h-2.5ZM180 7h2.5v34h-2.5ZM184 9.5h2.5v29h-2.5ZM188 11h2.5v26h-2.5ZM192 14h2.5v20h-2.5ZM196 19.5h2.5v9h-2.5ZM200 19.5h2.5v9h-2.5ZM204 20h2.5v8h-2.5ZM208 20h2.5v8h-2.5ZM212 18h2.5v12h-2.5ZM216 8h2.5v32h-2.5ZM220 15.5h2.5v17h-2.5ZM224 12.5h2.5v23h-2.5ZM228 15h2.5v18h-2.5ZM232 11h2.5v26h-2.5ZM236 18h2.5v12h-2.5ZM240 8.5h2.5v31h-2.5ZM244 16.5h2.5v15h-2.5ZM248 10.5h2.5v27h-2.5ZM252 12h2.5v24h-2.5ZM256 15.5h2.5v17h-2.5ZM260 18h2.5v12h-2.5ZM264 8h2.5v32h-2.5ZM268 13h2.5v22h-2.5ZM272 11h2.5v26h-2.5ZM276 10.5h2.5v27h-2.5ZM280 13h2.5v22h-2.5ZM284 14.5h2.5v19h-2.5ZM288 0h2.5v48h-2.5ZM292 14.5h2.5v19h-2.5ZM296 7h2.5v34h-2.5ZM300 6.5h2.5v35h-2.5ZM304 8h2.5v32h-2.5ZM308 16h2.5v16h-2.5ZM312 2h2.5v44h-2.5ZM316 15h2.5v18h-2.5ZM320 4.5h2.5v39h-2.5ZM324 6.5h2.5v35h-2.5ZM328 12h2.5v24h-2.5ZM332 7.5h2.5v33h-2.5ZM336 7.5h2.5v33h-2.5ZM340 18h2.5v12h-2.5ZM344 10.5h2.5v27h-2.5ZM348 11.5h2.5v25h-2.5ZM352 14.5h2.5v19h-2.5ZM356 16.5h2.5v15h-2.5ZM360 5.5h2.5v37h-2.5ZM364 11.5h2.5v25h-2.5ZM368 10h2.5v28h-2.5ZM372 10.5h2.5v27h-2.5ZM376 12h2.5v24h-2.5ZM380 14.5h2.5v19h-2.5Z"/></svg>
-            <input id="seek" type="range" min="0" max="32" step=".05" value="0" aria-label="Seek Candy Claws">
-          </div>
+      <p class="compat">AU + VST3 <b>·</b> Apple Silicon <b>·</b> macOS 15+ <b>·</b> 30.3 MB</p>
+      <section class="demo" aria-label="PXL LIFE demos">
+        <div class="track">
+          <span>Demos <b>/</b> PXL LIFE only</span>
+          <a id="open-demo" href="play.html?v=031#demo=hot-circuit">Open in rack <span aria-hidden="true">↗</span></a>
         </div>
-        <audio id="audio" preload="metadata" src="candy-claws.mp3"></audio>
-        <noscript><a href="candy-claws.mp3">Listen to the demo</a></noscript>
-      </div>
+        <div id="tracks" role="group" aria-label="Play a demo"></div>
+        <template id="demo-pad">
+          <button type="button" class="demo-pad">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor"/></svg>
+            <span class="demo-title"></span>
+            <span class="tempo"></span>
+          </button>
+        </template>
+        <div class="transport">
+          <div class="wave">
+            <svg viewBox="0 0 384 48" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="tint"><stop stop-color="#fff3d6"/><stop stop-color="currentColor"/></linearGradient></defs>
+              <path fill="url(#tint)"/>
+            </svg>
+            <input id="seek" type="range" min="0" step=".1" value="0" aria-label="Seek demo">
+          </div>
+          <span id="clock"></span>
+        </div>
+        <audio id="audio" preload="metadata"></audio>
+        <span id="player-error" role="status"></span>
+        <a href="pixel-riot.mp4" id="watch" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch Pixel Riot <small>Pixel art on the sequencer · 12s</small></a>
+        <noscript>
+          <a href="hot-circuit.mp3">Hot Circuit</a> ·
+          <a href="moon-jelly.mp3">Moon Jelly</a> ·
+          <a href="pixel-riot.mp3">Pixel Riot</a>
+        </noscript>
+      </section>
     </section>
     <figure>
       <div class="orbit" aria-hidden="true"></div>
-      <a class="instrument" href="play.html" aria-label="Open the interactive PXL LIFE instrument"><img src="rack.png" width="1140" height="1524" alt="The PXL LIFE drum machine with orange and mint pattern grids, a central Morph slider and nine effect pedals."></a>
+      <a class="instrument" href="play.html?v=031" aria-label="Open the interactive PXL LIFE instrument"><img src="rack.png?v=031" width="1140" height="1524" alt="The PXL LIFE drum machine with orange and mint pattern grids, a central Morph slider and nine effect pedals."></a>
       <img class="sun" src="sun.svg" alt="">
       <img class="cat" src="cat.svg" alt="">
     </figure>
   </main>
   <footer>
-    <div><i></i> PXL LIFE <a href="https://github.com/tomislavrupic/PXL-LIFE/releases/tag/v0.3.0">v0.3.0</a></div>
-    <a href="play.html" download="PXL LIFE.html">Download offline web app ↓</a>
+    <div><i></i> PXL LIFE <a href="https://github.com/tomislavrupic/PXL-LIFE/releases/tag/v0.3.1">v0.3.1</a></div>
+    <a href="play.html?v=031" download="PXL LIFE.html">Download offline web app ↓</a>
   </footer>
+  <dialog id="movie" aria-labelledby="movie-heading">
+    <form method="dialog"><button aria-label="Close video">×</button></form>
+    <h2 id="movie-heading">Pixel Riot</h2>
+    <video src="pixel-riot.mp4" controls playsinline preload="none" aria-label="A beat draws a lightning bolt, a heart and a winking cat on the PXL LIFE sequencer."></video>
+    <a href="play.html?v=031#demo=pixel-riot">Open Pixel Riot in the rack ↗</a>
+  </dialog>
   <dialog id="install" aria-labelledby="heading">
     <form method="dialog"><button aria-label="Close installation guide">×</button></form>
     <h2 id="heading">Install PXL LIFE</h2>
     <p>Apple Silicon · macOS 15 or later</p>
     <ol>
-      <li><a href="https://github.com/tomislavrupic/PXL-LIFE/releases/download/v0.3.0/PXL-LIFE-0.3.0-macOS-arm64.zip">Download the ZIP</a> and double-click to extract it. Quit your DAW and back up any previous version.</li>
+      <li><a href="https://github.com/tomislavrupic/PXL-LIFE/releases/download/v0.3.1/PXL-LIFE-0.3.1-macOS-arm64.zip">Download the ZIP</a> and double-click to extract it. Quit your DAW and back up any previous version.</li>
       <li>In Finder press <strong>⇧ ⌘ G</strong> and paste the folder for your format. Create it if needed. Copy the matching plug-in into it.
       <strong>PXL LIFE.component</strong><code>~/Library/Audio/Plug-Ins/Components/</code>
       <strong>PXL LIFE.vst3</strong><code>~/Library/Audio/Plug-Ins/VST3/</code></li>
       <li>Reopen your DAW and rescan if needed. Load <strong>Pixel Records → PXL LIFE</strong> on a MIDI track and start the transport.</li>
     </ol>
-    <p>Both plug-ins are signed and notarized. You can also <a href="play.html">play in a desktop browser</a> without installing anything.</p>
+    <p>Both plug-ins are signed and notarized. You can also <a href="play.html?v=031">play in a desktop browser</a> without installing anything.</p>
   </dialog>
 </body>
 </html>
