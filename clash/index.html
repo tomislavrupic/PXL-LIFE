@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catnip Clash • PXL LIFE</title>
+  <meta name="description" content="A falling-block battle inside a drum machine. Every move changes the beat. Play against Plasma or a friend.">
+  <meta name="theme-color" content="#090c12">
+  <link rel="canonical" href="https://tomislavrupic.github.io/PXL-LIFE/clash/">
+  <link rel="icon" href="../cat.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pixel Records">
+  <meta property="og:title" content="Catnip Clash • PXL LIFE">
+  <meta property="og:description" content="Two cats. One drum machine. First to eight lines wins. Play in your browser.">
+  <meta property="og:url" content="https://tomislavrupic.github.io/PXL-LIFE/clash/">
+  <meta property="og:image" content="https://tomislavrupic.github.io/PXL-LIFE/clash/catnip-clash.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Carbon and Plasma battle over the glowing PXL LIFE drum pads.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Catnip Clash • PXL LIFE">
+  <meta name="twitter:description" content="Two cats. One drum machine. First to eight lines wins. Play in your browser.">
+  <meta name="twitter:image" content="https://tomislavrupic.github.io/PXL-LIFE/clash/catnip-clash.jpg">
+  <meta name="twitter:image:alt" content="Carbon and Plasma battle over the glowing PXL LIFE drum pads.">
+  <style>
+    body{margin:0;background:#090c12;color:#fff4d8;font:700 15px monospace}
+    main,iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+    main{display:grid;place-content:center;justify-items:center;gap:18px}
+    img{width:min(90vw,132vh,900px);height:auto}
+    a{color:#74dfcc}
+    iframe{opacity:0;pointer-events:none}
+    iframe.ready{opacity:1;pointer-events:auto}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="catnip-clash.jpg" width="1280" height="720" alt="PXL LIFE • Catnip Clash">
+    <span role="status">Loading Catnip Clash…</span>
+    <a href="../play.html?v=040-clash#clash">Open directly in PXL LIFE ↗</a>
+  </main>
+  <script>
+    const game = document.createElement('iframe')
+    game.title = 'Play Catnip Clash in PXL LIFE'
+    game.src = '../play.html?v=040-clash#clash'
+    game.addEventListener('load', () => {
+      const match = game.contentDocument?.querySelector('#clash[open]')
+      if (game.contentDocument && !match) {
+        document.querySelector('[role=status]').textContent = 'Could not load the game. Try the link below.'
+        return
+      }
+      document.querySelector('main').remove()
+      game.className = 'ready'
+      game.focus()
+      match?.querySelector('#clashPlay').focus()
+    })
+    document.body.append(game)
+  </script>
+</body>
+</html>

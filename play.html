@@ -204,6 +204,51 @@ dialog small{font-size:12px;color:#c0bfaf}
 .routeEditor button[data-act=play]{background:#e6895b;color:#171012}
 .routeEditor p{min-height:3em;font-size:14px}
 @media(max-width:440px){dialog:has(.routeEditor){padding:15px}.routeEditor .routeGrid{gap:3px;padding:5px}}
+
+#rack .crest{background:#12161b;border:0;cursor:pointer}
+#rack .crest canvas{width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 5px 3px #0008)}
+#rack .crest:hover{box-shadow:0 0 16px var(--ink)}
+#clash{position:fixed;inset:0;margin:auto;padding:0;border:0;width:min(100vw,calc((100dvh - 100px)*2.12));max-width:100vw;max-height:100dvh;background:#171c23;color:var(--cream);border-radius:12px;box-shadow:0 20px 70px #000b;overflow:auto;overscroll-behavior:contain}
+#clash::backdrop{background:#020409ef}
+#clash canvas{display:block;width:100%;touch-action:none}
+#clash .tools,#clash .pads,#clash .controls{display:flex;align-items:center;gap:6px;justify-content:center}
+#clash .tools{padding:7px 1.6%;background:#090c12}
+#clash .controls{justify-content:space-between;padding:6px 1.6% 10px}
+#clash .pads{flex:1}
+#clash button:not(#close){white-space:nowrap;line-height:1.15;display:block;font:800 clamp(10px,1.15vw,18px) Arial,sans-serif;margin:0;padding:7px 9px;background:linear-gradient(#363f47,#171b21);color:var(--cream);border:2px solid #060809;box-shadow:inset 0 2px #ffffff18,inset 0 -3px #0003;border-radius:7px;min-height:34px;touch-action:none}
+#clash button:disabled{opacity:.42;cursor:default}
+#clash button:hover:not(:disabled){border-color:#ffe6ad}
+#clash #clashPlay{background:#ffd163;color:#101419;min-width:12%}
+#clash #keepBeat{background:#74dfcc;color:#101419}
+#clash #clashExit{color:#ffa077}
+#clash output{flex:1;text-align:center;font:800 clamp(10px,1.17vw,18px) monospace;color:#ffe1a1}
+#clash .pads button{flex:1;padding-inline:3px;color:var(--team);font-family:monospace}
+#clash .pads button:active{background:var(--team);color:#111}
+#clash .pads b{color:var(--team);font:900 clamp(10px,1.2vw,20px) PXL}
+#clash .pads:last-child{justify-content:flex-end}
+#clash .pads:first-child{justify-content:flex-start}
+#clash .pads span{font:800 clamp(10px,1.18vw,17px) monospace;color:#c3d1db}
+#clash .pads:first-child{--team:#ff9d67}
+#clash .pads:last-child{--team:#74dfcc}
+#clash [hidden]{display:none!important}
+#clash #clashPlay:focus-visible{outline:2px solid #fff}
+@media(max-width:850px),(max-height:540px){
+ #clash{width:min(100vw,calc((100dvh - 88px)*2.12))}
+ #clash .tools,#clash .controls,#clash .pads{gap:2px}
+ #clash button:not(#close){padding:4px;min-height:29px;font-size:10px}
+ #clash .tools,#clash .controls{padding:4px}
+}
+@media(max-width:620px){
+ #clash{width:100vw}
+ #clash .tools,#clash .controls{flex-wrap:wrap}
+ #clash .pads,#clash output{flex-basis:100%}
+ #clash output{order:-1}
+}
+#clash.stacked .portrait{height:min(calc(100dvh - 163px),175vw);width:auto;max-width:100%;margin:auto}
+#clash.stacked .pads button:not(#close){min-height:42px}
+#clash.stacked .pads span{margin-left:6px}
+#clash.stacked .tools button:not(#close){min-height:34px;padding-inline:5px}
+#clash.stacked .tools output{padding:3px}
 </style>
 <body><main id="box"><section id="rack" aria-label="PXL LIFE percussion machine"></section></main>
 <div id="tip" role="status"></div>
@@ -1713,7 +1758,7 @@ function memoryMenu(){
  option('Recall',()=>{try{const s=JSON.parse(store.getItem('pxl-life-1'));if(!s)return notice('Save a snapshot first');checkpoint();restore(s);panel.close()}catch{notice('Snapshot unavailable')}})
 }
 function help(){
- modal('PXL LIFE','<p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>A/B sequencer</strong> · Drag down the center strip to choose a deck for each sixteenth. It repeats every 16 steps. Mono plays one deck. Poly lets you turn on both decks or leave a rest. Random rewrites only this strip. Use the corner icon for larger pads.</p><p><strong>Seq + Kit</strong> uses each deck’s own sound. <strong>Seq Only</strong> switches rhythms while the lower Morph fader blends the sounds. Moving it unlinks the kits. Switch Seq off to blend both rhythms and sounds again. A Only, B Only and the numeric split restore manual mode.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports the selected drum hits, combining matching notes.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.4.0</small><br>')
+ modal('PXL LIFE','<p><strong>Clash</strong> · Click a cat to duel. Eight cells in one row score a line on the next beat. First to eight lines wins. Keep Beat copies both grids into your patch. Undo restores it.</p><p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>A/B sequencer</strong> · Drag down the center strip to choose a deck for each sixteenth. It repeats every 16 steps. Mono plays one deck. Poly lets you turn on both decks or leave a rest. Random rewrites only this strip. Use the corner icon for larger pads.</p><p><strong>Seq + Kit</strong> uses each deck’s own sound. <strong>Seq Only</strong> switches rhythms while the lower Morph fader blends the sounds. Moving it unlinks the kits. Switch Seq off to blend both rhythms and sounds again. A Only, B Only and the numeric split restore manual mode.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports the selected drum hits, combining matching notes.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.4.0</small><br>')
  option('Credits & licenses',()=>{modal('Licenses','<pre></pre>');body.querySelector('pre').textContent=$('#notices').textContent})
 }
 function tempo(){
@@ -1752,10 +1797,10 @@ el('div','legend',760,119,384,24,'CELLULAR DRUM MACHINE')
  const x=127+i*165
  dial(k,n,x,84,66,[x-77,124,154,29],k==='pitch'?v=>((v-.5)*19.2).toFixed(1):undefined)
 })
-const pulse=key('PULSE',1213,54,159,74,'Pulse · add kick, snare and hat to populated patterns',()=>{checkpoint();p.anchor=!p.anchor;paint()})
+const pulse=key('PULSE',1185,54,124,74,'Pulse · add kick, snare and hat to populated patterns',()=>{checkpoint();p.anchor=!p.anchor;paint()})
 pulse.style.setProperty('--h','#e6d476')
-key('ZOOM',1394,54,119,74,'Zoom · whole rack / detail / play view',zoom)
-key('HELP',1524,54,119,74,'How to play PXL LIFE',help)
+key('ZOOM',1313,54,106,74,'Zoom · whole rack / detail / play view',zoom)
+key('HELP',1423,54,92,74,'How to play PXL LIFE',help)
 dial('volume','OUT',1777,84,72,[1705,124,144,29])
 const play=key('▶',54,173,111,71,'Play or pause · Space',()=>performing?endShow():toggle(),aColor);play.id='play'
 key('I◀',170,173,88,71,'Restart the clock from both patterns',rewind)
@@ -1787,7 +1832,7 @@ for(let j=0;j<2;j++){
  live.style.setProperty('--h','#fff0c8');hold.style.setProperty('--h','#e5cd65')
  holdButtons.push({live,hold})
  key(j?'COPY B → A':'COPY A → B',left+598,290,192,68,prefix+'copy the starting pattern to '+deckId(1-j),()=>copySeed(j))
- const crest=el('div','crest',tx,381,141,132)
+ const crest=el('button','crest',tx,381,141,132)
  crest.style.setProperty('--ink',col)
  crest.innerHTML=j?catBadge():sunBadge()
  el('div','legend',tx,523,142,24,'PATTERN')
@@ -2363,4 +2408,1149 @@ refreshers.push(()=>refreshPedal())
 repaintEngines()
 
 
+;// PXL LIFE · Carbon and Plasma. Each badge is 40 x 35 four-pixel tiles.
+(() => {
+  const ink = '#100e20', ivory = '#fff3ce', gold = '#ffcb49', peach = '#ff8876'
+  const ice = '#a0fff0', mint = '#47dcc2', violet = '#7554c2', pink = '#ff6aab'
+
+  window.drawDeckCat = function drawDeckCat(ctx, side, energy, beat) {
+    const e = Math.min(1, Math.max(0, energy)), hit = e > .58
+    const sway = Math.sin(beat * Math.PI / 2 + side * Math.PI)
+    const pulse = Math.cos(beat * Math.PI * 2)
+    const blink = (beat + (side ? 1.8 : 4.3)) % 8 < .25
+    const wink = hit && (Math.floor(beat / 2) % 2 === side)
+    const x0 = Math.round(sway * (1 + e * 2))
+    const y0 = Math.round(3 + 1.5 * pulse - 8 * e)
+    ctx.save()
+    ctx.clearRect(0, 0, 160, 140)
+
+    function box(c, x, y, w = 1, h = 1) {
+      ctx.fillStyle = c
+      ctx.fillRect(x0 + x * 4, y0 + y * 4, w * 4, h * 4)
+    }
+    function pair(c, x, y, w = 1, h = 1) {
+      box(c, x, y, w, h)
+      box(c, 40 - w - x, y, w, h)
+    }
+    function span(c, x, y, h = 1) {
+      box(c, x, y, 40 - x * 2, h)
+    }
+    function rows(c, y, lefts) {
+      lefts.forEach((left, i) => span(c, left, y + i))
+    }
+    function sparkle(c, x, y, r) {
+      box(c, x - r, y, 2 * r + 1)
+      box(c, x, y - r, 1, 2 * r + 1)
+      box(ivory, x, y)
+    }
+
+    // Common silhouette. The upper ear tips pop up independently of the face.
+    function cat(fur, shadow, tip, inner, glow) {
+      const t = hit ? 0 : 1
+      pair(ink, 7, 5 + t, 4, 10)
+      pair(ink, 6, 7 + t, 7, 8)
+      pair(ink, 5, 10, 10, 9)
+      pair(ink, 11, 6 + t, 2, 6)
+      pair(ink, 13, 7 + t, 2, 5)
+      rows(ink, 9, [13, 9, 7, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 5, 5, 6, 7, 8, 10, 12, 14, 17])
+      rows(shadow, 10, [14, 10, 8, 7, 6, 6, 6, 6, 6, 6, 5, 5, 6, 6, 7, 8, 9, 11, 13, 15, 18])
+      rows(fur, 10, [15, 11, 9, 7, 7, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 8, 10, 13])
+      pair(fur, 7, 8 + t, 5, 7)
+      pair(fur, 8, 6 + t, 3, 5)
+      pair(fur, 10, 7 + t, 3, 6)
+      pair(fur, 12, 8 + t, 2, 5)
+      pair(fur, 14, 9 + t, 2, 5)
+      pair(glow, 8, 6 + t, 3)
+      pair(glow, 7, 7 + t, 1, 5)
+      pair(glow, 11, 7 + t, 2)
+      pair(tip, 9, 9 + t, 2, 5)
+      pair(tip, 11, 10 + t, 2, 3)
+      pair(inner, 9, 11 + t, 2, 3)
+      pair(inner, 11, 12 + t, 1)
+      pair(glow, 13, 11, 3)
+      span(glow, 16, 10)
+    }
+
+    function smile(light) {
+      rows(light, 22, [14, 12, 11, 11, 12, 13, 15, 17])
+      pair(light, 16, 21, 3)
+      span(ink, 18, 21)
+      span(ink, 19, 22, 2)
+      pair(ink, 16, 24, 3)
+      pair(ink, 15, 23)
+      pair(ink, 14, 23)
+      pair(ink, 14, 22)
+      if (hit) {
+        span(ink, 17, 25, 2)
+        span(ink, 18, 27)
+        span(pink, 18, 26)
+        span(peach, 19, 27)
+      }
+    }
+
+    if (!side) {
+      // Carbon's padded studio band, copper crown, and striped cheeks.
+      rows(ink, 2, [15, 12, 10, 8, 7, 6, 5, 4, 4, 3, 3, 3, 3, 3])
+      rows('#674953', 3, [15, 12, 10, 9, 7, 6, 5, 5, 4, 4, 4, 4])
+      rows('#30263a', 4, [15, 12, 10, 8, 7, 6, 6, 5, 5, 5, 5])
+      rows(ink, 6, [15, 12, 10, 9, 8, 7, 7, 6, 6, 6])
+      pair('#674953', 5, 9, 1, 4)
+      pair('#674953', 4, 12, 1, 3)
+      span(gold, 16, 3)
+      box(ivory, 15, 3, 4)
+      pair(gold, 12, 4, 3)
+      pair(gold, 10, 5, 2)
+      cat('#ff9638', '#e85d26', '#882e3d', peach, '#ffcb61')
+      span('#a03923', 19, 10, 4)
+      pair('#a03923', 15, 11, 2, 3)
+      pair('#a03923', 16, 14)
+      pair('#a03923', 9, 20, 2)
+      pair('#a03923', 9, 23, 3)
+      pair('#ba4025', 10, 25, 2)
+      pair(peach, 11, 21, 3)
+      for (let i = 0; i < 2; i++) {
+        const x = i ? 23 : 11
+        if (blink || (i && wink)) {
+          box(ink, x, 18, 6)
+          box(ink, x + 1, 17, 4)
+        } else {
+          box(ink, x + 1, 15, 4, 6)
+          box(ink, x, 16, 6, 4)
+          box(ivory, x + 1, 16, 2, 2)
+          box('#936476', x + 3, 19, 1)
+        }
+      }
+      smile(ivory)
+      pair('#bd6044', 14, 24)
+      pair('#bd6044', 13, 25)
+      // Heavy yellow shells with black cushions and animated driver lights.
+      pair(ink, 3, 13, 6, 13)
+      pair(ink, 2, 14, 8, 11)
+      pair(ink, 1, 16, 2, 7)
+      pair('#513344', 6, 14, 2, 11)
+      pair('#302035', 7, 15, 2, 9)
+      pair('#b84026', 3, 15, 3, 9)
+      pair(gold, 3, 15, 2, 8)
+      pair(gold, 2, 16, 2, 6)
+      pair(ivory, 3, 15, 2)
+      pair(ivory, 2, 16, 1, 2)
+      pair(ink, 3, 18, 2, 4)
+      pair(hit ? ice : '#ef6736', 3, 19, 1, 2)
+    } else {
+      // Plasma's telescoping beacon and twin satellite dishes.
+      cat(mint, '#159888', violet, pink, ice)
+      span(ink, 18, 5, 6)
+      span(violet, 19, 5, 5)
+      span(ink, 18, 2, 6)
+      span(ink, 17, 3, 4)
+      span(hit ? ivory : pink, 18, 4, 2)
+      span(hit ? pink : violet, 19, 6)
+      span(hit ? gold : pink, 19, 3)
+      box(ivory, 18, 4)
+      pair(ink, 3, 15, 4, 9)
+      pair(ink, 2, 17, 3, 5)
+      pair(violet, 4, 16, 2, 7)
+      pair(pink, 3, 17, 2, 4)
+      pair(ivory, 3, 17, 1, 2)
+      rows(ink, 12, [9, 7, 6, 5, 5, 5, 5, 5, 6, 7, 9])
+      rows(violet, 13, [9, 7, 6, 6, 6, 6, 6, 7, 9])
+      rows('#271c48', 14, [9, 8, 7, 7, 7, 8, 9])
+      span('#a58de6', 9, 13)
+      box(ivory, 10, 13, 6)
+      for (let k = 0; k < 5; k++) {
+        box('#45376f', 19 - k, 14 + k, 2)
+        box('#45376f', 30 - k, 14 + k)
+      }
+      if (blink) {
+        pair(ice, 10, 17, 6)
+      } else {
+        // Left LED is a play chevron, right changes from a cross to a star.
+        for (let k = -2; k <= 2; k++) box(ice, 13 - Math.abs(k), 17 + k, 2)
+        if (wink) {
+          for (let k = -2; k <= 2; k++) box(pink, 24 + Math.abs(k), 17 + k, 2)
+        } else {
+          box(pink, 25, 15, 2, 5)
+          box(pink, 23, 17, 6)
+          if (hit) {
+            box(pink, 24, 16, 4, 3)
+            box(ivory, 25, 17, 2)
+          }
+        }
+      }
+      pair('#1d817a', 9, 23, 3)
+      pair('#1d817a', 10, 25, 3)
+      smile('#d2ffeb')
+      pair(ink, 16, 25, 2)
+      pair(ivory, 17, 25)
+      pair(pink, 12, 23, 2)
+    }
+
+    const accent = side ? pink : gold
+    sparkle(accent, 3, 6, hit ? 2 : 1)
+    sparkle(side ? ice : peach, 36, 9, hit ? 2 : 1)
+    sparkle(side ? pink : gold, 32, 29, e > .3 ? 2 : 1)
+    sparkle(side ? ice : ivory, 7, 28, hit ? 1 : 0)
+    ctx.restore()
+  }
+})()
+
+;// CATNIP PANIC • costume and expression pass for the two original deck badges.
+(() => {
+  const ink = '#100e20', cream = '#fff3ce', gold = '#ffcb49', rose = '#ff548c'
+  const ice = '#a0fff0', violet = '#a58de6', glass = '#271c48', orange = '#ff9638'
+  const tau = 2 * Math.PI
+  const heart = ['.pp.pp.', 'phppppp', 'ppppppp', '.ppppp.', '..ppp..', '...p...']
+  const paw = ['..xxxx..', '.xwwwwx.', 'xwwwwwwx', 'xwpwwpwx', 'xwwppwwx', 'xwppppwx', '.xwwwwx.', '..xxxx..']
+  const coil = ['.xxxxx.', 'x.....x', 'x.xxx.x', 'x...x.x', 'xxxxx.x', '......x', '.xxxxx.']
+  const flame = [
+    '..........r.......',
+    '.........rr.......',
+    '........rrr....r..',
+    '..r....rryr....r..',
+    '..rr...ryyr...rr..',
+    '..ryr.rryyrr.ryr..',
+    '..ryrrryhyrrryyr..',
+    '.rryyyryhhyryyyr..',
+    '.ryyhyhhhhyhhyyr..',
+    '..ryhhhhhhhhhhr...',
+    '...rryyyyyyyrr....',
+    '.....rrrrrrr......'
+  ]
+
+  window.drawPanicCat = function drawPanicCat(ctx, side, energy, beat) {
+    const b = beat % 80
+    const e = Math.max(0, Math.min(1, energy))
+    const rise = b >= 24 && b < 28 || b >= 56 && b < 60
+    const surprise = b >= 28 && b < 32
+    const nap = b >= 48 && b < 56
+    const hyper = b >= 60 && b < 76
+    const feral = hyper || b >= 32 && b < 48
+    const finale = b >= 76
+    const swing = Math.sin(tau * b / 2 + side * Math.PI)
+    const lift = (b % 4) / 4
+    const kick = nap ? .18 + .16 * swing : rise ? lift * .86 : surprise ? .17 : e
+    const clock = nap ? b / 2 : feral ? b * 2 : b
+    window.drawDeckCat(ctx, side, kick, clock)
+
+    // Register the new cels with the bouncing tile origin of drawDeckCat.
+    const dx = Math.round(Math.sin(clock * Math.PI / 2 + side * Math.PI) * (1 + kick * 2))
+    const dy = Math.round(3 + 1.5 * Math.cos(clock * tau) - 8 * kick)
+    const light = side ? ice : cream
+    const accent = side ? rose : gold
+    const eyes = side ? ice : ink
+    const muzzle = side ? '#d2ffeb' : cream
+    ctx.save()
+    function box(c, x, y, w = 1, h = 1) {
+      const px = x * 4 + dx, py = y * 4 + dy
+      const left = Math.max(0, px), top = Math.max(0, py)
+      const width = Math.min(160, px + w * 4) - left
+      const height = Math.min(140, py + h * 4) - top
+      if (width <= 0 || height <= 0) return
+      ctx.fillStyle = c
+      ctx.fillRect(left, top, width, height)
+    }
+    function pair(c, x, y, w = 1, h = 1) {
+      box(c, x, y, w, h)
+      box(c, 40 - w - x, y, w, h)
+    }
+    function tile(sprite, colors, x, y, mirror = false) {
+      sprite.forEach((row, j) => {
+        for (let i = 0; i < row.length; i++) {
+          const c = colors[row[i]]
+          if (c) box(c, x + (mirror ? row.length - i - 1 : i), y + j)
+        }
+      })
+    }
+    function twinkle(x, y, c) {
+      box(c, x - 1, y, 3)
+      box(c, x, y - 1, 1, 3)
+      box(cream, x, y)
+    }
+    function hearts(x, y, c = rose) {
+      tile(heart, {p: c, h: cream}, x, y)
+    }
+    function paws(height) {
+      const colors = {x: ink, w: muzzle, p: side ? '#f375b7' : '#f78978'}
+      const bob = Math.round(swing)
+      tile(paw, colors, 5, height + bob)
+      tile(paw, colors, 27, height - bob, true)
+    }
+    function sleepy(up) {
+      pair(eyes, 11, 17, 1, 2)
+      pair(eyes, 16, 17, 1, 2)
+      pair(eyes, 12, up ? 16 : 19, 4)
+      pair(eyes, 12, up ? 17 : 18, 4)
+    }
+    function blush() {
+      pair('#ff738c', 11, 22, 3)
+      pair('#ffadc6', 12, 23, 2)
+    }
+    function pout(open) {
+      box(muzzle, 14, 23, 12, 4)
+      pair(muzzle, 14, 22, 2)
+      box(ink, 18, 23, 4, open ? 4 : 2)
+      box(ink, 17, 24, 6, open ? 2 : 1)
+      if (open) box(rose, 19, 25, 2)
+    }
+
+    if (b < 24) {
+      // A wink, a blep, and single paw waves on the turnarounds.
+      if ((b + side * 4) % 8 > 6.6) {
+        box(ink, 17, 24, 6, 3)
+        box(ink, 18, 27, 4)
+        box(rose, 18, 25, 4, 2)
+        box('#ffa1b8', 19, 27, 2)
+        tile(paw, {x: ink, w: muzzle, p: rose}, side ? 3 : 29, 24 - Math.round(swing * 2))
+      }
+      ctx.restore()
+      return
+    }
+
+    if (side) box(glass, 9, 14, 22, 7)
+    else pair(orange, 11, 15, 6, 6)
+
+    if (rise) {
+      for (let i = -2; i <= 2; i++) pair(eyes, 14 - Math.abs(i), 17 + i, 3)
+      pout(lift > .62)
+      paws(25 - Math.round(3 * lift))
+      // Ratcheting energy ladders, filling from the bottom up.
+      for (let k = 0; k < Math.floor(12 * lift); k++) {
+        pair(k < 5 ? accent : k < 9 ? light : rose, 1, 23 - 2 * k, 3)
+      }
+      twinkle(16 + Math.round(4 * swing), 6, accent)
+      twinkle(23 - Math.round(4 * swing), 5, light)
+    } else if (surprise) {
+      // The silent beat. Both look at each other, then straight out.
+      const gaze = lift < .62 ? (side ? -1 : 1) : 0
+      pair(cream, 10, 16, 8, 4)
+      pair(cream, 11, 15, 6, 6)
+      for (const x of [13, 25]) box(ink, x + gaze, 17, 2, 2)
+      blush()
+      pout(lift < .68)
+      const drop = Math.round(3 * lift)
+      box('#4cafff', 32, 8 + drop, 3, 3)
+      box(ice, 33, 6 + drop, 1, 3)
+      box(cream, 32, 9 + drop)
+    } else if (feral) {
+      // Two different power sources. A copper fire crown and plasma arcs.
+      if (!side) {
+        const flicker = Math.max(Math.ceil(-dy / 4), Math.round(Math.sin(b * tau)))
+        tile(flame, {r: hyper ? '#fe365b' : '#ff5526', y: gold, h: cream}, 11, flicker, swing < 0)
+        pair('#ff6937', 5, 6 + flicker)
+        pair(gold, 4, 8 - flicker, 1, 2)
+      } else {
+        const tip = Math.round(swing * 2)
+        for (let i = 0; i < 10; i++) {
+          const x = 14 + (i % 5) - 2 + Math.round(tip * (1 - i / 10))
+          pair(hyper ? '#fa59ba' : '#8452fa', x - 1, 2 + i, 4)
+          pair(i > 6 ? ice : cream, x, 2 + i, 2)
+        }
+        pair(ice, 15, 9, 3)
+        twinkle(20, 4, rose)
+      }
+      // Slanted brows, lit irises and inset fangs.
+      pair(ink, 10, 15, 7, 5)
+      pair(ink, 11, 20, 5)
+      pair(light, 11, 16, 5, 4)
+      pair(hyper ? rose : side ? violet : '#f85616', 13, 16, 3, 4)
+      pair(ink, 14, 17, 1, 3)
+      for (let i = 0; i < 4; i++) pair(side ? rose : ink, 10 + i * 2, 14 + i, 2, 2)
+      pair(cream, 12, 17)
+      box(ink, 14, 23, 12, 3)
+      box(ink, 15, 26, 10, 2)
+      box(ink, 17, 28, 6)
+      pair(cream, 15, 23, 3, 2)
+      pair(cream, 16, 25)
+      box(rose, 17, 26 + (e < .35 ? 1 : 0), 6, e < .35 ? 1 : 2)
+      box('#ffa7b5', 18, 27, 2)
+      if (hyper) {
+        paws(23 - Math.round(e * 2))
+        pair(accent, 3, 29, 1, 3)
+        pair(light, 1, 27, 1, 2)
+        pair(light, 8, 32, 1, 2)
+        pair(accent, 5, 11, 1, 2)
+        pair(rose, 1, 10 - Math.round(e * 3), 1, 3)
+      }
+    } else if (nap) {
+      if (side) {
+        tile(coil, {x: ice}, 10, 14)
+        tile(coil, {x: rose}, 23, 14, true)
+        pout(false)
+        for (let i = 0; i < 3; i++) {
+          const a = b * Math.PI / 2 + i * tau / 3
+          twinkle(20 + Math.round(12 * Math.cos(a)), 5 + Math.round(3 * Math.sin(a)), gold)
+        }
+      } else {
+        sleepy(false)
+        blush()
+        const r = Math.round(1.5 + .8 * swing)
+        box('#52a5f8', 23 - r, 25 - r, 2 * r + 1, 2 * r + 1)
+        box(ice, 24 - r, 24 - r, 2 * r - 1)
+        box(ice, 24 - r, 26 + r, 2 * r - 1)
+        box(cream, 24 - r, 25 - r)
+      }
+    } else if (finale) {
+      if (b > 78.9) sleepy(true)
+      else {
+        hearts(10, 15, side ? rose : '#be1749')
+        hearts(23, 15, side ? rose : '#be1749')
+      }
+      blush()
+      paws(24)
+      hearts(1, 6 - Math.round(3 * lift))
+      hearts(32, 8 - Math.round(5 * lift))
+    }
+    ctx.restore()
+  }
+})()
+
+;(()=>{
+function prepare(waves,sync=null){return clashSurface(waves,sync)}
+function clashSurface(waves,sync=null,live=null){
+ let frameIndex=0
+ const canvas=document.createElement('canvas')
+ canvas.width=1920;canvas.height=live?904:1080
+ const g=canvas.getContext('2d',{alpha:false})
+ const cream='#fff2d6',gold='#ffd162',orange='#ff965c',mint='#6ee7d2',red='#ff516b',soft='#b3bac1',dark='#080b10'
+ const tint=[orange,mint],palette=['#ff8b57','#53d8ed','#ffce54','#ba8bff','#97df65','#ff659c','#fb685b','#63e4b7','#5c9aff','#ffa452','#b592fc','#5be498']
+ const cat=[0,1].map(()=>{let c=document.createElement('canvas');c.width=160;c.height=140;return c.getContext('2d')})
+ const t2=n=>String(n).padStart(2,'0')
+ const txt=(s,x,y,sz,c=cream,font='PXL',align='center',w=1800)=>{
+  g.fillStyle=c;g.font='900 '+sz+'px '+font;g.textAlign=align;g.textBaseline='middle'
+  g.fillText(s,x,y,w)
+ }
+ const mono=(s,x,y,sz,c=cream)=>txt(s,x,y,sz,c,'monospace')
+ const rect=(x,y,w,h,r,c)=>{
+  g.fillStyle=c
+  if(!r)return g.fillRect(x,y,w,h)
+  g.beginPath();g.roundRect(x,y,w,h,r);g.fill()
+ }
+ const stroke=(x,y,w,h,r,c,l=2)=>{
+  g.lineWidth=l;g.strokeStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.stroke()
+ }
+ const grad=(y,h,a,b)=>{
+  const v=g.createLinearGradient(0,y,0,y+h)
+  v.addColorStop(0,a);v.addColorStop(1,b);return v
+ }
+ const screw=(x,y)=>{
+  g.save();g.translate(x,y);g.rotate(x*.3+y*.17)
+  rect(-11,-11,22,22,11,'#06080b');rect(-8,-8,16,16,8,grad(-8,16,'#676b6c','#1a1e22'))
+  rect(-7,-2,14,4,2,'#0a0b0c');g.restore()
+ }
+ function bevel(x,y,w,h,c){
+  rect(x-2,y-2,w+4,h+4,7,'#020407')
+  rect(x,y,w,h,5,c);rect(x,y,w,h,5,grad(y,h,'#ffffff27','#0a021f3b'))
+  rect(x+2,y+2,w-4,3,1,'#ffffff57');rect(x+3,y+h-6,w-6,5,1,'#0004')
+ }
+ function tile(x,y,c,size=60,on=false){
+  if(size<36){
+   rect(x+1,y+1,size-2,size-2,2,c);rect(x+2,y+2,size-4,3,0,'#ffffff88');rect(x+2,y+size-5,size-4,4,0,'#04081644');return
+  }
+  g.save();g.translate(x,y);g.scale(size/60,size/60)
+  bevel(3,3,54,54,c)
+  stroke(4,4,52,52,5,on?cream:c,on?3:1.5)
+  rect(13,13,34,32,4,'#2000210f')
+  rect(24,28,12,2,0,'#150c275e');rect(29,23,2,12,0,'#150c275e')
+  if(on){rect(4,4,52,52,5,'#fff6cf32');rect(8,7,10,5,1,cream)}
+  g.restore()
+ }
+ function monitor(frame,x,j){
+  let c=tint[j]
+  rect(x-6,30,312,91,14,dark);stroke(x-6,30,312,91,14,'#404650')
+  for(let i=1;i<12;i++)rect(x+25*i,36,1,78,0,c+'22')
+  for(let i=1;i<4;i++)rect(x,36+20*i,300,1,0,c+'22')
+  g.beginPath()
+  for(let k=0;k<300;k++){
+   let y=76-(live?live.wave[j][k]:waves[frame*600+j*300+k])*.295
+   if(k===0)g.moveTo(x,y);else g.lineTo(x+k,y)
+  }
+  g.strokeStyle=c;g.lineWidth=2.4;g.shadowColor=c;g.shadowBlur=6;g.stroke();g.shadowBlur=0
+  mono(j?'R':'L',x+11,49,16,c)
+ }
+ const X=[289,1031],Y=240
+ const dice=k=>{let v=Math.sin(k*89.351+34.126)*28914;return v-Math.floor(v)}
+ const debris=live?[[],[]]:boards.map((fn,j)=>{
+  let state=fn(287.99)
+  let a=[]
+  for(let [n,v] of state.board.entries())if(v){
+   const x=n%10,y=Math.floor(n/10)
+   a.push({x,y,v,delay:((9-y)*.036+dice(n+j)*.128),spin:(dice(n*3)-.5)*7,vx:(dice(115*n+j)-.5)*160,vy:40*dice(n)})
+  }
+  for(let n=0;n<11;n++){
+   const h=fn(n*16+5).d
+   for(const [x,y] of h.s.cells)a.push({x:h.x+x,y:y-h.s.h-1,v:h.id+1,delay:.18+.078*n,spin:(dice(n)-.5)*4,vx:(dice(n+23)-.5)*103,vy:360+140*dice(n)})
+  }
+  return a
+ })
+ function fall(age){
+  for(const [j,items] of (live?live.debris:debris).entries())for(const item of items){
+   const t=Math.max(0,age-item.delay),dy=t*(item.vy+1010*t)
+   const x=X[j]+item.x*60+item.vx*t,y=Y+item.y*60+dy
+   if(y>1150||y<Y-60)continue
+   g.save()
+   if(y<Y){g.beginPath();g.rect(0,Y,1920,1080);g.clip()}
+   if(t>.18)rect(x+7,y-56,46,87,6,grad(y-56,87,'#ffffff00',palette[item.v-1]+'63'))
+   g.translate(x+30,y+30);g.rotate(item.spin*t*t)
+   tile(-30,-30,palette[item.v-1],60,t<.05)
+   g.restore()
+  }
+ }
+ function sparks(j,state){
+  const d=state.prev,age=state.age/4
+  if(!d||age>1)return
+  const lines=d.rows
+  g.save();g.globalAlpha=(1-age)**1.4
+  for(let k=0;k<(lines?74:13);k++){
+   const x=X[j]+(lines?dice(k)*600:60*(d.x+d.s.w*dice(k)))+(dice(k+34)-.5)*135*age
+   const y=Y+(lines?575:60*(d.y+d.s.h-.5))-age*(35+180*dice(k+2))+108*age*age
+   const c=[cream,gold,tint[j]][k%3]
+   rect(x-4,y-4,8,8,0,c)
+   if(k%4===0){rect(x-9,y-2,18,4,0,c);rect(x-2,y-9,4,18,0,c)}
+  }
+  g.restore()
+ }
+ function drawGrid(j,state,f,q,dead){
+  const x=X[j],c=tint[j],head=Math.floor(f.s*10/16)
+  const hits=j?f.vb:f.va
+  rect(x-6,Y-6,612,612,9,'#04060a');stroke(x-6,Y-6,612,612,9,'#38404c')
+  for(let k=0;k<100;k++){
+   const a=k%10,b=Math.floor(k/10),l=x+60*a,h=Y+60*b
+   rect(l+1,h+1,58,58,5,'#20272d');rect(l+2,h+2,56,56,4,'#090e13')
+   rect(l+24,h+29,12,2,0,'#313b43');rect(l+29,h+24,2,12,0,'#313b43')
+   if(dead)continue
+   if(state.pile[k]){
+    tile(l,h,palette[state.pile[k]-1])
+    if(state.clearing&&(live?state.prev.lines.includes(b):b>=10-state.prev.rows))rect(l+2,h+2,56,56,4,'#fff8d8dc')
+   }
+  }
+  if(dead)return
+  for(let [a,b] of state.d.s.cells){
+   let l=x+(state.d.x+a)*60,h=Y+(state.d.y+b)*60
+   stroke(l+5,h+5,50,50,5,palette[state.d.id]+'96',2.5)
+   rect(l+7,h+7,46,46,3,palette[state.d.id]+'20')
+  }
+  for(let [a,b] of state.cells){
+   const l=x+a*60,h=Y+b*60
+   g.shadowColor=palette[state.d.id];g.shadowBlur=14
+   tile(l,h,palette[state.d.id],60,true);g.shadowBlur=0
+  }
+  const u=x+60*head
+  rect(u+1,Y,58,600,4,'#fff4be14')
+  stroke(u+1,Y,58,600,4,'#fff1c985',2)
+  rect(u+2,Y-4,56,5,1,cream);rect(u+2,Y+599,56,5,1,cream)
+  hits.forEach((v,k)=>{
+   if(v<.18)return
+   const h=Y+(8-k)*60
+   stroke(u+2,h+2,56,56,5,'#fff7dd',3)
+   rect(u+3,h+3,54,54,4,'#fff8d23a')
+  })
+  sparks(j,state)
+ }
+ function player(j,state,f,q,gl,dead,ko){
+  const c=tint[j],x=j?1013:33,cx=j?1784:136,lane=j?1671:249
+  const hits=j?f.vb:f.va
+  const e=dead?0:live?live.energy[j]:sync?sync.hit[frameIndex][j]:Math.min(1,Math.max(...hits)*1.23)*Math.exp(-1.3*(q%1))
+  const down=gl||dead
+  const active=state.prev?.rows&&state.age<5&&!down
+  const col=dead?red:c
+  rect(x,154,874,734,14,'#05070a');stroke(x,154,874,734,14,'#484f59',2)
+  rect(x+5,159,864,724,11,grad(159,724,'#262d35','#101319'))
+  stroke(x+6,160,862,722,10,col,2)
+  rect(x+9,163,856,61,8,grad(163,61,c, j?'#4aafa5':'#d8764d'))
+  rect(x+9,164,856,3,1,'#ffffff66')
+  txt(j?'B':'A',x+53,197,47,dark)
+  rect(x+97,169,383,49,6,dark)
+  txt(j?'PLASMA':'CARBON',x+289,196,34,c)
+  const msg=live?state.message:ko?'K.O.':dead?'OFFLINE':gl?'JAMMED':active?(state.prev.rows===2?'DOUBLE!':'+1 LINE'):state.age<1.6&&state.prev?'LOCK!':'PLAY'
+  bevel(x+493,171,210,45,active?gold:down?red:'#262e35')
+  txt(msg,x+598,196,24,active||down?dark:cream)
+  bevel(x+716,171,137,45,down?'#502638':'#182128')
+  mono(live?state.role:dead?'--':gl?'! ! !':'KIT '+(j?'02':'01'),x+784,196,23,down?'#ff8b97':c)
+  const beat=q/4,face=live?state.face:dead?29.25:gl?28+(beat%3):beat>=48?60+beat%15:beat
+  drawPanicCat(cat[j],j,e,face)
+  if(ko){
+   const z=cat[j]
+   for(const a of [13,26]){
+    z.fillStyle=j?'#271c48':'#ff9638';z.fillRect(4*a-13,59,32,28)
+    z.fillStyle=j?'#ff78ae':'#251624'
+    for(let k=-2;k<=2;k++)for(let d of [-1,1])z.fillRect(a*4+4*k,69+d*4*k,7,5)
+   }
+  }
+  g.imageSmoothingEnabled=false
+  g.drawImage(cat[j].canvas,cx-92+(gl?Math.sin(beat*42)*7:0),246,184,161)
+  g.imageSmoothingEnabled=true
+  rect(cx-83,419,166,135,10,dark);stroke(cx-83,419,166,135,10,'#46505b')
+  mono('LINES',cx,449,25,soft)
+  g.shadowColor=col;g.shadowBlur=10
+  txt(ko&&!live?'XX':t2(state.score),cx,507,67,col)
+  g.shadowBlur=0
+  rect(cx-83,572,166,169,10,dark);stroke(cx-83,572,166,169,10,'#46505b')
+  mono('NEXT',cx,600,23,soft)
+  if(down)txt(dead?'—':'?',cx,677,64,red)
+  else{
+   const next=state.next.r,u=Math.min(32,106/next.h)
+   for(const [a,b] of next.cells)tile(cx+(a-next.w/2)*u,672+(b-next.h/2)*u,palette[state.next.id],u)
+  }
+  for(let k=0;k<3;k++){
+   const l=cx-83+k*57,hot=live?state.press===k:!dead&&(gl?Math.floor(q*4+k)%2:k===1?state.age%4<1.5:k===0?state.x<3:state.x>=4)
+   bevel(l,760,51,60,hot?c:'#333b44')
+   txt(['◀','↻','▶'][k],l+25,792,k===1?32:22,hot?dark:cream,'Arial')
+  }
+  const names=['ACC','SUB','BELL','TOM','OPEN','RIM','HAT','SNARE','KICK','ACC']
+  for(let b=0;b<10;b++){
+   const h=Y+b*60,on=!dead&&hits[8-b]>.18
+   rect(lane-32,h+3,64,54,4,on?gold:'#0a1015')
+   txt(names[b],lane,h+32,18,on?dark:['#e4d7cc','#ff9eae','#bba8ff','#90d9ff',mint,'#caadfc','#e4de89',gold,'#ff9779',soft][b],'monospace','center',59)
+  }
+  drawGrid(j,state,f,q,dead)
+  const label=dead?'—':voiceNames.filter((_,k)=>hits[k]>.18).join(' + ').toUpperCase()||'—'
+  mono(label,x+437,864,20,dead?red:c)
+ }
+ function header(i,q,gl,dead){
+  rect(29,20,1862,112,16,grad(20,112,'#262d36','#101419'));stroke(29,20,1862,112,16,'#080b0f',3)
+  for(const x of [51,1869])for(const y of [43,108])screw(x,y)
+  txt('PXL',146,78,50,cream);txt('LIFE',295,78,50,orange)
+  monitor(i,397,0);monitor(i,1223,1)
+  g.save();g.translate(965,74);g.transform(1,0,-.12,1,0,0)
+  txt('CATNIP',-5,5,45,'#000','PXL','right')
+  txt('CLASH',6,5,45,'#000','PXL','left')
+  txt('CATNIP',-5,1,45,orange,'PXL','right')
+  txt('CLASH',6,1,45,mint,'PXL','left')
+  g.restore()
+  for(let k=0;k<20;k++)rect(743+22*k,110,17,5,1,dead?red:k<=q/16?cream:'#434954')
+  for(const [x,name,v] of [[1621,'BAR',t2((q>>4)%100+1)],[1766,'BPM',gl?'???':dead?'---':live?String(live.bpm):'160']]){
+   mono(name,x,45,19,soft);rect(x-64,60,128,56,8,dark);mono(v,x,91,42,x===1621?gold:gl||dead?red:cream)
+  }
+ }
+ function strip(states,q,f,gl,dead,ko){
+  rect(31,906,1858,148,15,grad(906,148,'#282e34','#0e1016'));stroke(31,906,1858,148,15,'#080a0c',3)
+  rect(49,920,383,119,11,dark);stroke(49,920,383,119,11,'#3c444c')
+  const diff=states[0].score-states[1].score
+  const label=ko?'BOTH OUT':dead?'FREE FALL':gl?'GLITCH':diff===0?'TIED':diff>0?'CARBON':'PLASMA'
+  const color=gl||dead?red:diff===0?gold:diff>0?orange:mint
+  txt(label,241,965,47,color,'PXL','center',355)
+  mono(ko?'0 LIVES':dead?'FLOOR LOST':gl?'INPUT LAG':diff===0?'HEAD TO HEAD':'LEADS BY '+Math.abs(diff),241,1012,23,cream)
+  for(const j of [0,1])txt(j?'B':'A',474,963+50*j,33,tint[j])
+  for(let k=0;k<16;k++){
+   let l=514+82*k+14*(k>>2),head=!dead&&k===f.s
+   mono(t2(k+1),l+37,927,20,head?cream:soft)
+   const frame=tape[(Math.floor(q/16)*16)+k]
+   for(let j=0;j<2;j++){
+    const y=941+j*50,lit=frame.par.route[k]&(1<<j)
+    const v=Math.max(...(j?frame.vb:frame.va))
+    const col=dead?'#20252c':lit?tint[j]:'#252b33'
+    bevel(l,y,74,43,col)
+    if(!head&&lit&&!dead)rect(l,y,74,43,5,'rgba(4,8,12,'+(.55-.5*v)+')')
+    rect(l+18,y+18,38,7,2,head&&lit?cream:'#070b0fb0')
+   }
+   if(head){stroke(l-4,937,82,102,9,cream,4);rect(l-3,911,80,30,6,cream);mono(t2(k+1),l+37,927,22,dark)}
+  }
+ }
+ function centre(q,gl,dead){
+  rect(916,159,88,724,12,'#080b10')
+  for(const j of [0,1]){
+   const h=Math.round(14*(live?live.level[j]:sync?sync.level[frameIndex][j]:clamp(Math.max(...(j?tape[q|0].vb:tape[q|0].va))+.15*Math.sin(q*2))))
+   for(let k=0;k<14;k++)for(let d of [-1,1]){
+    let x=926+36*j,y=515+d*(83+k*18)
+    rect(x,y,31,11,2,dead?'#29212a':gl?red:k<h?(k>11?gold:tint[j]):'#242932')
+   }
+  }
+  g.save();g.translate(960,521);g.transform(1,0,-.14,1,0,0)
+  txt(dead?'×':'VS',0,0,dead?66:39,dead?red:cream)
+  g.restore()
+ }
+ function breakUp(q,z){
+  const n=sync||live?z?.[1]:Math.floor(q*3.1),f=clamp((q-101)/180),power=sync||live?z?.[2]:z?f:0
+  if(!z)return
+  for(let k=0;k<3+power*15;k++){
+   const h=4+Math.floor(dice(n+k*3)*34),y=sync||live?150+Math.floor(dice(n*13+k)*855):35+Math.floor(dice(n*13+k)*970)
+   const shift=Math.round((dice(k*8+n)-.5)*(30+power*157))
+   g.drawImage(canvas,0,y,1920,h,shift,y,1920,h)
+   rect(0,y,1920,h,0,k%2?'#ff346521':'#24ffff23')
+  }
+  for(let i=0;i<(sync||live?Math.round(5+power*29):30);i++){
+   const y=240+Math.floor(dice(i+n*4)*10)*60,x=X[i%2]+Math.floor(dice(i*9+n)*10)*60
+   rect(x,y+8+(n+i)%32,60,3+(n+i)%9,0,i%2?'#ff6683a3':'#7efcff9a')
+  }
+ }
+ if(live)return {canvas,paint(states,f,q,gl,elapsed){
+  rect(0,0,1920,904,0,grad(0,904,'#30363d','#161a21'))
+  header(0,q,gl,false)
+  for(const y of [139,892])for(let x=45;x<1880;x+=22){
+   const left=x<960,phase=((left?-x:x)/22+q/2+200)%7
+   g.save();g.translate(x,y);g.transform(1,0,left?-.7:.7,1,0,0)
+   rect(0,0,15,7,0,phase<1?cream:phase<3?(left?orange:mint):'#484450')
+   g.restore()
+  }
+  centre(q,gl,false)
+  states.forEach((v,j)=>player(j,v,f,q,gl,v.lost,v.lost&&elapsed>.5))
+  if(gl)breakUp(q,gl)
+  if(elapsed>=0)fall(elapsed)
+ }}
+ window.draw=i=>{
+  frameIndex=i
+  const q=i/30/dt,age=sync?(i-sync.drop)/30:(q-288)*dt
+  const dead=sync?i>=sync.drop:q>=288,ko=sync?i>=sync.ko:q>=308,gl=sync?sync.events[i]:fault(q)
+  // Restart the held move on each recorded subdivision, leaving the
+  // oscilloscope and level meters on the continuous audio clock.
+  const play=sync?(gl?(gl[0]+i-gl[1])/30/dt:q):jam(q),f=tape[Math.floor(play)]
+  const states=boards.map(b=>b(Math.min(play,287.99)))
+  rect(0,0,1920,1080,0,'#07090b');rect(12,9,1896,1062,24,grad(9,1062,'#30363d','#161a21'))
+  stroke(12,9,1896,1062,24,'#50575c')
+  header(i,play,gl,dead)
+  for(const y of [139,892]){
+   for(let x=45;x<1880;x+=22){
+    let left=x<960,phase=((left?-x:x)/22+q/2+200)%7
+    g.save();g.translate(x,y);g.transform(1,0,left?-.7:.7,1,0,0)
+    rect(0,0,15,7,0,dead?red:phase<1?cream:phase<3?(left?orange:mint):'#484450')
+    g.restore()
+   }
+  }
+  centre(play,gl,dead)
+  states.forEach((v,j)=>player(j,v,f,play,gl,dead,ko))
+  strip(states,play,f,gl,dead,ko)
+  breakUp(q,gl)
+  if(dead)fall(age)
+  if(ko){
+   const t=Math.min(1,sync?(i-sync.ko)/3.4:(q-308)/1.2)
+   g.save();g.translate(960,530)
+   const scale=1+.12*Math.sin(Math.PI*t)+(sync&&i>=sync.punch?.066*Math.exp(-(i-sync.punch)*.8):0)
+   g.scale(scale,scale)
+   rect(-559,-98,1118,196,14,'#03060a')
+   stroke(-551,-90,1102,180,10,red,4)
+   for(let j of [-1,1])for(let n=0;n<3;n++)rect(j*510-6,-24+20*n,12,10,1,j===-1?orange:mint)
+   g.shadowColor='#ff334870';g.shadowBlur=18
+   txt('GAME OVER',0,-14,101,red);g.shadowBlur=0
+   mono('CARBON   K.O.     ×     PLASMA   K.O.',0,55,26,cream)
+   g.restore()
+   if(sync&&i>=sync.punch&&i<sync.punch+2)breakUp(q,[0,sync.punch,i===sync.punch?.39:.12])
+  }
+  return canvas
+ }
+}
+
+// Catnip Clash. Both players get the same shuffled queue. A row is a drum
+// phrase: eight occupied cells arm it for removal on the next quarter note.
+const forms=['111','11/10','101/111','110/011','111/010','010/111/010','111/100','11/11','01/11/01','11/11/01','111/011','11/10/10']
+const shapes=forms.map((form,id)=>{
+ let cells=form.split('/').flatMap((r,y)=>[...r].flatMap((v,x)=>v==='1'?[[x,y]]:[]))
+ return Array.from({length:4},()=>{
+  const w=Math.max(...cells.map(c=>c[0]))+1,h=Math.max(...cells.map(c=>c[1]))+1
+  const s={cells,w,h,id}
+  cells=cells.map(([x,y])=>[h-1-y,x])
+  return s
+ })
+})
+function makeMatch(cpu,random=Math.random){
+ const bag=[1,4,0,6]
+ function piece(i){
+  if(i>=bag.length){
+   const batch=shapes.map((_,n)=>n)
+   while(batch.length)bag.push(batch.splice(Math.floor(random()*batch.length),1)[0])
+  }
+  return bag[i]
+ }
+ const goal=8
+ const sides=[0,1].map(j=>{
+  const pile=Array(100).fill(0)
+  ;[0,1,2,6,7,8].forEach((x,i)=>pile[90+x]=[3,3,6,6,8,8][i])
+  return {pile,j,score:0,index:0,waiting:[],lost:false,press:-1,until:-1,prev:null}
+ })
+ const result={sides,cpu,goal,step:-1,winner:null,events:[],move,advance,board,view}
+ const fits=(v,s,x,y)=>s.cells.every(([a,b])=>x+a>=0&&x+a<10&&y+b>=0&&y+b<10&&!v.pile[(b+y)*10+x+a])
+ function land(v,s,x,y){
+  while(fits(v,s,x,y+1))y++
+  return y
+ }
+ function board(v){
+  const cells=v.pile.slice()
+  if(!v.waiting.length&&!v.lost)for(const [a,b] of v.s.cells)cells[(v.y+b)*10+v.x+a]=v.s.id+1
+  return cells
+ }
+ const lines=pile=>Array.from({length:10},(_,i)=>i).filter(i=>pile.slice(i*10,i*10+10).filter(Boolean).length>=8)
+ function plan(v){
+  let best=-Infinity,target
+  for(const s of shapes[v.s.id])for(let x=0;x<=10-s.w;x++){
+   if(!fits(v,s,x,0))continue
+   const y=land(v,s,x,0),test=board({...v,x,y,s})
+   const n=lines(test).length
+   const h=Array.from({length:10},(_,k)=>{let b=0;while(b<10&&!test[k+10*b])b++;return 10-b})
+   const holes=h.reduce((a,b)=>a+b,0)-test.filter(Boolean).length
+   const slope=h.slice(1).reduce((a,b,i)=>a+Math.abs(b-h[i]),0)
+   const score=7*n-2*holes-.48*slope-1.6*Math.max(...h)+random()*2
+   if(score>best){best=score;target={s,x}}
+  }
+  return target
+ }
+ function spawn(v){
+  const id=piece(v.index++)
+  v.s=shapes[id][0];v.next={id:piece(v.index),r:shapes[piece(v.index)][0]}
+  v.y=0;v.x=Math.floor((10-v.s.w)/2);v.started=result.step
+  if(!fits(v,v.s,v.x,0)){
+   v.lost=true;return
+  }
+  if(cpu&&v.j)v.target=plan(v)
+ }
+ function settle(){
+  const [a,b]=sides
+  if(a.lost||b.lost||Math.max(a.score,b.score)>=goal){
+   const winner=a.lost===b.lost?(a.score===b.score?-1:a.score>b.score?0:1):a.lost?1:0
+   result.winner=winner
+   sides.forEach(v=>v.lost=winner!==v.j)
+  }
+ }
+ function move(j,key){
+  const v=sides[j]
+  if(v.waiting.length||v.lost||result.winner!==null)return false
+  let {s,x,y}=v
+  if(key==='turn'){
+   const list=shapes[s.id];s=list[(list.indexOf(s)+1)%4]
+   const shift=[0,-1,1,-2,2].find(i=>fits(v,s,x+i,y))
+   if(shift==null)return false
+   x+=shift
+  }else if(key==='left'||key==='right')x+=key==='left'?-1:1
+  else if(key==='drop'||key==='down'){
+   if(key==='down'&&fits(v,s,x,y+1))y++
+   else{
+    v.y=land(v,s,x,y);v.pile=board(v)
+    v.waiting=lines(v.pile)
+    v.prev={s,x,y:v.y,lines:v.waiting,rows:v.waiting.length,step:result.step}
+    result.events.push([j,'lock'])
+    if(!v.waiting.length)spawn(v)
+    settle()
+    return true
+   }
+  }else return false
+  if(!fits(v,s,x,y))return false
+  Object.assign(v,{s,x,y})
+  if(key!=='down'){
+   v.press=['left','turn','right'].indexOf(key);v.until=result.step+2
+   if(key==='turn')result.events.push([j,'turn'])
+  }
+  return true
+ }
+ function advance(){
+  if(result.winner!==null)return
+  const k=++result.step
+  if(k%4===0){
+   for(const v of sides)if(v.waiting.length){
+    const keep=v.pile.filter((_,i)=>!v.waiting.includes(i/10|0))
+    v.score+=v.waiting.length
+    v.pile=Array(100-keep.length).fill(0).concat(keep);v.waiting=[]
+    result.events.push([v.j,'clear']);v.prev.step=k;spawn(v)
+   }
+   settle()
+  }
+  if(result.winner!==null)return
+  const rate=k<160?4:k<320?3:2
+  for(const v of sides){
+   const age=k-v.started
+   if(v.waiting.length||!age)continue
+   if(v.j&&cpu){
+    if(age>=24-Math.min(10,Math.floor(k/48)))move(1,'drop')
+    else if(v.target&&v.s!==v.target.s&&age<=4)move(1,'turn')
+    else if(v.target&&v.x!==v.target.x&&age<=10)move(1,v.x<v.target.x?'right':'left')
+    else if(age%rate===0)move(1,'down')
+   }else if(age%rate===0)move(v.j,'down')
+  }
+ }
+ function view(v,q){
+  const {s,x,y,prev,waiting,score,next}=v
+  const fixed=waiting.length||v.lost
+  return {d:{x,y:fixed?y:land(v,s,x,y),s:fixed?{cells:[]}:s,id:s.id},x,y,score,next,prev,
+   cells:fixed?[]:s.cells.map(([a,b])=>[x+a,y+b]),pile:v.pile,age:prev?q-prev.step:99,
+   clearing:!!waiting.length,press:v.until>q?v.press:-1,lost:v.lost}
+ }
+ sides.forEach(spawn)
+ return result
+}
+
+// The same sprite cels and console used by the film, driven by live gameplay.
+const dlg=document.createElement('dialog')
+dlg.id='clash';dlg.setAttribute('aria-label','Catnip Clash')
+dlg.innerHTML=`<div class="tools"><button id="clashPlay">START</button><button id="opponent">VS CPU</button><button id="rematch">RESTART</button><output aria-live="polite"></output><button id="keepBeat">KEEP BEAT</button><button id="clashExit">EXIT ×</button></div><div class="controls"></div>`
+document.body.append(dlg)
+const get=k=>dlg.querySelector('#'+k)
+const launch=key('CLASH',1519,54,143,74,'Catnip Clash · falling blocks · C',openGame,'#ffb753')
+launch.id='clashButton'
+const badges=[...rack.querySelectorAll('.crest')].map((e,j)=>{
+ const c=document.createElement('canvas');c.width=160;c.height=140
+ e.replaceChildren(c);hint(e,(j?'Plasma':'Carbon')+' · play Catnip Clash')
+ e.onclick=openGame
+ return c.getContext('2d')
+})
+const live={wave:[new Float32Array(300),new Float32Array(300)],energy:[0,0],level:[0,0],bpm:160,debris:[[],[]]}
+const surface=clashSurface(null,null,live)
+dlg.prepend(surface.canvas)
+// Keep a full-size board for each player on narrow portrait screens.
+const portrait=document.createElement('canvas')
+portrait.width=894;portrait.height=1564;portrait.className='portrait';portrait.hidden=true
+dlg.prepend(portrait)
+function fitGame(){
+ const stack=!nativeMode&&innerWidth<=620&&innerHeight>=innerWidth*1.32
+ dlg.classList.toggle('stacked',stack)
+ portrait.hidden=!stack;surface.canvas.hidden=stack
+ if(!stack)return
+ const g=portrait.getContext('2d')
+ g.drawImage(surface.canvas,0,0,1920,146,0,0,894,68)
+ for(const j of [0,1])g.drawImage(surface.canvas,j?1003:23,147,894,748,0,68+748*j,894,748)
+}
+let game,phase='closed',cpu=true,raf=0,job=0,serial=0,endTime=0,jamTime=0,wasPlaying=false,settings
+let prevNative=-1,lastTime=0,next=0,stepMs=93.75,shownStep=0,meters,lastFrameTime=0
+let hitFrame={s:0,va:Array(8).fill(0),vb:Array(8).fill(0)}
+const namesAB=['CARBON','PLASMA'],keys=[['KeyA','KeyW','KeyD','KeyS','Space'],['ArrowLeft','ArrowUp','ArrowRight','ArrowDown','Enter']]
+const actions=['left','turn','right','down','drop']
+const pads=keys.map((list,j)=>{
+ const row=document.createElement('div')
+ row.className='pads'
+ row.innerHTML='<b>'+namesAB[j]+'</b>'
+ for(const [k,code] of list.entries()){
+  const b=document.createElement('button')
+  b.textContent=(j?['◀','↻','▶','▼','DROP ↵']:['◀ A','↻ W','D ▶','▼ S','DROP ␣'])[k]
+  b.setAttribute('aria-label',namesAB[j]+' '+actions[k]+' · '+code)
+  b.onpointerdown=e=>{if(e.button===0){e.preventDefault();command(j,k)}}
+  b.onclick=e=>{if(!e.detail)command(j,k)}
+  row.append(b)
+ }
+ if(j)row.insertAdjacentHTML('beforeend','<span>CPU · arrows control Carbon</span>')
+ dlg.querySelector('.controls').append(row)
+ return row
+})
+function ui(msg){
+ const active=phase==='play',ready=phase==='ready',over=phase==='over'
+ get('clashPlay').textContent=active?'PAUSE':ready?'START':over?'PLAY AGAIN':phase==='arming'?'STARTING…':'RESUME'
+ get('clashPlay').disabled=phase==='arming'
+ get('opponent').textContent=cpu?'VS CPU':'2 PLAYERS'
+ get('opponent').disabled=active||phase==='arming'
+ get('opponent').title='Switch opponent and reset the match'
+ get('keepBeat').disabled=ready||phase==='arming'
+ for(const [j,row] of pads.entries())for(const b of row.querySelectorAll('button')){
+  b.hidden=j===1&&cpu;b.disabled=!active
+ }
+ pads[1].querySelector('span').hidden=!cpu
+ dlg.querySelector('output').textContent=msg||(over?(game.winner<0?'DRAW':namesAB[game.winner]+' WINS!'):ready?'8 cells clear on beat · first to 8 lines':active?'8 cells = 1 line · P pauses':'PAUSED')
+}
+function boardsNow(){return game.sides.map(v=>Uint8Array.from(game.board(v),x=>+!!x))}
+function publish(){
+ if(!nativeMode)return
+ const [a,b]=boardsNow()
+ post({arcade:phase==='play'?2:1,a:[...a],b:[...b]})
+}
+function sendSound(j,k){
+ if(nativeMode)return post({tap:1+8*j+k})
+ const v=Array(8).fill(0);v[k]=.62
+ audio.play(v,audio.c.currentTime,settings,j)
+}
+function changes(){
+ for(const [j,type] of game.events){
+  if(type==='clear')jamTime=performance.now()
+  sendSound(j,type==='clear'?6:type==='lock'?5:3)
+ }
+ game.events.length=0
+ publish()
+ if(game.winner!==null&&phase==='play'){
+  endTime=performance.now()
+  live.debris=game.sides.map(v=>v.lost?game.board(v).flatMap((t,n)=>t?[{
+   x:n%10,y:n/10|0,v:t,delay:Math.random()*.16,spin:Math.random()*6-3,vx:Math.random()*170-85,vy:85
+  }]:[]):[])
+  phase='over';clearTimeout(job);publish();ui()
+ }
+}
+function command(j,k){
+ if(phase!=='play'||(cpu&&j===1))return
+ if(game.move(j,actions[k]))changes()
+}
+function soundStep(){
+ if(phase!=='play')return
+ if(!audio||audio.c.state!=='running'){pause('Output paused · resume to retry');return}
+ const now=audio.c.currentTime
+ if(next<now-.06)next=now+.006
+ if(next<=now+.026){
+  game.advance()
+  const [a,b]=boardsNow(),s=game.step%16
+  const ev=engine.dual(a,b,a,b,s,0,settings,1,s)
+  audio.playStep(ev,next,settings)
+  hitFrame={s,va:ev.va,vb:ev.vb}
+  lastTime=performance.now()+1000*(next-now);shownStep=game.step
+  changes();next+=.09375
+ }
+ if(phase==='play')job=setTimeout(soundStep,12)
+}
+function nativeFrame(f){
+ if(phase!=='play'||!f.arcadeL||!f.running||f.routeStep<0)return
+ live.bpm=Math.round(f.bpm);stepMs=15000/f.bpm
+ for(const [j,wave] of live.wave.entries()){
+  const source=j?f.arcadeR:f.arcadeL
+  for(let k=0;k<300;k++)wave[k]=125*Math.tanh(source[Math.floor(k*256/300)]*4)
+ }
+ if(f.routeStep===prevNative)return
+ const advance=prevNative<0?1:(16+f.routeStep-prevNative)%16
+ prevNative=f.routeStep
+ for(let k=0;k<advance;k++)game.advance()
+ hitFrame={s:f.routeStep,va:f.hitsA,vb:f.hitsB}
+ lastTime=performance.now();shownStep=game.step;changes()
+}
+function hookMeters(){
+ if(meters?.source===audio)return
+ const split=audio.c.createChannelSplitter(2)
+ audio.meter.connect(split)
+ const pair=[0,1].map(j=>{
+  const meter=audio.c.createAnalyser();meter.fftSize=1024
+  split.connect(meter,j)
+  return {meter,buf:new Float32Array(1024)}
+ })
+ meters={source:audio,pair}
+}
+async function start(){
+ if(phase==='arming')return
+ if(phase==='play')return pause()
+ if(phase==='over')resetGame()
+ const tag=++serial
+ phase='arming';ui()
+ try{
+  if(!nativeMode){
+   await arm()
+   if(tag!==serial)return
+   settings={...structuredClone(p),bpm:160,length:16,kit:0,kitB:2,freeze:true,freezeB:true,anchor:true,routeOn:true,routeLink:true,routePoly:true,route:Array(16).fill(3),groove:0}
+   audio.set(settings);hookMeters();next=audio.c.currentTime+.015
+  }
+  phase='play';ui()
+  if(nativeMode){prevNative=-1;publish()}else soundStep()
+ }catch(err){if(tag===serial)pause('Audio unavailable · '+err.message)}
+}
+function silence(){
+ ++serial;clearTimeout(job)
+ if(!nativeMode)audio?.stop()
+ live.wave.forEach(w=>w.fill(0))
+}
+function pause(msg){
+ silence();phase='paused';publish();ui(msg)
+}
+function resetGame(){
+ silence();phase='ready';game=makeMatch(cpu);shownStep=0
+ hitFrame={s:0,va:Array(8).fill(0),vb:Array(8).fill(0)}
+ stepMs=93.75;live.bpm=160;prevNative=-1;jamTime=0;live.debris=[[],[]]
+ publish();ui()
+}
+function openGame(){
+ if(dlg.open||panel.open)return
+ if(performing)endShow()
+ wasPlaying=running&&!nativeMode
+ if(wasPlaying)stop()
+ clearTimeout(toast);tip.className=''
+ resetGame();dlg.showModal();get('clashPlay').focus()
+ lastFrameTime=0;drawGame(performance.now())
+}
+function exit(keep=false,cancel=false){
+ if(!dlg.open)return
+ const captured=keep?boardsNow():null
+ silence();phase='closed';cancelAnimationFrame(raf)
+ if(nativeMode)post({arcade:0})
+ else audio?.set(p)
+ dlg.close()
+ if(keep){
+  checkpoint()
+  ;[A,B]=captured;name='Carbon Clash';nameB='Plasma Clash'
+  Object.assign(p,{freeze:true,freezeB:true,kit:0,kitB:2,bpm:160,length:16,groove:0,anchor:true,routeOn:true,routeLink:true,routePoly:true})
+  p.route.fill(3);dials.forEach(d=>d());refresh()
+  if(nativeMode)flush()
+  notice('Clash beat captured · Undo restores your patch')
+ }
+ if(!nativeMode&&!cancel&&wasPlaying)toggle()
+}
+function drawGame(now){
+ if(!dlg.open)return
+ raf=requestAnimationFrame(drawGame)
+ if(now-lastFrameTime<32)return
+ lastFrameTime=now
+ const playing=phase==='play',over=phase==='over',elapsed=over?(now-endTime)/1000:-1
+ const q=shownStep+(playing?clamp((now-lastTime)/stepMs):0)
+ const gl=playing&&jamTime&&now-jamTime<125?[0,Math.floor(now/45),.23]:null
+ for(let j=0;j<2;j++){
+  const wave=live.wave[j]
+  if(!nativeMode&&meters&&(playing||over)&&audio===meters.source){
+   const {meter,buf}=meters.pair[j]
+   meter.getFloatTimeDomainData(buf)
+   for(let k=0;k<300;k++)wave[k]=125*Math.tanh((buf[3*k]+buf[3*k+1]+buf[3*k+2])*1.5)
+  }else if(!playing)wave.fill(0)
+  live.level[j]=clamp(Math.sqrt(wave.reduce((a,b)=>a+b*b,0)/300)/65)
+  live.energy[j]=playing?clamp(Math.max(...(j?hitFrame.vb:hitFrame.va))*Math.exp(-1.6*(q%1))+live.level[j]*.7):0
+ }
+ const states=game.sides.map(v=>{
+  const state=game.view(v,q),beat=q/4
+  state.role=v.j?(cpu?'CPU':'P2'):'P1'
+  state.message=over?(v.lost?'K.O.':'WINNER'):!playing?(phase==='ready'?'READY':'PAUSE'):v.waiting.length?'CLEAR!':state.age<3&&v.prev?.rows?'+'+v.prev.rows+' LINE':state.age<1.6?'LOCK!':'PLAY'
+  state.face=over?(v.lost?29.25:76.5+elapsed%2):!playing?now/1000%16:gl?29:state.age<4&&v.prev?.rows?77:beat%16<4?24+beat%4:60+beat%15
+  return state
+ })
+ surface.paint(states,hitFrame,q,gl,elapsed)
+ fitGame()
+}
+get('clashPlay').onclick=start
+get('opponent').onclick=()=>{cpu=!cpu;resetGame()}
+get('rematch').onclick=()=>{resetGame();start()}
+get('clashExit').onclick=()=>exit()
+get('keepBeat').onclick=()=>exit(true)
+dlg.oncancel=e=>{e.preventDefault();exit()}
+surface.canvas.onpointerdown=portrait.onpointerdown=e=>{
+ if(phase!=='play')return
+ const b=e.currentTarget.getBoundingClientRect()
+ let x=(e.clientX-b.left)*e.currentTarget.width/b.width,y=(e.clientY-b.top)*e.currentTarget.height/b.height
+ if(e.currentTarget===portrait){
+  if(y<68)return
+  x+=y<816?23:1003;y=147+(y-68)%748
+ }
+ const j=+(x>960),cx=j?1784:136
+ if(y>=750&&y<=830&&Math.abs(x-cx)<84)command(j,Math.floor((x-cx+84)/56))
+ else if(y>=240&&y<840&&Math.abs(x-(j?1331:589))<=300)command(j,4)
+}
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return
+ if(!dlg.open){
+  if(e.code==='KeyC'&&!e.repeat&&!panel.open&&!performing){e.preventDefault();openGame()}
+  return
+ }
+ if(e.code==='Tab')return
+ e.stopImmediatePropagation()
+ if(e.code==='Escape'){e.preventDefault();exit();return}
+ if(phase==='over'&&e.code==='Enter'&&performance.now()-endTime<900){e.preventDefault();return}
+ if(e.code==='KeyP'){e.preventDefault();if(!e.repeat)start();return}
+ if(phase!=='play'){
+  if(e.code==='Space'){e.preventDefault();if(!e.repeat&&(phase!=='over'||performance.now()-endTime>900))start()}
+  return
+ }
+ for(let j=0;j<2;j++){
+  const k=keys[j].indexOf(e.code)
+  if(k<0)continue
+  e.preventDefault()
+  if(!e.repeat||(k!==4&&k!==1))command(cpu?0:j,k)
+  return
+ }
+},true)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='play')pause()})
+window.addEventListener('pagehide',()=>exit(false,true))
+window.clash={get active(){return dlg.open},get phase(){return phase},get match(){return game},frame:nativeFrame,cancel:()=>exit(false,true)}
+let lastBadge=0,clock=0
+function animateBadges(t){
+ if(window.rendering)return
+ requestAnimationFrame(animateBadges)
+ if(t-lastBadge<(running?40:140))return
+ clock+=(t-lastBadge)*(running?(Number(bpm.textContent)||p.bpm)/60000:.00065)
+ lastBadge=t
+ if(dlg.open||badges[0].canvas.getBoundingClientRect().bottom<0)return
+ badges.forEach((g,j)=>{
+  const energy=running?clamp(Math.max(...(j?hitsB:hitsA))+volume*2):.14
+  const beat=running?clock%32:clock%16
+  drawPanicCat(g,j,energy,running&&beat>=8&&beat<24?60+(beat-8)%15:beat)
+ })
+}
+requestAnimationFrame(animateBadges)
+
+if(!nativeMode){
+ const shortcut=()=>{if(location.hash==='#clash')openGame()}
+ window.addEventListener('hashchange',shortcut)
+ shortcut()
+}
+
+})()
 </script></body></html>

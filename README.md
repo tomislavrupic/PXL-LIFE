@@ -4,6 +4,12 @@ A cellular drum machine by Pixel Records. Two independent grids share a clock. D
 
 [Play in your browser](https://tomislavrupic.github.io/PXL-LIFE/play.html) · [Download AU and VST3 for Mac](https://github.com/tomislavrupic/PXL-LIFE/releases/download/v0.4.0/PXL-LIFE-0.4.0-macOS-arm64.zip) · [Installation guide](https://tomislavrupic.github.io/PXL-LIFE/#install)
 
+## [Play Catnip Clash](https://tomislavrupic.github.io/PXL-LIFE/clash/)
+
+The web edition includes a falling-block duel. Play against Plasma or a second player. Fill eight cells in a row to clear it on the next beat. First to eight lines wins. Use **Keep Beat** to bring your boards back to the drum machine.
+
+Carbon uses A and D to move, W to rotate, S to lower and Space to drop. Plasma uses the arrow keys and Enter. In solo mode either set works. You can also tap the controls. Press P to pause or Esc to return to the rack.
+
 ## First play
 
 Press Space in the browser or start your DAW transport. Drawing on a grid holds that pattern. Turn on **Evolve** to let it change again. Try **A Only** and **B Only** to compare the decks, then drag **Morph**. Click a colored pedal name to open its controls.
