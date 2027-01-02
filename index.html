@@ -12,9 +12,9 @@
   <meta property="og:url" content="https://tomislavrupic.github.io/PXL-LIFE/">
   <link rel="icon" href="cat.svg">
   <link rel="preload" href="Display.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=040-cats">
+  <link rel="stylesheet" href="style.css?v=040-modes">
   <script defer src="demos.js?v=040"></script>
-  <script defer src="player.js?v=040-cats"></script>
+  <script defer src="player.js?v=040-modes"></script>
 </head>
 <body>
   <header>
@@ -27,14 +27,14 @@
       <h1>PXL <em>LIFE</em></h1>
       <p class="lead">Draw two beats. Switch between them on a 16-step sequencer, layer both kits, or morph the sounds as you play.</p>
       <div class="actions">
-        <a class="play" href="play.html?v=040-cats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l16 10L5 22z" fill="currentColor"/></svg>Play in browser</a>
+        <a class="play" href="play.html?v=040-modes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l16 10L5 22z" fill="currentColor"/></svg>Play in browser</a>
         <a class="download" href="https://github.com/tomislavrupic/PXL-LIFE/releases/download/v0.4.0/PXL-LIFE-0.4.0-macOS-arm64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Download for Mac</a>
       </div>
       <p class="compat">AU + VST3 <b>·</b> Apple Silicon <b>·</b> macOS 15+ <b>·</b> 30.3 MB</p>
       <section class="demo" aria-label="PXL LIFE demos">
         <div class="track">
           <span>Demos <b>/</b> PXL LIFE only</span>
-          <a id="open-demo" href="play.html?v=040-cats#demo=hot-circuit">Open in rack <span aria-hidden="true">↗</span></a>
+          <a id="open-demo" href="play.html?v=040-modes#demo=hot-circuit">Open in rack <span aria-hidden="true">↗</span></a>
         </div>
         <div id="tracks" role="group" aria-label="Play a demo"></div>
         <template id="demo-pad">
@@ -58,7 +58,7 @@
         <span id="player-error" role="status"></span>
         <a id="clash-link" href="clash/">
           <img src="clash/catnip-clash.jpg" width="1280" height="720" alt="Carbon and Plasma battle over the drum pads">
-          <span><strong>Play Catnip Clash</strong><small>Play a friend, watch the cats duel or try Conway’s Game of Life.</small></span>
+          <span><strong>Play Catnip Clash</strong><small>Play a friend or watch the cats duel. Use Mode to switch decks.</small></span>
           <b aria-hidden="true">▶</b>
         </a>
         <a href="pixel-riot.mp4?v=040" id="watch" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch Pixel Riot <small>Pixel art on the sequencer · 12s</small></a>
@@ -71,20 +71,20 @@
     </section>
     <figure>
       <div class="orbit" aria-hidden="true"></div>
-      <a class="instrument" href="play.html?v=040-cats" aria-label="Open the interactive PXL LIFE instrument"><img src="rack.png?v=040" width="1140" height="1524" alt="The PXL LIFE drum machine with orange and mint grids, a 16-step A/B sequencer between them and nine effects pedals."></a>
+      <a class="instrument" href="play.html?v=040-modes" aria-label="Open the interactive PXL LIFE instrument"><img src="rack.png?v=040" width="1140" height="1524" alt="The PXL LIFE drum machine with orange and mint grids, a 16-step A/B sequencer between them and nine effects pedals."></a>
       <img class="sun" src="sun.svg" alt="">
       <img class="cat" src="cat.svg" alt="">
     </figure>
   </main>
   <footer>
     <div><i></i> PXL LIFE <a href="https://github.com/tomislavrupic/PXL-LIFE/releases/tag/v0.4.0">v0.4.0</a></div>
-    <a href="play.html?v=040-cats" download="PXL LIFE.html">Download offline web app ↓</a>
+    <a href="play.html?v=040-modes" download="PXL LIFE.html">Download offline web app ↓</a>
   </footer>
   <dialog id="movie" aria-labelledby="movie-heading">
     <form method="dialog"><button aria-label="Close video">×</button></form>
     <h2 id="movie-heading">Pixel Riot</h2>
     <video src="pixel-riot.mp4?v=040" controls playsinline preload="none" aria-label="A beat draws a lightning bolt, a heart and a winking cat on the PXL LIFE sequencer."></video>
-    <a href="play.html?v=040-cats#demo=pixel-riot">Open Pixel Riot in the rack ↗</a>
+    <a href="play.html?v=040-modes#demo=pixel-riot">Open Pixel Riot in the rack ↗</a>
   </dialog>
   <dialog id="install" aria-labelledby="heading">
     <form method="dialog"><button aria-label="Close installation guide">×</button></form>
@@ -97,7 +97,7 @@
       <strong>PXL LIFE.vst3</strong><code>~/Library/Audio/Plug-Ins/VST3/</code></li>
       <li>Reopen your DAW and rescan if needed. Load <strong>Pixel Records → PXL LIFE</strong> on a MIDI track and start the transport.</li>
     </ol>
-    <p>Both plug-ins are signed and notarized. You can also <a href="play.html?v=040-cats">play in a desktop browser</a> without installing anything.</p>
+    <p>Both plug-ins are signed and notarized. You can also <a href="play.html?v=040-modes">play in a desktop browser</a> without installing anything.</p>
   </dialog>
 </body>
 </html>

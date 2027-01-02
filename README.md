@@ -4,6 +4,14 @@ A cellular drum machine by Pixel Records. Two independent grids share a clock. D
 
 [Play in your browser](https://tomislavrupic.github.io/PXL-LIFE/play.html) · [Download AU and VST3 for Mac](https://github.com/tomislavrupic/PXL-LIFE/releases/download/v0.4.0/PXL-LIFE-0.4.0-macOS-arm64.zip) · [Installation guide](https://tomislavrupic.github.io/PXL-LIFE/#install)
 
+## Deck modes and drum modulation
+
+In the web player, **Mode** beside Help switches both decks between Sequencer, Catnip Clash, Watch Cats, Game of Life and [Reaction Diffusion](https://tomislavrupic.github.io/PXL-LIFE/clash/#diffusion). All five use the same drum controls.
+
+Pick a drum on either deck. **Cut** adjusts that instrument’s low-pass cutoff. Open bypasses the filter. Select **Mod** to draw 16 steps for Tune, Cutoff, Level, Decay, Pan or Odds. Draw above or below center to offset the knob. Right-drag erases. Tune snaps to semitones. Add a synced LFO using shape, cycle length in steps and signed depth. The dots show the combined offset. Each drum hit takes its settings at the start of the step. **Off** bypasses a lane, **Clear** resets it, and **Kit** goes back to the drum kit controls. Each instrument on A and B has independent lanes, saved with the patch.
+
+**Reaction Diffusion** runs a pair of Gray–Scott simulations. Draw into either field or choose Spots, Maze, Coral or Waves. Feed replenishes the first chemical and Kill removes the second. Bright dots mark the concentrations that drive the drum grid. Time changes the update interval. Reseed scatters new colonies. Keep Beat copies the two grids into held patterns.
+
 ## [Play Catnip Clash](https://tomislavrupic.github.io/PXL-LIFE/clash/)
 
 Press **C** or click a cat to turn the two pattern decks into a falling-block duel. The tempo, routing, kits and pedals stay live. Play against Plasma or a second player. Fill eight cells in a row to clear it on the next beat. First to eight lines wins. Use **Keep Beat** to bring your boards back to the drum machine.

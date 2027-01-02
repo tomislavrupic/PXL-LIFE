@@ -205,6 +205,35 @@ dialog small{font-size:12px;color:#c0bfaf}
 .routeEditor p{min-height:3em;font-size:14px}
 @media(max-width:440px){dialog:has(.routeEditor){padding:15px}.routeEditor .routeGrid{gap:3px;padding:5px}}
 
+#rack .modPanel[hidden],#rack .kitHidden{display:none!important}
+#rack .voiceTitle{font-size:23px;letter-spacing:-.7px}
+#rack .modPanel{display:grid;align-items:stretch;justify-content:stretch;grid-template-rows:47px 44px 1fr 47px;gap:6px;border:4px solid #06080b;border-radius:13px;padding:8px 10px;background:linear-gradient(#30363b,#10151a);box-shadow:inset 0 0 0 2px var(--ink);font:900 19px Arial}
+.modPanel>div{display:flex;align-items:stretch;gap:5px}
+.modTop strong,.modTop output,.lfos b,.lfos label{display:flex;align-items:center;justify-content:center}
+.modTop strong{color:var(--ink);font:900 23px PXL;width:165px;letter-spacing:-.5px}
+.modTop output{flex:1;background:#080b10;color:var(--ink);font:bold 23px monospace;border-radius:7px}
+.modPanel button{position:relative;background:linear-gradient(#40464f,#191c21);border:3px solid #08090d;box-shadow:inset 0 2px #ffffff30,inset 0 -3px #0004}
+.modPanel .on{background:var(--ink);color:#090c11}
+.modTabs button{flex:1}
+.modPanel .bypass{width:78px}
+.modPanel .resetLane{width:106px}
+#rack .programmed:after{content:'';position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:#ffdf72;box-shadow:0 0 5px #ffae00,0 0 0 1px #0009}
+#rack .modPanel .steps{position:relative;display:grid;grid-template-columns:repeat(16,1fr);gap:3px;background:#06090b;touch-action:none;cursor:crosshair;border-radius:5px}
+.steps [role=slider]{position:relative;background:linear-gradient(transparent 40%,#47505b 40% 42%,transparent 42%),#14191f;border-radius:3px}
+.steps [role=slider]:nth-child(4n+1){background-color:#252e33}
+.steps [role=slider]:hover,.steps [role=slider]:focus-visible{outline:2px solid var(--ink)}
+.steps [role=slider].now{background-color:#4a4231;box-shadow:inset 0 0 0 2px #ffe294}
+.steps i,.steps b{position:absolute;pointer-events:none;border-radius:2px}
+.steps i{left:10%;width:80%;background:var(--ink);height:var(--height);top:var(--top)}
+.steps b{left:36%;width:28%;height:6px;top:var(--dot);margin-top:-3px;background:#fff2be;box-shadow:0 0 4px #000b}
+.steps small{position:absolute;bottom:1px;left:0;right:0;font:900 17px monospace;color:#d9dbdc}
+.mutedLane .steps{opacity:.5}
+.lfos b{width:57px;color:var(--ink)}
+.lfos button{width:113px}
+.lfos label{flex:1;gap:6px;font-size:17px}
+.lfos input{width:163px;accent-color:var(--ink);touch-action:none}
+.lfos span{font:bold 20px monospace;min-width:61px}
+
 #rack .crest{background:#12161b;border:0;cursor:pointer}
 #rack .crest canvas{width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 5px 3px #0008)}
 #rack .crest:hover{box-shadow:0 0 16px var(--ink)}
@@ -226,7 +255,7 @@ dialog small{font-size:12px;color:#c0bfaf}
 #clash output,#clash .pads span{flex:1;font:900 23px monospace;letter-spacing:.5px;color:var(--team)}
 #clash .pads button{flex:1;padding-inline:3px;color:var(--team);font:900 24px monospace}
 #clash .pads button:active{background:var(--team);color:#111}
-#rack.clashing #clashButton{background:#79dbc6}
+
 #rack.clashing .deckBase{background:#0b0e13}
 #rack.clashStack #clash{height:2730px;width:1650px}
 #rack.clashStack #clash .player{transform:scale(2);transform-origin:top left}
@@ -242,10 +271,30 @@ dialog small{font-size:12px;color:#c0bfaf}
 #clash .tools button{padding-inline:10px;font-size:21px}
 #clash .tools b{min-width:50px}
 #clash .tools strong{min-width:0;font-size:25px}
-#clash #watchCats{color:#ffb68f;background:linear-gradient(#512f34,#261b24)}
-#clash #lifeMode{color:#b3ffbd;background:linear-gradient(#214746,#102022)}
+#clash #takeOver{color:#ffb68f;background:linear-gradient(#512f34,#261b24)}
+
 #clash.life .field{cursor:crosshair;touch-action:none}
 #rack #clash .seedRow button{font-size:23px}
+#rack #pulse,#rack #modeButton,#rack button[aria-label^="Zoom ·"],#rack button[aria-label^="How to play"]{font:900 20px Arial;letter-spacing:.35px;gap:9px}
+#pulse:before{content:'';width:11px;height:11px;border-radius:50%;background:#090d11;box-shadow:0 1px 2px #ffffff38}
+#pulse.on:before{background:#fffeba;box-shadow:0 0 0 3px #71460d,0 0 10px #ffffac}
+#modeButton i{border:8px solid transparent;border-top:10px solid #132225;border-bottom:0}
+#modeButton[aria-expanded=true] i{rotate:180deg}
+#rack .modeMenu[hidden]{display:none}
+#rack .modeMenu{display:grid;grid-template-rows:repeat(5,1fr);align-items:stretch;justify-content:stretch;z-index:20;background:#101419;padding:10px;border:4px solid #050609;box-shadow:inset 0 0 0 2px #767d80,0 18px 34px #000b;border-radius:14px;gap:4px}
+.modeMenu button{display:flex;align-items:center;gap:20px;padding:0 20px;background:#222931;color:var(--cream);font:800 28px Arial;text-align:left}
+.modeMenu button:hover,.modeMenu button:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
+.modeMenu button[aria-checked=true]{color:var(--c);background:#070b0e}
+.modeMenu i{width:16px;height:16px;border-radius:50%;background:#080b0f;box-shadow:inset 0 0 0 3px var(--c)}
+.modeMenu button[aria-checked=true] i{background:var(--c);box-shadow:0 0 13px var(--c)}
+.modeMenu small{margin-left:auto;font:900 19px monospace;letter-spacing:1px;color:var(--c)}
+@media(max-width:620px){#rack .modeMenu{transform:scale(2.4);transform-origin:top right}}
+#clash .chemistry{position:absolute;left:22px;top:270px;width:148px;height:316px;display:grid;grid-template-rows:32px 38px 55px 32px 38px 55px 58px;align-items:center;justify-items:center;color:var(--team);font:900 22px monospace}
+#clash .player:last-child .chemistry{left:664px}
+#clash .chemistry output{font-size:29px;color:#ffefcf}
+#clash .chemistry input{width:128px;accent-color:var(--team);touch-action:none}
+#clash .chemistry button{width:132px;height:54px}
+#clash .seedRow button.on,#clash .chemistry button.on{background:var(--team);color:#101319}
 </style>
 <body><main id="box"><section id="rack" aria-label="PXL LIFE percussion machine"></section></main>
 <div id="tip" role="status"></div>
@@ -994,8 +1043,12 @@ const storage=nativeMode?new Map():null
 const store={setItem:(k,v)=>nativeMode?storage.set(k,v):localStorage.setItem(k,v),getItem:k=>nativeMode?storage.get(k):localStorage.getItem(k)}
 // Both engines use identical controls. A two-bit mask selects A and/or B per step.
 const voiceKeys=['levels','tune','pan','gates','chance']
-const engineKeys=['kit','bend','tail','impact',...voiceKeys]
+// Six lanes per voice. Each holds 16 offsets, LFO depth, shape, rate and bypass.
+const targets=['tune','cutoff','levels','gates','pan','chance']
+const laneIndex=(i,k)=>(i*targets.length+targets.indexOf(k))*20
+const engineKeys=['kit','bend','tail','impact','mod','cutoff',...voiceKeys]
 const defaults={
+ cutoff:Array(8).fill(1),cutoffB:Array(8).fill(1),mod:Array(960).fill(0),modB:Array(960).fill(0),
  routeOn:false,routeLink:true,routePoly:false,route:[1,1,1,2,1,1,2,2,2,2,1,2,1,2,2,1],
  bend:0,tail:.5,impact:.5,pan:[0,.03,.35,-.29,-.39,.18,.44,0],gates:Array(8).fill(.5),chance:Array(8).fill(1),
  kitB:2,bendB:-.15,tailB:.33,impactB:.80,
@@ -1003,10 +1056,26 @@ const defaults={
  panB:[0,-.17,-.45,.54,.47,-.38,-.55,0],gatesB:[.69,.32,.24,.68,.28,.7,.84,.83],chanceB:[1,1,.86,.72,.72,.92,.78,1],
  solo:Array(8).fill(false),shape:Array(9).fill(.5),colour:Array(9).fill(.5),morph:.5,sync:true
 }
-function voiceAt(p,i,t=p.morph||0){
+const cutoffHz=v=>40*500**v
+function laneOffset(a,n,s){
+ if(!a||s<0||a[n+19])return 0
+ s=s%16
+ const depth=a[n+16]
+ if(!depth)return a[n+s]
+ const phase=s*(1<<a[n+18])/16%1
+ const shape=a[n+17]
+ const wave=shape===0?Math.cos(2*Math.PI*phase):shape===1?1-4*Math.abs(phase-.5):shape===2?(phase<.5?1:-1):2*phase-1
+ return a[n+s]+depth*wave
+}
+function voiceControl(p,i,k,j,s=-1){
+ const z=j?'B':'',base=p[k+z]?.[i]??(k==='cutoff'||k==='chance'?1:0)
+ const offset=laneOffset(p['mod'+z],laneIndex(i,k),s)
+ return clamp(base+offset,k==='pan'||k==='tune'?-1:0,1)
+}
+function voiceAt(p,i,t=p.morph||0,s=-1){
  const blend=(a,b)=>a+(b-a)*t
- const read=k=>blend(p[k][i],p[k+'B'][i])
- return {level:read('levels'),pan:clamp(read('pan')*p.width,-1,1),
+ const read=k=>blend(voiceControl(p,i,k,0,s),voiceControl(p,i,k,1,s))
+ return {cutoff:read('cutoff'),level:read('levels'),pan:clamp(read('pan')*p.width,-1,1),
   rate:2**((p.pitch-.5)*1.6+read('tune')+blend(p.bend,p.bendB)),
   release:(.12+.88*p.decay)*2**(3*(read('gates')+blend(p.tail,p.tailB)-1)),
   attack:2**((blend(p.impact,p.impactB)-.5)*2),chance:read('chance')}
@@ -1034,12 +1103,12 @@ class Life {
   const alive=this.w.life_step(b,100,b+800,100,b+1600,100,b+2400,100,b+3200,4)
   return alive?Uint8Array.from(this.next):a.slice()
  }
- read(g,n,p,morph=p.morph){
+ read(g,n,p,morph=p.morph,slot=n%16){
   this.current.set(g);this.random(93047+(n%p.length)*11993)
   this.params.set([n%16,p.life*1.52,p.beast,p.anchor?1:0])
   const b=this.b
   this.w.life_hits(b+800,100,b+3360,8,b+2400,8,b+3200,4)
-  return Array.from(this.vel,(v,i)=>p.mutes[i]||(p.solo?.some(Boolean)&&!p.solo[i])||(p.chance&&this.dice[80+i]>=voiceAt(p,i,morph).chance)?0:v)
+  return Array.from(this.vel,(v,i)=>p.mutes[i]||(p.solo?.some(Boolean)&&!p.solo[i])||(p.chance&&this.dice[80+i]>=voiceAt(p,i,morph,slot).chance)?0:v)
  }
  dual(a,b,left,right,s,n,p,division,routeStep=s%16){
   const evolve=s%division===0
@@ -1054,13 +1123,13 @@ class Life {
   // Both grids keep evolving even when their triggers are gated off.
   if(p.routeOn){
    const step=p.route[routeStep%16],mask=p.routePoly?step:step===2?2:1
-   const va=mask&1?this.read(left,s,p,p.routeLink?0:p.morph):Array(8).fill(0)
-   const vb=mask&2?this.read(right,s,p,p.routeLink?1:p.morph):Array(8).fill(0)
+   const va=mask&1?this.read(left,s,p,p.routeLink?0:p.morph,routeStep):Array(8).fill(0)
+   const vb=mask&2?this.read(right,s,p,p.routeLink?1:p.morph,routeStep):Array(8).fill(0)
    // MIDI and unlinked voices use one hit per key. Linked audio keeps both kits.
    const v=va.map((x,i)=>Math.max(x,vb[i]))
    return {a:left,b:right,n,va,vb,v,linked:p.routeLink?mask:null}
   }
-  const va=this.read(left,s,p),vb=this.read(right,s,p)
+  const va=this.read(left,s,p,p.morph,routeStep),vb=this.read(right,s,p,p.morph,routeStep)
   const v=va.map((x,i)=>x*(1-p.morph)+vb[i]*p.morph)
   return {a:left,b:right,n,va,vb,v}
  }
@@ -1165,17 +1234,17 @@ class Rack {
    buf.copyToChannel(pcm,0);return buf
   })
  }
- playStep({v,va,vb,linked},t,p){
-  if(linked==null)return this.play(v,t,p)
+ playStep({v,va,vb,linked},t,p,slot=0){
+  if(linked==null)return this.play(v,t,p,p.morph,1,slot)
   const level=linked===3?Math.SQRT1_2:1
-  if(linked&1)this.play(va,t,p,0,level)
-  if(linked&2)this.play(vb,t,p,1,level)
+  if(linked&1)this.play(va,t,p,0,level,slot)
+  if(linked&2)this.play(vb,t,p,1,level,slot)
  }
- play(v,t,p,morph=p.morph,trim=1){
+ play(v,t,p,morph=p.morph,trim=1,slot=-1){
   const c=this.c
   v.forEach((speed,i)=>{
    if(!speed)return
-   const v=voiceAt(p,i,morph)
+   const v=voiceAt(p,i,morph,slot)
    for(const [k,weight] of [[p.kit,1-morph],[p.kitB,morph]]){
     if(!weight)continue
     this.kit(k)
@@ -1185,7 +1254,14 @@ class Rack {
     gain.gain.setValueAtTime(level*v.attack,t)
     if(v.attack!==1)gain.gain.setTargetAtTime(level,t,.009)
     gain.gain.setTargetAtTime(0,t+release*.38,Math.max(.003,release*.18))
-    src.connect(gain).connect(pan).connect(this.input)
+    let signal=src
+    if(v.cutoff<1){
+     const lp=c.createBiquadFilter()
+     lp.type='lowpass';lp.frequency.value=Math.min(c.sampleRate*.45,cutoffHz(v.cutoff))
+     lp.Q.value=-3.0103
+     signal=src.connect(lp)
+    }
+    signal.connect(gain).connect(pan).connect(this.input)
     this.lines.add(src);src.onended=()=>this.lines.delete(src);src.start(t)
    }
   })
@@ -1655,7 +1731,7 @@ function freeze(j){
 function tick(t){
  const r=engine.dual(A,B,liveA,liveB,step,gen,p,division(),nextRoute)
  liveA=r.a;liveB=r.b;gen=r.n
- if(audio)audio.playStep(r,t??audio.c.currentTime,p)
+ if(audio)audio.playStep(r,t??audio.c.currentTime,p,nextRoute)
  const frame={...r,t,s:step,routeStep:nextRoute}
  if(t==null)showFrame(frame);else queue.push(frame)
  step=(step+1)%p.length;nextRoute=(nextRoute+1)%16
@@ -1761,7 +1837,7 @@ function memoryMenu(){
  option('Recall',()=>{try{const s=JSON.parse(store.getItem('pxl-life-1'));if(!s)return notice('Save a snapshot first');checkpoint();restore(s);panel.close()}catch{notice('Snapshot unavailable')}})
 }
 function help(){
- modal('PXL LIFE','<p><strong>Clash</strong> · Click a cat to duel. Watch lets both cats play and automatically rematch. Take Over puts you in charge of Carbon. Eight cells in one row score a line on the next beat. First to eight lines wins. Keep Beat copies both grids into your patch. Undo restores it.</p><p><strong>Game of Life</strong> · Choose Game of Life on deck B. Drag to draw or erase. Three neighbors give birth, two or three keep a cell alive. Edges wrap. Time sets the interval. Pause and tap +1 Gen to step both boards. Reseed restores your last drawing. Rack loads a drum pattern.</p><p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>A/B sequencer</strong> · Drag down the center strip to choose a deck for each sixteenth. It repeats every 16 steps. Mono plays one deck. Poly lets you turn on both decks or leave a rest. Random rewrites only this strip. Use the corner icon for larger pads.</p><p><strong>Seq + Kit</strong> uses each deck’s own sound. <strong>Seq Only</strong> switches rhythms while the lower Morph fader blends the sounds. Moving it unlinks the kits. Switch Seq off to blend both rhythms and sounds again. A Only, B Only and the numeric split restore manual mode.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports the selected drum hits, combining matching notes.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.4.0</small><br>')
+ modal('PXL LIFE','<p><strong>Clash</strong> · Choose a mode next to Help, or click a cat to duel. Watch Cats plays continuous rematches. Take Over puts you in charge of Carbon. Eight cells in one row score a line on the next beat. First to eight lines wins. Keep Beat copies both grids into your patch. Undo restores it.</p><p><strong>Game of Life</strong> · Choose Game of Life from Mode. Drag to draw or erase. Three neighbors give birth, two or three keep a cell alive. Edges wrap. Time sets the interval. Pause and tap +1 Gen to step both boards. Reseed restores your last drawing. Rack loads a drum pattern.</p><p><strong>Reaction Diffusion</strong> · Choose a preset and draw in the field. Feed and Kill change the chemistry. The brightest concentrations light up drum cells marked by dots. Time changes the simulation interval. Reseed scatters new colonies.</p><p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>A/B sequencer</strong> · Drag down the center strip to choose a deck for each sixteenth. It repeats every 16 steps. Mono plays one deck. Poly lets you turn on both decks or leave a rest. Random rewrites only this strip. Use the corner icon for larger pads.</p><p><strong>Seq + Kit</strong> uses each deck’s own sound. <strong>Seq Only</strong> switches rhythms while the lower Morph fader blends the sounds. Moving it unlinks the kits. Switch Seq off to blend both rhythms and sounds again. A Only, B Only and the numeric split restore manual mode.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Mod</strong> · Choose a drum, then MOD on its voice strip. Pick a parameter and draw across the 16 steps. Center is zero, right-drag erases. Tune uses semitones. Add a synced LFO using Depth, shape and period. The dots show the combined offset. Each drum hit takes its settings from that step. Off bypasses the selected lane. Kit returns to the sound panel. Cutoff is a low-pass filter on that drum only. Open bypasses it.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports the selected drum hits, combining matching notes.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.4.0</small><br>')
  option('Credits & licenses',()=>{modal('Licenses','<pre></pre>');body.querySelector('pre').textContent=$('#notices').textContent})
 }
 function tempo(){
@@ -1800,10 +1876,10 @@ el('div','legend',760,119,384,24,'CELLULAR DRUM MACHINE')
  const x=127+i*165
  dial(k,n,x,84,66,[x-77,124,154,29],k==='pitch'?v=>((v-.5)*19.2).toFixed(1):undefined)
 })
-const pulse=key('PULSE',1185,54,124,74,'Pulse · add kick, snare and hat to populated patterns',()=>{checkpoint();p.anchor=!p.anchor;paint()})
-pulse.style.setProperty('--h','#e6d476')
-key('ZOOM',1313,54,106,74,'Zoom · whole rack / detail / play view',zoom)
-key('HELP',1423,54,92,74,'How to play PXL LIFE',help)
+const pulse=key('PULSE',1182,54,126,72,'Pulse · add kick, snare and hat to populated patterns',()=>{checkpoint();p.anchor=!p.anchor;paint()})
+pulse.id='pulse';pulse.style.setProperty('--h','#f1d376')
+key('ZOOM',1316,54,101,72,'Zoom · whole rack / detail / play view',zoom)
+key('HELP',1425,54,94,72,'How to play PXL LIFE',help)
 dial('volume','OUT',1777,84,72,[1705,124,144,29])
 const play=key('▶',54,173,111,71,'Play or pause · Space',()=>performing?endShow():toggle(),aColor);play.id='play'
 key('I◀',170,173,88,71,'Restart the clock from both patterns',rewind)
@@ -1982,7 +2058,7 @@ function paint(){
  counter.textContent=String(current+1).padStart(2,'0')+'·'+String(shown).padStart(2,'0')
  lengthKey.textContent=String(p.length).padStart(2,'0')
  if(!host)bpm.textContent=p.bpm
- on(pulse,p.anchor);pulse.textContent=p.anchor?'PULSE ON':'PULSE OFF'
+ on(pulse,p.anchor)
  switches.forEach((b,i)=>on(b,p.fx[i]))
  for(const j of [0,1]){
   const g=j?display:displayA,h=j?hitsB:hitsA,hold=p[held(j)],pop=g.reduce((a,b)=>a+b,0)
@@ -2175,13 +2251,126 @@ if(!nativeMode){
  if(id!==-1)demoMenu(id)
 }
 
+function cutoffText(v){
+ const f=cutoffHz(v)
+ return v>=1?'OPEN':f<1000?String(Math.round(f)):(f/1000).toFixed(1)+'k'
+}
+function mountMod(j,x,col,kitGroup){
+ const side=j?'B':'A',z=j?'B':'',data=p['mod'+z]
+ const labels=['Tune','Cutoff','Level','Decay','Pan','Odds']
+ const box=el('section','modPanel',j?1050:195,967,659,305)
+ box.style.setProperty('--ink',col)
+ box.id='mod'+side;box.setAttribute('aria-label',side+' drum modulation')
+ box.hidden=true
+ box.innerHTML=`
+ <div class="modTop"><strong></strong><output></output><button class="bypass"></button><button class="resetLane">CLEAR</button></div>
+ <div class="modTabs"></div>
+ <div class="steps"></div>
+ <div class="lfos"><b>LFO</b><button class="shape"></button><button class="period"></button>
+ <label>DEPTH <input type="range" min="-100" max="100" step="1" value="0" aria-label="${side} LFO depth"><span></span></label></div>`
+ const toggle=key('MOD',x+178,1302,94,51,'Engine '+side+' modulation sequencer',()=>{
+  box.hidden=!box.hidden
+  for(const node of kitGroup)node.classList.toggle('kitHidden',!box.hidden)
+  on(toggle,!box.hidden);toggle.textContent=box.hidden?'MOD':'KIT'
+  toggle.setAttribute('aria-label',box.hidden?'Engine '+side+' modulation sequencer':'Back to kit '+side)
+  render()
+ })
+ toggle.id='modToggle'+side;toggle.setAttribute('aria-controls',box.id);toggle.style.setProperty('--h',col)
+ const get=s=>box.querySelector(s)
+ const grid=get('.steps'),out=get('output'),depth=get('input'),shape=get('.shape'),period=get('.period'),bypass=get('.bypass')
+ const shapeNames=['SINE','TRI','SQUARE','RAMP']
+ let k=0,edit=-1
+ const base=()=>laneIndex(selected[j],targets[k])
+ const tabs=labels.map((label,i)=>{
+  const b=document.createElement('button');b.textContent=label.toUpperCase()
+  b.onclick=()=>{k=i;render()}
+  get('.modTabs').append(b);return b
+ })
+ function write(f){checkpoint();f(base());render()}
+ shape.title='LFO shape'
+ period.title='Steps per LFO cycle'
+ bypass.title='Enable or bypass this lane'
+ get('.resetLane').title='Reset this lane including the LFO'
+ shape.onclick=()=>write(n=>{data[n+17]=(data[n+17]+1)%4})
+ period.onclick=()=>write(n=>{data[n+18]=(data[n+18]+1)%4})
+ bypass.onclick=()=>write(n=>{data[n+19]=1-data[n+19]})
+ get('.resetLane').onclick=()=>write(n=>data.fill(0,n,n+20))
+ depth.onpointerdown=checkpoint
+ depth.onkeydown=e=>{if(!e.repeat&&e.key.startsWith('Arrow'))checkpoint()}
+ depth.oninput=()=>{data[base()+16]=+depth.value/100;render()}
+ depth.ondblclick=()=>write(n=>data[n+16]=0)
+ const fmt=v=>k===0?semi(v)+' st':k===1?cutoffText(v)+(v<1&&cutoffHz(v)<1000?' Hz':''):k===4?posn(v):percent(v)+'%'
+ const quant=v=>k===0?Math.round(v*12)/12:Math.round(v*100)/100
+ const cells=Array.from({length:16},(_,i)=>{
+  const cell=document.createElement('div')
+  cell.tabIndex=0;cell.setAttribute('role','slider');cell.setAttribute('aria-orientation','vertical')
+  cell.setAttribute('aria-valuemin','-1');cell.setAttribute('aria-valuemax','1')
+  cell.innerHTML='<i></i><b></b><small>'+String(i+1).padStart(2,'0')+'</small>'
+  cell.onkeydown=e=>{
+   if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','Delete'].includes(e.key))return
+   e.preventDefault()
+   if(['ArrowLeft','ArrowRight'].includes(e.key)){cells[(i+(e.key==='ArrowRight'?1:15))%16].focus();return}
+   if(!e.repeat)checkpoint()
+   const n=base()+i
+   data[n]=e.key.startsWith('Arrow')?quant(clamp(data[n]+(e.key==='ArrowUp'?1:-1)*(k===0?1/12:e.shiftKey?.01:.05),-1,1)):0
+   render()
+  }
+  cell.onfocus=()=>{edit=i;render()};cell.onblur=()=>{edit=-1;render()}
+  grid.append(cell);return cell
+ })
+ let dragId=null,lastValue=0,erase=false
+ function paintSteps(e,first){
+  const r=grid.getBoundingClientRect()
+  const i=clamp(Math.floor((e.clientX-r.left)*16/r.width),0,15)
+  const value=erase?0:clamp((.41-(e.clientY-r.top)/r.height)/.37,-1,1)
+  const from=first?i:edit,count=Math.max(1,Math.abs(i-from))
+  for(let m=1;m<=count;m++)data[base()+from+Math.sign(i-from)*m]=quant(lastValue+(value-lastValue)*m/count)
+  edit=i;lastValue=value;render()
+ }
+ grid.onpointerdown=e=>{
+  if(dragId!==null||![0,2].includes(e.button))return
+  e.preventDefault();checkpoint();dragId=e.pointerId;grid.setPointerCapture(dragId)
+  erase=e.button===2||e.altKey;paintSteps(e,true)
+ }
+ grid.onpointermove=e=>{if(e.pointerId===dragId)paintSteps(e,false)}
+ grid.onlostpointercapture=grid.onpointercancel=()=>{dragId=null;edit=-1;render()}
+ grid.oncontextmenu=e=>e.preventDefault()
+ function render(){
+  const drum=selected[j],n=base()
+  const active=i=>{const a=laneIndex(drum,targets[i]);return !data[a+19]&&data.slice(a,a+17).some(Boolean)}
+  toggle.classList.toggle('programmed',box.hidden&&targets.some((_,i)=>active(i)))
+  if(box.hidden)return
+  const idx=edit>=0?edit:Math.max(routeStep,0)
+  const name=side+' / '+voiceNames[drum].toUpperCase()
+  get('strong').textContent=name
+  out.textContent=String(idx+1).padStart(2,'0')+'  ·  '+fmt(voiceControl(p,drum,targets[k],j,idx))
+  tabs.forEach((b,i)=>{on(b,i===k);b.classList.toggle('programmed',active(i))})
+  bypass.textContent=data[n+19]?'OFF':'ON';on(bypass,!data[n+19])
+  box.classList.toggle('mutedLane',!!data[n+19])
+  depth.value=Math.round(data[n+16]*100);get('label span').textContent=depth.value+'%'
+  shape.textContent=shapeNames[data[n+17]];period.textContent=(16>>data[n+18])+' STEPS'
+  cells.forEach((cell,i)=>{
+   const v=data[n+i],combined=clamp(laneOffset(data,n,i),-1,1)
+   cell.setAttribute('aria-label',name+' '+labels[k]+' step '+(i+1))
+   cell.setAttribute('aria-valuenow',v.toFixed(3))
+   cell.setAttribute('aria-valuetext',fmt(voiceControl(p,drum,targets[k],j,i)))
+   cell.classList.toggle('now',routeStep===i)
+   cell.style.setProperty('--top',(41-37*Math.max(0,v))+'%')
+   cell.style.setProperty('--height',Math.max(1,37*Math.abs(v))+'%')
+   cell.style.setProperty('--dot',(41-37*combined)+'%')
+  })
+ }
+ refreshers.push(render);dials.push(render)
+}
+
 const initialPatch=structuredClone(p),selected=[0,0],refreshers=[]
 const percent=v=>Math.round(v*100),semi=v=>(v>0?'+':'')+(v*12).toFixed(1),posn=v=>Math.abs(v)<.005?'C':Math.round(Math.abs(v)*100)+(v<0?'L':'R')
 function trim(x,y,r,color,title,read,write,home,min=0,max=1,fmt=percent,compact=false){
  const knob=makeKnob('trim',x,y,2*r)
  knob.style.setProperty('--ink',color)
  const lab=el('span','scale'+(compact?' compact':''),x-(compact?42:56),y+r+6,compact?84:112,compact?25:30)
- if(r===35){lab.style.width='98px';lab.style.left=x-49+'px';lab.style.fontSize='16px'};const name=title.split(' ').pop().toUpperCase()
+ if(r===43){lab.style.width='98px';lab.style.left=x-49+'px';lab.style.fontSize='16px';lab.style.top=y+54+'px'}
+ if(r===35){lab.style.width='98px';lab.style.left=x-49+'px';lab.style.fontSize='16px'};const name=title.endsWith('Cutoff')?'CUT':title.split(' ').pop().toUpperCase()
  const render=()=>{
   const v=read()
   setAngle(knob,(v-min)/(max-min))
@@ -2203,6 +2392,7 @@ for(let j=0;j<2;j++){
  const z=j?'B':'',other=j?'':'B',side=j?'B':'A',col=j?mint:peach
  const x=j?1057:201, live=j?1075:539, edge=j?1577:209
  const title='Engine '+side+' '
+ const firstKit=rack.children.length
  const pad=el('div','channel',live-6,980,317,288)
  pad.style.setProperty('--ink',col)
  const scope=canvas('monitor',live+4,990,296,106);scopes.push(scope)
@@ -2228,9 +2418,11 @@ for(let j=0;j<2;j++){
   checkpoint();for(const k of engineKeys)copyParam(k+z,initialPatch[k+z])
   repaintEngines();notice(title+'reset')
  })
+ const kitGroup=[...rack.children].slice(firstKit)
  const face=el('div','voicepanel',x+11,1289,637,327)
  face.style.setProperty('--ink',col)
- const titleBar=el('div','voiceTitle',x+30,1302,239,50)
+ const titleBar=el('div','voiceTitle',x+24,1302,152,50)
+ mountMod(j,x,col,kitGroup)
  const mut=key('MUTE A+B',x+275,1302,136,51,title+'mute selected voice on both engines',()=>{checkpoint();let i=selected[j];p.mutes[i]=!p.mutes[i];paint()})
  const solo=key('SOLO A+B',x+412,1302,136,51,title+'solo selected voice on both engines',()=>{checkpoint();let i=selected[j];p.solo[i]=!p.solo[i];paint()})
  solo.style.setProperty('--h',amber)
@@ -2245,8 +2437,8 @@ for(let j=0;j<2;j++){
   on(mut,p.mutes[s]);on(solo,p.solo[s])
   pads.forEach((b,i)=>{on(b,i===s);b.classList.toggle('muted',p.mutes[i]||p.solo.some(Boolean)&&!p.solo[i]);b.classList.toggle('hit',(j?hitsB:hitsA)[i]>0&&deckWeight(j)>0)})
  })
- ;[['levels','Level',0,percent],['tune','Tune',-1,semi],['gates','Decay',0,percent],['pan','Pan',-1,posn],['chance','Odds',0,percent]].forEach(([k,n,min,fmt],i)=>{
-  trim(x+86+i*122,1509,51,col,title+n,()=>p[k+z][selected[j]],v=>p[k+z][selected[j]]=v,()=>initialPatch[k+z][selected[j]],min,1,fmt)
+ ;[['levels','Level',0,percent],['tune','Tune',-1,semi],['cutoff','Cutoff',0,cutoffText],['gates','Decay',0,percent],['pan','Pan',-1,posn],['chance','Odds',0,percent]].forEach(([k,n,min,fmt],i)=>{
+  trim(x+76+i*101,1509,43,col,title+n,()=>p[k+z][selected[j]],v=>p[k+z][selected[j]]=v,()=>initialPatch[k+z][selected[j]],min,1,fmt)
  })
 }
 // Monitor the selected percussion sample after endpoint tuning and envelope.
@@ -2272,7 +2464,7 @@ window.drawMonitor=j=>{
 }
 window.redrawPanels=()=>{refreshers.forEach(f=>f());for(let i=0;i<2;i++)drawMonitor(i)}
 repaintEngines()
-function copyParam(k,v){if(Array.isArray(v))p[k].splice(0,8,...v);else p[k]=v}
+function copyParam(k,v){if(Array.isArray(v))p[k].splice(0,p[k].length,...v);else p[k]=v}
 
 const pedalKeys=['shape','colour','wet']
 const pedals=[
@@ -2811,6 +3003,102 @@ repaintEngines()
 })()
 
 ;(()=>{
+// Gray–Scott with a five-point Laplacian and periodic boundaries.
+// The field is independent of the drum grid. Each 9x9 patch drives one pad.
+const rdPresets={
+ SPOTS:[.040,.065],
+ MAZE:[.029,.057],
+ CORAL:[.0545,.062],
+ WAVES:[.018,.051]
+}
+function makeDiffusion(interval,random=Math.random){
+ const N=90,size=N*N
+ const left=new Uint16Array(size),right=left.slice(),up=left.slice(),down=left.slice(),pad=left.slice()
+ for(let n=0;n<size;n++){
+  left[n]=n%N?n-1:n+N-1;right[n]=n%N===N-1?n-N+1:n+1
+  up[n]=(n+size-N)%size;down[n]=(n+N)%size
+  pad[n]=Math.floor(n/(N*9))*10+Math.floor(n%N/9)
+ }
+ const sides=[0,1].map(j=>({j,pile:new Uint8Array(100),mass:new Float32Array(100),
+  u:new Float32Array(size),v:new Float32Array(size),a:new Float32Array(size),b:new Float32Array(size),revision:0}))
+ function dab(s,x,y,erase=false){
+  const radius=erase?7:4
+  for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+   if(dx*dx+dy*dy>radius*radius)continue
+   const i=(y+dy+N)%N*N+(x+dx+N)%N
+   s.u[i]=erase?1:.32;s.v[i]=erase?0:.57+random()*.08
+  }
+ }
+ function scan(s){
+  const {pile,mass,v}=s
+  mass.fill(0)
+  for(let n=0;n<size;n++)mass[pad[n]]+=v[n]
+  // Rank against local background, without producing triggers on a blank field.
+  const sorted=mass.slice().sort(),threshold=Math.max(4,sorted[70])
+  for(let k=0;k<100;k++)pile[k]=+(mass[k]>=threshold)
+  s.revision++
+ }
+ function integrate(s,steps){
+  let {u,v,a,b,feed,kill}=s
+  for(let t=0;t<steps;t++){
+   for(let i=0;i<size;i++){
+    const x=u[i],y=v[i],r=x*y*y
+    const l=left[i],h=right[i],p=up[i],q=down[i]
+    a[i]=x+.16*(u[l]+u[h]+u[p]+u[q]-4*x)-r+feed*(1-x)
+    b[i]=y+.08*(v[l]+v[h]+v[p]+v[q]-4*y)+r-(feed+kill)*y
+   }
+   const x=u,y=v;u=a;v=b;a=x;b=y
+  }
+  Object.assign(s,{u,v,a,b});scan(s)
+ }
+ function seed(s,name){
+  if(name in rdPresets){
+   s.preset=name
+   ;[s.feed,s.kill]=rdPresets[name]
+  }
+  s.u.fill(1);s.v.fill(0)
+  if(name==='CLEAR')return scan(s)
+  for(let n=0;n<16;n++)dab(s,Math.floor(random()*N),Math.floor(random()*N))
+  integrate(s,s.preset==='SPOTS'?720:440)
+ }
+ function advance(){
+  if(++result.step>0&&result.step%interval()===0)generate()
+ }
+ function generate(){for(const s of sides)integrate(s,24)}
+ function rewind(){
+  result.step=-1
+  for(const s of sides)seed(s,'SEED')
+ }
+ function view(s){
+  return {diffusion:s,life:true,pile:s.pile,score:s.pile.reduce((a,b)=>a+b,0),message:s.preset}
+ }
+ const result={sides,step:-1,winner:null,events:[],board:v=>v.pile,view,advance,generate,seed,dab,scan,rewind}
+ seed(sides[0],'SPOTS');seed(sides[1],'MAZE')
+ return result
+}
+function drawDiffusion(g,s,x,y){
+ if(!s.texture){
+  const c=document.createElement('canvas');c.width=c.height=90
+  s.texture=c.getContext('2d');s.pixels=s.texture.createImageData(90,90)
+  const colors=s.j?[[6,12,23],[30,31,76],[58,59,160],[25,195,193],[132,255,215],[233,255,220]]:
+   [[12,10,21],[59,20,56],[164,36,68],[247,85,41],[255,186,72],[255,246,180]]
+  s.ramp=Array.from({length:256},(_,i)=>{
+   const a=i/51,k=Math.min(4,Math.floor(a))
+   return colors[k].map((v,n)=>v+(colors[k+1][n]-v)*(a-k))
+  })
+ }
+ if(s.revision!==s.painted){
+  const pixel=s.pixels.data
+  for(let i=0;i<s.v.length;i++){
+   const k=i*4,t=clamp(s.v[i]*2.2+(1-s.u[i])*.28)
+   const rgb=s.ramp[Math.round(t*255)]
+   pixel[k]=rgb[0];pixel[k+1]=rgb[1];pixel[k+2]=rgb[2];pixel[k+3]=255
+  }
+  s.texture.putImageData(s.pixels,0,0);s.painted=s.revision
+ }
+ g.drawImage(s.texture.canvas,x,y,600,600)
+}
+
 function prepare(waves,sync=null){return clashSurface(waves,sync)}
 function clashSurface(waves,sync=null,live=null){
  let frameIndex=0
@@ -2919,8 +3207,17 @@ function clashSurface(waves,sync=null,live=null){
   const x=X[j],c=tint[j],head=Math.floor(f.s*10/16)
   const hits=j?f.vb:f.va
   rect(x-6,Y-6,612,612,9,'#04060a');stroke(x-6,Y-6,612,612,9,'#38404c')
+  if(state.diffusion)drawDiffusion(g,state.diffusion,x,Y)
   for(let k=0;k<100;k++){
    const a=k%10,b=Math.floor(k/10),l=x+60*a,h=Y+60*b
+   if(state.diffusion){
+    stroke(l+1,h+1,58,58,2,'#02061355',1)
+    if(state.pile[k]){
+     rect(l+21,h+21,18,18,5,'#08101be0')
+     rect(l+24,h+24,12,12,3,cream)
+    }
+    continue
+   }
    rect(l+1,h+1,58,58,5,'#20272d');rect(l+2,h+2,56,56,4,'#090e13')
    rect(l+24,h+29,12,2,0,'#313b43');rect(l+29,h+24,2,12,0,'#313b43')
    if(dead)continue
@@ -2985,29 +3282,33 @@ function clashSurface(waves,sync=null,live=null){
   g.imageSmoothingEnabled=false
   g.drawImage(cat[j].canvas,cx-92+(gl?Math.sin(beat*42)*7:0),246,184,161)
   g.imageSmoothingEnabled=true
-  rect(cx-83,419,166,135,10,dark);stroke(cx-83,419,166,135,10,'#46505b')
-  mono(state.life?'CELLS':'LINES',cx,449,25,soft)
-  g.shadowColor=col;g.shadowBlur=10
-  txt(ko&&!live?'XX':t2(state.score),cx,507,state.score>99?47:67,col)
-  g.shadowBlur=0
-  rect(cx-83,572,166,169,10,dark);stroke(cx-83,572,166,169,10,'#46505b')
-  if(state.life){
-   mono('GEN',cx,605,25,soft)
-   txt(String(state.generation).padStart(3,'0'),cx,666,43,col,'PXL','center',148)
-   mono('+'+state.births+'  −'+state.deaths,cx,714,23,cream)
-   bevel(cx-83,760,166,60,'#19262e')
-   mono('B3 / S23',cx,791,26,c)
+  if(state.diffusion){
+   rect(cx-87,442,174,381,9,dark);stroke(cx-87,442,174,381,9,'#354050')
   }else{
-   mono('NEXT',cx,600,23,soft)
-   if(down)txt(dead?'—':'?',cx,677,64,red)
-   else{
-    const next=state.next.r,u=Math.min(32,106/next.h)
-    for(const [a,b] of next.cells)tile(cx+(a-next.w/2)*u,672+(b-next.h/2)*u,palette[state.next.id],u)
-   }
-   for(let k=0;k<3;k++){
-    const l=cx-83+k*57,hot=live?state.press===k:!dead&&(gl?Math.floor(q*4+k)%2:k===1?state.age%4<1.5:k===0?state.x<3:state.x>=4)
-    bevel(l,760,51,60,hot?c:'#333b44')
-    txt(['◀','↻','▶'][k],l+25,792,k===1?32:22,hot?dark:cream,'Arial')
+   rect(cx-83,419,166,135,10,dark);stroke(cx-83,419,166,135,10,'#46505b')
+   mono(state.life?'CELLS':'LINES',cx,449,25,soft)
+   g.shadowColor=col;g.shadowBlur=10
+   txt(ko&&!live?'XX':t2(state.score),cx,507,state.score>99?47:67,col)
+   g.shadowBlur=0
+   rect(cx-83,572,166,169,10,dark);stroke(cx-83,572,166,169,10,'#46505b')
+   if(state.life){
+    mono('GEN',cx,605,25,soft)
+    txt(String(state.generation).padStart(3,'0'),cx,666,43,col,'PXL','center',148)
+    mono('+'+state.births+'  −'+state.deaths,cx,714,23,cream)
+    bevel(cx-83,760,166,60,'#19262e')
+    mono('B3 / S23',cx,791,26,c)
+   }else{
+    mono('NEXT',cx,600,23,soft)
+    if(down)txt(dead?'—':'?',cx,677,64,red)
+    else{
+     const next=state.next.r,u=Math.min(32,106/next.h)
+     for(const [a,b] of next.cells)tile(cx+(a-next.w/2)*u,672+(b-next.h/2)*u,palette[state.next.id],u)
+    }
+    for(let k=0;k<3;k++){
+     const l=cx-83+k*57,hot=live?state.press===k:!dead&&(gl?Math.floor(q*4+k)%2:k===1?state.age%4<1.5:k===0?state.x<3:state.x>=4)
+     bevel(l,760,51,60,hot?c:'#333b44')
+     txt(['◀','↻','▶'][k],l+25,792,k===1?32:22,hot?dark:cream,'Arial')
+    }
    }
   }
   const names=['ACC','SUB','BELL','TOM','OPEN','RIM','HAT','SNARE','KICK','ACC']
@@ -3339,19 +3640,52 @@ const decks=document.createElement('section')
 decks.id='clash';decks.hidden=true;decks.setAttribute('aria-label','Catnip Clash')
 decks.innerHTML=`
  <div class="player">
-  <div class="tools"><b>A</b><strong>CARBON</strong><button id="clashPlay">START</button><button id="opponent">VS CPU</button><button id="watchCats">WATCH</button><button id="lifeStep" hidden>+1 GEN</button><button id="rematch">RESET</button></div>
+  <div class="tools"><b>A</b><strong>CARBON</strong><button id="clashPlay">START</button><button id="opponent">VS CPU</button><button id="takeOver" hidden>TAKE OVER</button><button id="lifeStep" hidden>+1 GEN</button><button id="rematch">RESET</button></div>
   <canvas class="field" aria-label="Carbon board" width="874" height="618"></canvas>
  </div>
  <div class="player">
-  <div class="tools"><b>B</b><strong>PLASMA</strong><button id="lifeMode">GAME OF LIFE</button><button id="keepBeat">KEEP BEAT</button><button id="clashExit">EXIT ×</button></div>
+  <div class="tools"><b>B</b><strong>PLASMA</strong><button id="keepBeat">KEEP BEAT</button><button id="clashExit">EXIT ×</button></div>
   <canvas class="field" aria-label="Plasma board" width="874" height="618"></canvas>
  </div>`
 const fields=[...decks.querySelectorAll('.field')]
 const get=k=>decks.querySelector('#'+k)
-const launch=key('CLASH',1519,54,143,74,'Catnip Clash · falling blocks · C',()=>decks.hidden?openGame():exit(),'#ffb753')
-launch.id='clashButton'
-launch.setAttribute('aria-controls','clash')
-const originalLabels=[play,launch].map(b=>b.getAttribute('aria-label'))
+const playLabel=play.getAttribute('aria-label')
+const menu=el('div','modeMenu',1104,139,566,396)
+menu.id='modeMenu';menu.setAttribute('role','menu');menu.setAttribute('aria-label','Deck mode')
+const launch=key('MODE <i></i>',1527,54,143,72,'Select deck mode',()=>showMenu(menu.hidden),'#7ce4cd')
+launch.id='modeButton';launch.setAttribute('aria-haspopup','menu');launch.setAttribute('aria-controls',menu.id)
+const choices=[
+ ['rack','rackMode','Sequencer','PATTERNS','#f4e3b4'],
+ ['clash','clashButton','Catnip Clash','1–2 PLAYERS','#ff9965'],
+ ['watch','watchCats','Watch Cats','CPU VS CPU','#f99bc4'],
+ ['life','lifeMode','Game of Life','CONWAY','#72e9ce'],
+ ['diffusion','diffusionMode','Reaction Diffusion','GRAY–SCOTT','#beadff']
+].map(([value,id,label,note,col])=>{
+ const b=document.createElement('button')
+ b.id=id;b.dataset.mode=value;b.style.setProperty('--c',col);b.setAttribute('role','menuitemradio')
+ b.innerHTML='<i></i><b>'+label+'</b><small>'+note+'</small>'
+ b.onclick=()=>{
+  showMenu(false)
+  if(value==='rack'){exit();return}
+  if(decks.hidden){openGame(value);if(value==='watch')start()}
+  else if(mode!==value)switchMode(value,value==='watch'||phase==='play')
+ }
+ menu.append(b);return b
+})
+function markMode(){
+ for(const b of choices)b.setAttribute('aria-checked',String(b.dataset.mode===(decks.hidden?'rack':mode)))
+}
+function showMenu(open){
+ menu.hidden=!open;launch.setAttribute('aria-expanded',String(open))
+ markMode()
+ if(open)menu.querySelector('[aria-checked=true]').focus({preventScroll:true})
+ else if(menu.contains(document.activeElement))launch.focus({preventScroll:true})
+}
+showMenu(false)
+document.addEventListener('pointerdown',e=>{
+ if(!menu.hidden&&!launch.contains(e.target)&&!menu.contains(e.target))showMenu(false)
+},true)
+menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget)&&e.relatedTarget!==launch)showMenu(false)})
 const lower=[]
 for(const e of rack.children){
  const top=parseFloat(e.style.top)
@@ -3438,6 +3772,45 @@ const pads=keys.map((list,j)=>{
  decks.children[j].append(row)
  return row
 })
+const chemicalControls=fields.map((field,j)=>{
+ const controls=document.createElement('div')
+ controls.className='chemistry'
+ controls.innerHTML='<span>FEED</span><output></output><input type="range" min="10" max="75"><span>KILL</span><output></output><input type="range" min="45" max="70"><button>ERASE</button>'
+ const erase=controls.querySelector('button')
+ erase.title='Toggle the eraser for this field'
+ on(erase,false)
+ erase.onclick=()=>{on(erase,!erase.classList.contains('on'));erase.textContent=erase.classList.contains('on')?'DRAW':'ERASE'}
+ const sliders=[...controls.querySelectorAll('input')]
+ sliders.forEach((slider,i)=>{
+  slider.setAttribute('aria-label',namesAB[j]+(i?' kill':' feed'))
+  slider.oninput=()=>{
+   const v=game.sides[j]
+   v[i?'kill':'feed']=+slider.value/1000;v.preset='CUSTOM';refresh()
+  }
+ })
+ const row=document.createElement('div')
+ row.className='pads seedRow'
+ const buttons=[...Object.keys(rdPresets),'CLEAR'].map(name=>{
+  const b=document.createElement('button')
+  b.textContent=name;row.append(b)
+  b.onclick=()=>{
+   game.seed(game.sides[j],name);on(erase,false);erase.textContent='ERASE';publish();refresh()
+  }
+  return b
+ })
+ function refresh(){
+  row.hidden=controls.hidden=mode!=='diffusion'
+  if(row.hidden)return
+  const s=game.sides[j]
+  sliders.forEach((slider,i)=>{
+   const v=i?s.kill:s.feed
+   slider.value=Math.round(v*1000);slider.previousElementSibling.textContent=v.toFixed(3);slider.setAttribute('aria-valuetext',v.toFixed(3))
+  })
+  buttons.forEach(b=>on(b,b.textContent===s.preset))
+ }
+ decks.children[j].append(controls,row)
+ return {refresh,erase}
+})
 const seedRows=fields.map((field,j)=>{
  const row=document.createElement('div')
  row.className='pads seedRow';row.hidden=true
@@ -3458,8 +3831,20 @@ const seedRows=fields.map((field,j)=>{
  let pointer=null,ink,last
  function draw(e,first){
   const r=field.getBoundingClientRect()
-  const x=Math.floor(((e.clientX-r.left)*874/r.width-(j?18:256))/60)
-  const y=Math.floor(((e.clientY-r.top)*618/r.height-9)/60)
+  const u=((e.clientX-r.left)*874/r.width-(j?18:256))/60,w=((e.clientY-r.top)*618/r.height-9)/60
+  if(mode==='diffusion'){
+   if(u<0||u>=10||w<0||w>=10)return
+   const x=Math.floor(u*9),y=Math.floor(w*9)
+   if(first){
+    pointer=e.pointerId;field.setPointerCapture(pointer)
+    ink=e.button===2||chemicalControls[j].erase.classList.contains('on');last=x+y*90
+   }
+   const dx=x-last%90,dy=y-Math.floor(last/90),n=Math.max(1,Math.abs(dx),Math.abs(dy))
+   for(let k=1;k<=n;k++)game.dab(game.sides[j],Math.round(x-dx*(1-k/n)),Math.round(y-dy*(1-k/n)),ink)
+   game.scan(game.sides[j]);last=x+y*90;publish();return
+  }
+  const x=Math.floor(u)
+  const y=Math.floor(w)
   if(x<0||x>=10||y<0||y>=10)return
   const i=x+y*10,v=game.sides[j]
   if(first){
@@ -3471,35 +3856,34 @@ const seedRows=fields.map((field,j)=>{
   last=i;publish()
  }
  field.onpointerdown=e=>{
-  if(mode==='life'&&pointer===null&&[0,2].includes(e.button))draw(e,true)
+  if((mode==='life'||mode==='diffusion')&&pointer===null&&[0,2].includes(e.button))draw(e,true)
  }
- field.onpointermove=e=>{if(mode==='life'&&e.pointerId===pointer)draw(e,false)}
+ field.onpointermove=e=>{if((mode==='life'||mode==='diffusion')&&e.pointerId===pointer)draw(e,false)}
  field.onlostpointercapture=field.onpointercancel=()=>{pointer=null}
- field.oncontextmenu=e=>{if(mode==='life')e.preventDefault()}
+ field.oncontextmenu=e=>{if(mode==='life'||mode==='diffusion')e.preventDefault()}
  return row
 })
 function ui(msg){
  const active=phase==='play',ready=phase==='ready',over=phase==='over'
  get('clashPlay').textContent=active?'PAUSE':ready?'START':over?'PLAY AGAIN':phase==='arming'?'STARTING…':'RESUME'
  get('clashPlay').disabled=phase==='arming'
- const watch=mode==='watch',life=mode==='life'
- legend.textContent=life?'CONWAY’S GAME OF LIFE':watch?'CATNIP CLASH  ·  CAT VS CAT':'CATNIP CLASH'
+ const watch=mode==='watch',rd=mode==='diffusion',life=mode==='life'||rd
+ legend.textContent=rd?'REACTION DIFFUSION':life?'CONWAY’S GAME OF LIFE':watch?'CATNIP CLASH  ·  CAT VS CAT':'CATNIP CLASH'
  decks.classList.toggle('life',life)
- decks.setAttribute('aria-label',life?'Conway’s Game of Life':'Catnip Clash')
+ decks.setAttribute('aria-label',rd?'Reaction diffusion':life?'Conway’s Game of Life':'Catnip Clash')
  get('opponent').hidden=life||watch
  get('opponent').textContent=cpu?'VS CPU':'2 PLAYERS'
  get('opponent').disabled=active||phase==='arming'
  get('opponent').title='Switch opponent and reset the match'
- get('watchCats').hidden=life
- get('watchCats').textContent=watch?'TAKE OVER':'WATCH'
- get('watchCats').title=watch?'Play as Carbon':'Watch Carbon and Plasma play each other'
- get('lifeMode').textContent=life?'BACK TO CLASH':'GAME OF LIFE'
+ get('takeOver').hidden=!watch
+ markMode()
  get('lifeStep').hidden=!life
+ get('lifeStep').textContent=rd?'+1 STEP':'+1 GEN'
  get('lifeStep').disabled=active||phase==='arming'
  get('rematch').textContent=life?'RESEED':'RESET'
  get('keepBeat').disabled=(!life&&ready)||phase==='arming'
  for(const [j,row] of pads.entries()){
-  row.hidden=life;seedRows[j].hidden=!life
+  row.hidden=life;seedRows[j].hidden=!life||rd;chemicalControls[j].refresh()
   fields[j].setAttribute('aria-label',namesAB[j]+(life?' · draw or erase cells':' board'))
   const bot=watch||j===1&&cpu
   for(const b of row.querySelectorAll('button')){
@@ -3514,7 +3898,6 @@ function ui(msg){
  }
  if(msg&&(!cpu||life))notice(msg)
  paintRoute()
- launch.textContent='RACK'
  play.textContent=active?'Ⅱ':'▶';on(play,active)
  advance.disabled=active||over||phase==='arming'||nativeMode
  demoButton.disabled=true
@@ -3562,7 +3945,7 @@ function webTick(time){
  const [a,b]=boardsNow(),s=game.step%p.length
  settings=gameParams()
  const ev=engine.dual(a,b,a,b,s,0,settings,1,game.step%16)
- audio.playStep(ev,time,settings)
+ audio.playStep(ev,time,settings,game.step%16)
  hitFrame={s,va:ev.va,vb:ev.vb}
  lastTime=performance.now()+1000*(time-audio.c.currentTime);shownStep=game.step
  stepMs=15000/p.bpm*(1+(s%2?-1:1)*p.groove*.44)
@@ -3640,9 +4023,9 @@ function pause(msg){
 }
 function resetGame(){
  silence();phase='ready'
- if(mode==='life'){
+ if(mode==='life'||mode==='diffusion'){
   if(game?.rewind)game.rewind()
-  else game=makeLife(engine,division)
+  else game=mode==='life'?makeLife(engine,division):makeDiffusion(division)
  }else game=makeMatch(cpu,Math.random,mode==='watch')
  shownStep=0
  hitFrame={s:0,va:Array(8).fill(0),vb:Array(8).fill(0)}
@@ -3650,6 +4033,8 @@ function resetGame(){
  publish();ui()
 }
 function switchMode(nextMode,run=false){
+ if(nextMode!==mode)game=null
+ if(nextMode==='diffusion')for(const {erase} of chemicalControls){on(erase,false);erase.textContent='ERASE'}
  mode=nextMode;round=1;wins=[0,0]
  resetGame()
  if(run)start()
@@ -3663,8 +4048,6 @@ function openGame(initial='clash'){
  clearTimeout(toast);tip.className=''
  decks.hidden=false
  rack.classList.add('clashing')
- launch.setAttribute('aria-pressed','true')
- launch.setAttribute('aria-label','Back to patterns · C')
  play.setAttribute('aria-label','Start or pause the match · P')
  game=null;switchMode(initial);resize();jump(0)
  get('clashPlay').focus({preventScroll:true})
@@ -3678,15 +4061,14 @@ function exit(keep=false,cancel=false){
  else {audio?.set(p);({current,routeStep,hits,hitsA,hitsB}=savedClock)}
  decks.hidden=true;legend.textContent=instrumentTitle
  rack.classList.remove('clashing')
- launch.textContent='CLASH';launch.setAttribute('aria-pressed','false')
- ;[play,launch].forEach((b,i)=>b.setAttribute('aria-label',originalLabels[i]))
+ markMode();play.setAttribute('aria-label',playLabel)
  demoButton.disabled=false
  resize()
  window.drawMonitor?.(0);window.drawMonitor?.(1)
  paint()
  if(keep){
   checkpoint()
-  const suffix=mode==='life'?' Life':' Clash'
+  const suffix=mode==='diffusion'?' Diffusion':mode==='life'?' Life':' Clash'
   ;[A,B]=captured;name='Carbon'+suffix;nameB='Plasma'+suffix
   p.freeze=p.freezeB=true;refresh()
   if(nativeMode)flush()
@@ -3727,7 +4109,7 @@ function drawGame(now){
  if(!nativeMode)counter.textContent=String(cursor+1).padStart(2,'0')+'·'+String(1+(shownStep>>4)%100).padStart(2,'0')
  const states=game.sides.map(v=>{
   const state=game.view(v,q),beat=q/4
-  if(mode==='life'){
+  if(state.life){
    state.role='LIFE'
    state.face=!state.score?48+now/1000%8:!playing?now/1000%16:state.births>5?60+beat%15:24+beat%4
    return state
@@ -3752,15 +4134,13 @@ function drawGame(now){
 }
 get('clashPlay').onclick=start
 get('opponent').onclick=()=>{cpu=!cpu;resetGame()}
-get('watchCats').onclick=()=>{
- if(mode!=='watch')return switchMode('watch',true)
+get('takeOver').onclick=()=>{
  cpu=true
  if(phase==='over')return switchMode('clash',true)
  mode='clash';game.sides[0].bot=false;ui()
 }
-get('lifeMode').onclick=()=>switchMode(mode==='life'?'clash':'life',phase==='play')
 get('lifeStep').onclick=()=>{game.generate();publish();ui()}
-get('rematch').onclick=()=>{const resume=mode!=='life'||phase==='play';resetGame();if(resume)start()}
+get('rematch').onclick=()=>{const resume=!game.rewind||phase==='play';resetGame();if(resume)start()}
 get('clashExit').onclick=()=>exit()
 get('keepBeat').onclick=()=>exit(true)
 for(const [j,field] of fields.entries())field.onclick=e=>{
@@ -3773,6 +4153,16 @@ for(const [j,field] of fields.entries())field.onclick=e=>{
 }
 document.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return
+ if(!menu.hidden){
+  e.stopImmediatePropagation()
+  if(e.code==='Escape'){e.preventDefault();showMenu(false)}
+  if(e.code==='ArrowUp'||e.code==='ArrowDown'){
+   e.preventDefault()
+   choices[(choices.indexOf(document.activeElement)+(e.code==='ArrowUp'?choices.length-1:1))%choices.length].focus({preventScroll:true})
+  }
+  return
+ }
+ if(e.target===launch&&(e.code==='Enter'||e.code==='Space')){e.stopImmediatePropagation();return}
  if(decks.hidden){
   if(e.code==='KeyC'&&!e.repeat&&!panel.open&&!performing){e.preventDefault();openGame()}
   return
@@ -3781,7 +4171,7 @@ document.addEventListener('keydown',e=>{
  if(e.code==='KeyC'&&!e.repeat){e.preventDefault();exit();return}
  if(e.code==='KeyZ'){if(!e.repeat)zoom();e.stopImmediatePropagation();return}
  if(e.code==='KeyH'||e.key==='?'){if(!e.repeat)help();e.stopImmediatePropagation();return}
- if(e.target.matches('[role=slider]')&&e.code.startsWith('Arrow'))return
+ if(e.target.matches('[role=slider],input[type=range]')&&e.code.startsWith('Arrow'))return
  e.stopImmediatePropagation()
  if(e.code==='Escape'){e.preventDefault();exit();return}
  if(phase==='over'&&e.code==='Enter'&&performance.now()-endTime<900){e.preventDefault();return}
@@ -3828,7 +4218,7 @@ requestAnimationFrame(animateBadges)
 if(!nativeMode){
  const shortcut=()=>{
   const target=location.hash.slice(1)
-  if(!['clash','watch','life'].includes(target))return
+  if(!['clash','watch','life','diffusion'].includes(target))return
   if(decks.hidden)openGame(target)
   else if(mode!==target)switchMode(target)
  }
