@@ -10,6 +10,10 @@ Press **C** or click a cat to turn the two pattern decks into a falling-block du
 
 Carbon uses A and D to move, W to rotate, S to lower and Space to drop. Plasma uses the arrow keys and Enter. In solo mode either set works. You can also tap the controls. Press P to pause or Esc to return to the rack.
 
+[**Watch the cats**](https://tomislavrupic.github.io/PXL-LIFE/clash/#watch) · Press Start for a hands-free duel. The cats keep score across automatic rematches. **Take Over** lets you play as Carbon mid-round.
+
+[**Conway’s Game of Life**](https://tomislavrupic.github.io/PXL-LIFE/clash/#life) · Draw or erase on either board. Try a glider, a spaceship, random cells or your own rack pattern. The two 10 × 10 grids wrap at the edges. Three live neighbors create a cell. Two or three keep it alive. Empty grids stay empty. **Time** sets the interval between generations. Pause for **+1 Gen**, or **Reseed** to restore your last drawing. **Keep Beat** turns both colonies into held drum patterns.
+
 ## First play
 
 Press Space in the browser or start your DAW transport. Drawing on a grid holds that pattern. Turn on **Evolve** to let it change again. Try **A Only** and **B Only** to compare the decks, then drag **Morph**. Click a colored pedal name to open its controls.

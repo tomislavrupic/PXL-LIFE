@@ -37,12 +37,19 @@
   <main>
     <img src="catnip-clash.jpg" width="1280" height="720" alt="PXL LIFE • Catnip Clash">
     <span role="status">Loading Catnip Clash…</span>
-    <a href="../play.html?v=040-inline#clash">Open directly in PXL LIFE ↗</a>
+    <a href="../play.html?v=040-cats#clash">Open directly in PXL LIFE ↗</a>
   </main>
   <script>
     const game = document.createElement('iframe')
     game.title = 'Play Catnip Clash in PXL LIFE'
-    game.src = '../play.html?v=040-inline#clash'
+    function selectMode() {
+      const mode = ['#life','#watch'].includes(location.hash) ? location.hash : '#clash'
+      game.src = '../play.html?v=040-cats' + mode
+      const fallback = document.querySelector('main a')
+      if (fallback) fallback.href = game.src
+    }
+    selectMode()
+    window.addEventListener('hashchange', selectMode)
     game.addEventListener('load', () => {
       const match = game.contentDocument?.querySelector('#rack #clash:not([hidden])')
       if (game.contentDocument && !match) {

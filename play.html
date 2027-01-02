@@ -239,6 +239,13 @@ dialog small{font-size:12px;color:#c0bfaf}
 #rack.clashStack .deckBase{height:2748px!important}
 #rack.clashStack{background-position:0 2050px;background-size:1904px 2544px;background-repeat:no-repeat;background-color:#20252a}
 #rack.clashStack .pads button{font-size:28px}
+#clash .tools button{padding-inline:10px;font-size:21px}
+#clash .tools b{min-width:50px}
+#clash .tools strong{min-width:0;font-size:25px}
+#clash #watchCats{color:#ffb68f;background:linear-gradient(#512f34,#261b24)}
+#clash #lifeMode{color:#b3ffbd;background:linear-gradient(#214746,#102022)}
+#clash.life .field{cursor:crosshair;touch-action:none}
+#rack #clash .seedRow button{font-size:23px}
 </style>
 <body><main id="box"><section id="rack" aria-label="PXL LIFE percussion machine"></section></main>
 <div id="tip" role="status"></div>
@@ -1754,7 +1761,7 @@ function memoryMenu(){
  option('Recall',()=>{try{const s=JSON.parse(store.getItem('pxl-life-1'));if(!s)return notice('Save a snapshot first');checkpoint();restore(s);panel.close()}catch{notice('Snapshot unavailable')}})
 }
 function help(){
- modal('PXL LIFE','<p><strong>Clash</strong> · Click a cat to duel. Eight cells in one row score a line on the next beat. First to eight lines wins. Keep Beat copies both grids into your patch. Undo restores it.</p><p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>A/B sequencer</strong> · Drag down the center strip to choose a deck for each sixteenth. It repeats every 16 steps. Mono plays one deck. Poly lets you turn on both decks or leave a rest. Random rewrites only this strip. Use the corner icon for larger pads.</p><p><strong>Seq + Kit</strong> uses each deck’s own sound. <strong>Seq Only</strong> switches rhythms while the lower Morph fader blends the sounds. Moving it unlinks the kits. Switch Seq off to blend both rhythms and sounds again. A Only, B Only and the numeric split restore manual mode.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports the selected drum hits, combining matching notes.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.4.0</small><br>')
+ modal('PXL LIFE','<p><strong>Clash</strong> · Click a cat to duel. Watch lets both cats play and automatically rematch. Take Over puts you in charge of Carbon. Eight cells in one row score a line on the next beat. First to eight lines wins. Keep Beat copies both grids into your patch. Undo restores it.</p><p><strong>Game of Life</strong> · Choose Game of Life on deck B. Drag to draw or erase. Three neighbors give birth, two or three keep a cell alive. Edges wrap. Time sets the interval. Pause and tap +1 Gen to step both boards. Reseed restores your last drawing. Rack loads a drum pattern.</p><p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>A/B sequencer</strong> · Drag down the center strip to choose a deck for each sixteenth. It repeats every 16 steps. Mono plays one deck. Poly lets you turn on both decks or leave a rest. Random rewrites only this strip. Use the corner icon for larger pads.</p><p><strong>Seq + Kit</strong> uses each deck’s own sound. <strong>Seq Only</strong> switches rhythms while the lower Morph fader blends the sounds. Moving it unlinks the kits. Switch Seq off to blend both rhythms and sounds again. A Only, B Only and the numeric split restore manual mode.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports the selected drum hits, combining matching notes.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.4.0</small><br>')
  option('Credits & licenses',()=>{modal('Licenses','<pre></pre>');body.querySelector('pre').textContent=$('#notices').textContent})
 }
 function tempo(){
@@ -2923,12 +2930,12 @@ function clashSurface(waves,sync=null,live=null){
    }
   }
   if(dead)return
-  for(let [a,b] of state.d.s.cells){
+  for(let [a,b] of state.d?.s.cells||[]){
    let l=x+(state.d.x+a)*60,h=Y+(state.d.y+b)*60
    stroke(l+5,h+5,50,50,5,palette[state.d.id]+'96',2.5)
    rect(l+7,h+7,46,46,3,palette[state.d.id]+'20')
   }
-  for(let [a,b] of state.cells){
+  for(let [a,b] of state.cells||[]){
    const l=x+a*60,h=Y+b*60
    g.shadowColor=palette[state.d.id];g.shadowBlur=14
    tile(l,h,palette[state.d.id],60,true);g.shadowBlur=0
@@ -2979,21 +2986,29 @@ function clashSurface(waves,sync=null,live=null){
   g.drawImage(cat[j].canvas,cx-92+(gl?Math.sin(beat*42)*7:0),246,184,161)
   g.imageSmoothingEnabled=true
   rect(cx-83,419,166,135,10,dark);stroke(cx-83,419,166,135,10,'#46505b')
-  mono('LINES',cx,449,25,soft)
+  mono(state.life?'CELLS':'LINES',cx,449,25,soft)
   g.shadowColor=col;g.shadowBlur=10
-  txt(ko&&!live?'XX':t2(state.score),cx,507,67,col)
+  txt(ko&&!live?'XX':t2(state.score),cx,507,state.score>99?47:67,col)
   g.shadowBlur=0
   rect(cx-83,572,166,169,10,dark);stroke(cx-83,572,166,169,10,'#46505b')
-  mono('NEXT',cx,600,23,soft)
-  if(down)txt(dead?'—':'?',cx,677,64,red)
-  else{
-   const next=state.next.r,u=Math.min(32,106/next.h)
-   for(const [a,b] of next.cells)tile(cx+(a-next.w/2)*u,672+(b-next.h/2)*u,palette[state.next.id],u)
-  }
-  for(let k=0;k<3;k++){
-   const l=cx-83+k*57,hot=live?state.press===k:!dead&&(gl?Math.floor(q*4+k)%2:k===1?state.age%4<1.5:k===0?state.x<3:state.x>=4)
-   bevel(l,760,51,60,hot?c:'#333b44')
-   txt(['◀','↻','▶'][k],l+25,792,k===1?32:22,hot?dark:cream,'Arial')
+  if(state.life){
+   mono('GEN',cx,605,25,soft)
+   txt(String(state.generation).padStart(3,'0'),cx,666,43,col,'PXL','center',148)
+   mono('+'+state.births+'  −'+state.deaths,cx,714,23,cream)
+   bevel(cx-83,760,166,60,'#19262e')
+   mono('B3 / S23',cx,791,26,c)
+  }else{
+   mono('NEXT',cx,600,23,soft)
+   if(down)txt(dead?'—':'?',cx,677,64,red)
+   else{
+    const next=state.next.r,u=Math.min(32,106/next.h)
+    for(const [a,b] of next.cells)tile(cx+(a-next.w/2)*u,672+(b-next.h/2)*u,palette[state.next.id],u)
+   }
+   for(let k=0;k<3;k++){
+    const l=cx-83+k*57,hot=live?state.press===k:!dead&&(gl?Math.floor(q*4+k)%2:k===1?state.age%4<1.5:k===0?state.x<3:state.x>=4)
+    bevel(l,760,51,60,hot?c:'#333b44')
+    txt(['◀','↻','▶'][k],l+25,792,k===1?32:22,hot?dark:cream,'Arial')
+   }
   }
   const names=['ACC','SUB','BELL','TOM','OPEN','RIM','HAT','SNARE','KICK','ACC']
   for(let b=0;b<10;b++){
@@ -3140,7 +3155,7 @@ const shapes=forms.map((form,id)=>{
   return s
  })
 })
-function makeMatch(cpu,random=Math.random){
+function makeMatch(cpu,random=Math.random,watch=false){
  const bag=[1,4,0,6]
  function piece(i){
   if(i>=bag.length){
@@ -3153,7 +3168,7 @@ function makeMatch(cpu,random=Math.random){
  const sides=[0,1].map(j=>{
   const pile=Array(100).fill(0)
   ;[0,1,2,6,7,8].forEach((x,i)=>pile[90+x]=[3,3,6,6,8,8][i])
-  return {pile,j,score:0,index:0,waiting:[],lost:false,press:-1,until:-1,prev:null}
+  return {pile,j,bot:watch||!!(cpu&&j),score:0,index:0,waiting:[],lost:false,press:-1,until:-1,prev:null}
  })
  const result={sides,cpu,goal,step:-1,winner:null,events:[],move,advance,board,view}
  const fits=(v,s,x,y)=>s.cells.every(([a,b])=>x+a>=0&&x+a<10&&y+b>=0&&y+b<10&&!v.pile[(b+y)*10+x+a])
@@ -3176,7 +3191,10 @@ function makeMatch(cpu,random=Math.random){
    const h=Array.from({length:10},(_,k)=>{let b=0;while(b<10&&!test[k+10*b])b++;return 10-b})
    const holes=h.reduce((a,b)=>a+b,0)-test.filter(Boolean).length
    const slope=h.slice(1).reduce((a,b,i)=>a+Math.abs(b-h[i]),0)
-   const score=7*n-2*holes-.48*slope-1.6*Math.max(...h)+random()*2
+   // Carbon chases quick clears, Plasma favours a level stack.
+   const score=watch&&v.j===0
+    ? 9*n-1.5*holes-.35*slope-1.4*Math.max(...h)+random()*3.5
+    : 7*n-2*holes-.48*slope-1.6*Math.max(...h)+random()*(watch?3:2)
    if(score>best){best=score;target={s,x}}
   }
   return target
@@ -3188,7 +3206,10 @@ function makeMatch(cpu,random=Math.random){
   if(!fits(v,v.s,v.x,0)){
    v.lost=true;return
   }
-  if(cpu&&v.j)v.target=plan(v)
+  if(v.bot){
+   v.target=plan(v)
+   if(watch)v.delay=10+Math.floor(random()*6)-Math.min(4,Math.floor(Math.max(0,result.step)/44))
+  }
  }
  function settle(){
   const [a,b]=sides
@@ -3245,11 +3266,11 @@ function makeMatch(cpu,random=Math.random){
   for(const v of sides){
    const age=k-v.started
    if(v.waiting.length||!age)continue
-   if(v.j&&cpu){
-    if(age>=24-Math.min(10,Math.floor(k/48)))move(1,'drop')
-    else if(v.target&&v.s!==v.target.s&&age<=4)move(1,'turn')
-    else if(v.target&&v.x!==v.target.x&&age<=10)move(1,v.x<v.target.x?'right':'left')
-    else if(age%rate===0)move(1,'down')
+   if(v.bot){
+    if(age>=(watch?v.delay:24-Math.min(10,Math.floor(k/48))))move(v.j,'drop')
+    else if(v.target&&v.s!==v.target.s&&age<=4)move(v.j,'turn')
+    else if(v.target&&v.x!==v.target.x&&age<=10)move(v.j,v.x<v.target.x?'right':'left')
+    else if(age%(watch?2:rate)===0)move(v.j,'down')
    }else if(age%rate===0)move(v.j,'down')
   }
  }
@@ -3264,16 +3285,65 @@ function makeMatch(cpu,random=Math.random){
  return result
 }
 
+// Give the shared BLOOD engine an empty fallback so extinction is permanent.
+const lifeSeeds={GLIDER:[23,34,42,43,44],SHIP:[32,35,46,52,56,63,64,65,66]}
+function makeLife(engine,interval){
+ const empty=new Uint8Array(100)
+ const rules={chaos:0,beast:0,gravity:0,dna:0,cross:false}
+ const sides=[0,1].map(j=>({j,pile:empty.slice(),seed:empty.slice(),generation:0}))
+ const result={sides,step:-1,winner:null,events:[],board:v=>v.pile,view,advance,generate,seed,edit,rewind}
+ function seed(v,cells){
+  v.seed=Uint8Array.from(cells,Boolean)
+  v.pile=v.seed.slice();v.generation=0;v.before=null
+ }
+ function edit(v,i,value){
+  v.pile[i]=value
+  v.seed=v.pile.slice();v.generation=0;v.before=null
+ }
+ function rewind(){
+  for(const v of sides)seed(v,v.seed)
+  result.step=-1
+ }
+ function generate(){
+  for(const v of sides){
+   v.before=v.pile
+   v.pile=engine.evolve(empty,v.pile,0,rules)
+   v.generation++
+  }
+ }
+ function advance(){
+  if(++result.step>0&&result.step%interval()===0)generate()
+ }
+ function view(v){
+  let births=0,deaths=0,count=0
+  const pile=Array.from(v.pile,(on,i)=>{
+   count+=on
+   if(!on){if(v.before?.[i])deaths++;return 0}
+   if(v.before&&!v.before[i]){births++;return v.j?2:3}
+   return v.j?8:1
+  })
+  return {life:true,pile,score:count,generation:v.generation,births,deaths,
+   message:!count?'EMPTY':!v.before?'DRAW':births+deaths?'ALIVE':'STILL'}
+ }
+ // Glider and lightweight spaceship, both periodic on the wrapping grid.
+ for(const v of sides){
+  const cells=empty.slice()
+  for(const i of v.j?lifeSeeds.SHIP:lifeSeeds.GLIDER)cells[i]=1
+  seed(v,cells)
+ }
+ return result
+}
+
 // The same sprite cels and console used by the film, driven by live gameplay.
 const decks=document.createElement('section')
 decks.id='clash';decks.hidden=true;decks.setAttribute('aria-label','Catnip Clash')
 decks.innerHTML=`
  <div class="player">
-  <div class="tools"><b>A</b><strong>CARBON</strong><button id="clashPlay">START</button><button id="opponent">VS CPU</button><button id="rematch">RESET</button></div>
+  <div class="tools"><b>A</b><strong>CARBON</strong><button id="clashPlay">START</button><button id="opponent">VS CPU</button><button id="watchCats">WATCH</button><button id="lifeStep" hidden>+1 GEN</button><button id="rematch">RESET</button></div>
   <canvas class="field" aria-label="Carbon board" width="874" height="618"></canvas>
  </div>
  <div class="player">
-  <div class="tools"><b>B</b><strong>PLASMA</strong><button id="keepBeat">KEEP BEAT</button><button id="clashExit">EXIT ×</button></div>
+  <div class="tools"><b>B</b><strong>PLASMA</strong><button id="lifeMode">GAME OF LIFE</button><button id="keepBeat">KEEP BEAT</button><button id="clashExit">EXIT ×</button></div>
   <canvas class="field" aria-label="Plasma board" width="874" height="618"></canvas>
  </div>`
 const fields=[...decks.querySelectorAll('.field')]
@@ -3299,12 +3369,41 @@ function fitGame(){
 const badges=[...rack.querySelectorAll('.crest')].map((e,j)=>{
  const c=document.createElement('canvas');c.width=160;c.height=140
  e.replaceChildren(c);hint(e,(j?'Plasma':'Carbon')+' · play Catnip Clash')
- e.onclick=openGame
+ e.onclick=()=>openGame()
  return c.getContext('2d')
 })
 const live={wave:[new Float32Array(300),new Float32Array(300)],energy:[0,0],level:[0,0],bpm:160,debris:[[],[]]}
 const surface=clashSurface(null,null,live)
-function renderFields(states){
+const reaction=document.createElement('canvas').getContext('2d')
+reaction.canvas.width=160;reaction.canvas.height=140
+function meltdown(g,j,t){
+ if(t<.5)return
+ const x=j?318:556,age=t-.5
+ const power=.5+.5*Math.cos(age*18)
+ const scale=Math.min(1,age*5)
+ const draw=game.winner<0
+ drawPanicCat(reaction,j,power,age<.45?28+age*7:60+age*6%16)
+ g.save()
+ g.translate(x,313);g.scale(scale,scale)
+ g.imageSmoothingEnabled=false
+ g.fillStyle=j?'#76e8d2':'#ffa467'
+ for(let i=0;i<20;i++){
+  g.save();g.rotate(i*Math.PI/10)
+  const r=213+Math.sin(age*12+i*4)*16
+  g.fillRect(-4,r,8,(i%3+1)*9)
+  g.restore()
+ }
+ g.save()
+ g.rotate(Math.sin(age*19)*.09)
+ g.drawImage(reaction.canvas,-200,-175,400,350)
+ g.restore()
+ g.font='900 48px PXL';g.fillStyle='#ff7188';g.textAlign='center'
+ g.fillText(draw?'BOTH?!':j?'HISSSS!':'NOOOO!',0,-201+power*7)
+ g.font='bold 27px monospace';g.fillStyle='#fff0c8'
+ g.fillText(rematchTimer?'REMATCH IN '+Math.max(1,Math.ceil(3-t)):'PLAY AGAIN',0,235)
+ g.restore()
+}
+function renderFields(states,elapsed){
  for(const [j,field] of fields.entries()){
   const g=field.getContext('2d')
   g.drawImage(surface.canvas,j?1013:33,231,874,618,0,0,874,618)
@@ -3313,8 +3412,11 @@ function renderFields(states){
   g.fillStyle=states[j].lost?'#ff5368':j?'#75e8d2':'#ff9b67'
   g.font='900 22px monospace';g.textAlign='center'
   g.fillText(states[j].message,x,198)
+  if(mode==='watch'&&states[j].lost)meltdown(g,j,elapsed)
  }
 }
+let mode='clash',round=1,wins=[0,0],rematchTimer=0
+const legend=rack.querySelector('.legend'),instrumentTitle=legend.textContent
 let savedClock,game,phase='closed',cpu=true,raf=0,job=0,serial=0,endTime=0,jamTime=0,wasPlaying=false,settings
 let prevNative=-1,lastTime=0,next=0,stepMs=93.75,shownStep=0,meters,lastFrameTime=0
 let hitFrame={s:0,va:Array(8).fill(0),vb:Array(8).fill(0)}
@@ -3332,28 +3434,90 @@ const pads=keys.map((list,j)=>{
   b.onclick=e=>{if(!e.detail)command(j,k)}
   row.append(b)
  }
- if(j)row.insertAdjacentHTML('beforeend','<output aria-live="polite"></output>')
+ row.insertAdjacentHTML('beforeend','<output aria-live="polite"></output>')
  decks.children[j].append(row)
+ return row
+})
+const seedRows=fields.map((field,j)=>{
+ const row=document.createElement('div')
+ row.className='pads seedRow';row.hidden=true
+ for(const name of ['GLIDER','SHIP','RANDOM','RACK','CLEAR']){
+  const b=document.createElement('button')
+  b.textContent=name
+  b.setAttribute('aria-label',namesAB[j]+' · '+(name==='RACK'?'Load rack pattern':name))
+  b.onclick=()=>{
+   const v=game.sides[j],cells=new Uint8Array(100)
+   if(name==='RACK')cells.set(j?B:A)
+   else if(name==='RANDOM')for(let i=0;i<100;i++)cells[i]=+(Math.random()<.32)
+   else if(name!=='CLEAR')for(const i of lifeSeeds[name])cells[i]=1
+   game.seed(v,cells);publish()
+  }
+  row.append(b)
+ }
+ decks.children[j].append(row)
+ let pointer=null,ink,last
+ function draw(e,first){
+  const r=field.getBoundingClientRect()
+  const x=Math.floor(((e.clientX-r.left)*874/r.width-(j?18:256))/60)
+  const y=Math.floor(((e.clientY-r.top)*618/r.height-9)/60)
+  if(x<0||x>=10||y<0||y>=10)return
+  const i=x+y*10,v=game.sides[j]
+  if(first){
+   pointer=e.pointerId;field.setPointerCapture(pointer)
+   ink=e.button===2?0:1-v.pile[i];last=i
+  }else if(last===i)return
+  const dx=x-last%10,dy=y-Math.floor(last/10),n=Math.max(1,Math.abs(dx),Math.abs(dy))
+  for(let k=1;k<=n;k++)game.edit(v,Math.round(y-dy*(1-k/n))*10+Math.round(x-dx*(1-k/n)),ink)
+  last=i;publish()
+ }
+ field.onpointerdown=e=>{
+  if(mode==='life'&&pointer===null&&[0,2].includes(e.button))draw(e,true)
+ }
+ field.onpointermove=e=>{if(mode==='life'&&e.pointerId===pointer)draw(e,false)}
+ field.onlostpointercapture=field.onpointercancel=()=>{pointer=null}
+ field.oncontextmenu=e=>{if(mode==='life')e.preventDefault()}
  return row
 })
 function ui(msg){
  const active=phase==='play',ready=phase==='ready',over=phase==='over'
  get('clashPlay').textContent=active?'PAUSE':ready?'START':over?'PLAY AGAIN':phase==='arming'?'STARTING…':'RESUME'
  get('clashPlay').disabled=phase==='arming'
+ const watch=mode==='watch',life=mode==='life'
+ legend.textContent=life?'CONWAY’S GAME OF LIFE':watch?'CATNIP CLASH  ·  CAT VS CAT':'CATNIP CLASH'
+ decks.classList.toggle('life',life)
+ decks.setAttribute('aria-label',life?'Conway’s Game of Life':'Catnip Clash')
+ get('opponent').hidden=life||watch
  get('opponent').textContent=cpu?'VS CPU':'2 PLAYERS'
  get('opponent').disabled=active||phase==='arming'
  get('opponent').title='Switch opponent and reset the match'
- get('keepBeat').disabled=ready||phase==='arming'
- for(const [j,row] of pads.entries())for(const b of row.querySelectorAll('button')){
-  b.hidden=j===1&&cpu;b.disabled=!active
+ get('watchCats').hidden=life
+ get('watchCats').textContent=watch?'TAKE OVER':'WATCH'
+ get('watchCats').title=watch?'Play as Carbon':'Watch Carbon and Plasma play each other'
+ get('lifeMode').textContent=life?'BACK TO CLASH':'GAME OF LIFE'
+ get('lifeStep').hidden=!life
+ get('lifeStep').disabled=active||phase==='arming'
+ get('rematch').textContent=life?'RESEED':'RESET'
+ get('keepBeat').disabled=(!life&&ready)||phase==='arming'
+ for(const [j,row] of pads.entries()){
+  row.hidden=life;seedRows[j].hidden=!life
+  fields[j].setAttribute('aria-label',namesAB[j]+(life?' · draw or erase cells':' board'))
+  const bot=watch||j===1&&cpu
+  for(const b of row.querySelectorAll('button')){
+   b.hidden=bot;b.disabled=!active
+  }
+  const out=row.querySelector('output')
+  out.hidden=!bot
+  if(watch){
+   const status=over?(game.winner<0?'DRAW':game.winner===j?'WINNER!':'K.O.'):ready?'READY':active?'CPU VS CPU':'PAUSED'
+   out.textContent=msg||('ROUND '+round+'   ·   '+status+'   ·   WINS '+wins[j])
+  }else out.textContent=msg||(over?(game.winner<0?'DRAW':namesAB[game.winner]+' WINS!'):ready?'8 CELLS = 1 LINE  ·  FIRST TO 8':active?'8 CELLS = 1 LINE  ·  P TO PAUSE':'PAUSED')
  }
- pads[1].querySelector('output').hidden=!cpu
+ if(msg&&(!cpu||life))notice(msg)
  paintRoute()
  launch.textContent='RACK'
  play.textContent=active?'Ⅱ':'▶';on(play,active)
  advance.disabled=active||over||phase==='arming'||nativeMode
  demoButton.disabled=true
- decks.querySelector('output').textContent=msg||(over?(game.winner<0?'DRAW':namesAB[game.winner]+' WINS!'):ready?'8 CELLS = 1 LINE  ·  FIRST TO 8':active?'8 CELLS = 1 LINE  ·  P TO PAUSE':'PAUSED')
 }
 function boardsNow(){return game.sides.map(v=>Uint8Array.from(game.board(v),x=>+!!x))}
 function publish(){
@@ -3378,11 +3542,18 @@ function changes(){
   live.debris=game.sides.map(v=>v.lost?game.board(v).flatMap((t,n)=>t?[{
    x:n%10,y:n/10|0,v:t,delay:Math.random()*.16,spin:Math.random()*6-3,vx:Math.random()*170-85,vy:85
   }]:[]):[])
-  phase='over';clearTimeout(job);publish();ui()
+  phase='over';clearTimeout(job);publish()
+  if(mode==='watch'){
+   if(game.winner>=0)wins[game.winner]++
+   rematchTimer=setTimeout(()=>{
+    if(phase==='over'&&mode==='watch'&&!document.hidden)start()
+   },3000)
+  }
+  ui()
  }
 }
 function command(j,k){
- if(phase!=='play'||(cpu&&j===1))return
+ if(mode!=='clash'||phase!=='play'||(cpu&&j===1))return
  if(game.move(j,actions[k]))changes()
 }
 function gameParams(){return {...p,freeze:true,freezeB:true}}
@@ -3445,7 +3616,7 @@ function hookMeters(){
 async function start(){
  if(phase==='arming')return
  if(phase==='play')return pause()
- if(phase==='over')resetGame()
+ if(phase==='over'){if(mode==='watch')round++;resetGame()}
  const tag=++serial
  phase='arming';ui()
  try{
@@ -3460,7 +3631,7 @@ async function start(){
  }catch(err){if(tag===serial)pause('Audio unavailable · '+err.message)}
 }
 function silence(){
- ++serial;clearTimeout(job)
+ ++serial;clearTimeout(job);clearTimeout(rematchTimer)
  if(!nativeMode)audio?.stop()
  live.wave.forEach(w=>w.fill(0))
 }
@@ -3468,12 +3639,22 @@ function pause(msg){
  silence();phase='paused';publish();ui(msg)
 }
 function resetGame(){
- silence();phase='ready';game=makeMatch(cpu);shownStep=0
+ silence();phase='ready'
+ if(mode==='life'){
+  if(game?.rewind)game.rewind()
+  else game=makeLife(engine,division)
+ }else game=makeMatch(cpu,Math.random,mode==='watch')
+ shownStep=0
  hitFrame={s:0,va:Array(8).fill(0),vb:Array(8).fill(0)}
  stepMs=15000/p.bpm;live.bpm=p.bpm;prevNative=-1;jamTime=0;live.debris=[[],[]]
  publish();ui()
 }
-function openGame(){
+function switchMode(nextMode,run=false){
+ mode=nextMode;round=1;wins=[0,0]
+ resetGame()
+ if(run)start()
+}
+function openGame(initial='clash'){
  if(!decks.hidden||panel.open)return
  if(performing)endShow()
  wasPlaying=running&&!nativeMode
@@ -3485,7 +3666,7 @@ function openGame(){
  launch.setAttribute('aria-pressed','true')
  launch.setAttribute('aria-label','Back to patterns · C')
  play.setAttribute('aria-label','Start or pause the match · P')
- resetGame();resize();jump(0)
+ game=null;switchMode(initial);resize();jump(0)
  get('clashPlay').focus({preventScroll:true})
  lastFrameTime=0;drawGame(performance.now())
 }
@@ -3495,7 +3676,7 @@ function exit(keep=false,cancel=false){
  silence();phase='closed';cancelAnimationFrame(raf)
  if(nativeMode)post({arcade:0})
  else {audio?.set(p);({current,routeStep,hits,hitsA,hitsB}=savedClock)}
- decks.hidden=true
+ decks.hidden=true;legend.textContent=instrumentTitle
  rack.classList.remove('clashing')
  launch.textContent='CLASH';launch.setAttribute('aria-pressed','false')
  ;[play,launch].forEach((b,i)=>b.setAttribute('aria-label',originalLabels[i]))
@@ -3505,10 +3686,11 @@ function exit(keep=false,cancel=false){
  paint()
  if(keep){
   checkpoint()
-  ;[A,B]=captured;name='Carbon Clash';nameB='Plasma Clash'
+  const suffix=mode==='life'?' Life':' Clash'
+  ;[A,B]=captured;name='Carbon'+suffix;nameB='Plasma'+suffix
   p.freeze=p.freezeB=true;refresh()
   if(nativeMode)flush()
-  notice('Clash beat captured · Undo restores your patch')
+  notice('Beat captured · Undo restores your patch')
  }
  if(!cancel)launch.focus({preventScroll:true})
  if(!nativeMode&&!cancel&&wasPlaying)toggle()
@@ -3545,22 +3727,44 @@ function drawGame(now){
  if(!nativeMode)counter.textContent=String(cursor+1).padStart(2,'0')+'·'+String(1+(shownStep>>4)%100).padStart(2,'0')
  const states=game.sides.map(v=>{
   const state=game.view(v,q),beat=q/4
-  state.role=v.j?(cpu?'CPU':'P2'):'P1'
+  if(mode==='life'){
+   state.role='LIFE'
+   state.face=!state.score?48+now/1000%8:!playing?now/1000%16:state.births>5?60+beat%15:24+beat%4
+   return state
+  }
+  state.role=v.bot?'CPU':v.j?'P2':'P1'
   state.message=over?(v.lost?'K.O.':'WINNER'):!playing?(phase==='ready'?'READY':'PAUSE'):v.waiting.length?'CLEAR!':state.age<3&&v.prev?.rows?'+'+v.prev.rows+' LINE':state.age<1.6?'LOCK!':'PLAY'
   state.face=over?(v.lost?29.25:76.5+elapsed%2):!playing?now/1000%16:gl?29:state.age<4&&v.prev?.rows?77:beat%16<4?24+beat%4:60+beat%15
+  if(mode==='watch'&&playing){
+   const other=game.sides[1-v.j],panic=other.prev?.rows&&q-other.prev.step<4
+   const danger=v.pile.slice(0,40).some(Boolean)||other.score>=6
+   if(state.age<4&&v.prev?.rows){state.face=76+beat%4;state.message='MEOW!'}
+   else if(panic){state.face=28+beat%4;state.message='NOOO!'}
+   else if(danger){state.face=60+beat*2%16;state.message='PANIC!'}
+   else {state.face=32+(beat+v.j*5)%16;if(state.message==='PLAY')state.message='CPU'}
+   live.energy[v.j]=Math.max(live.energy[v.j],.42+.4*Math.sin(q*2+v.j))
+  }
   return state
  })
  surface.paint(states,{...hitFrame,s:hitFrame.s%16},q,gl,elapsed)
- renderFields(states)
+ renderFields(states,elapsed)
  for(const [j,g] of scopes.entries())g.drawImage(surface.canvas,j?1217:391,30,312,91,0,0,296,106)
 }
 get('clashPlay').onclick=start
 get('opponent').onclick=()=>{cpu=!cpu;resetGame()}
-get('rematch').onclick=()=>{resetGame();start()}
+get('watchCats').onclick=()=>{
+ if(mode!=='watch')return switchMode('watch',true)
+ cpu=true
+ if(phase==='over')return switchMode('clash',true)
+ mode='clash';game.sides[0].bot=false;ui()
+}
+get('lifeMode').onclick=()=>switchMode(mode==='life'?'clash':'life',phase==='play')
+get('lifeStep').onclick=()=>{game.generate();publish();ui()}
+get('rematch').onclick=()=>{const resume=mode!=='life'||phase==='play';resetGame();if(resume)start()}
 get('clashExit').onclick=()=>exit()
 get('keepBeat').onclick=()=>exit(true)
 for(const [j,field] of fields.entries())field.onclick=e=>{
- if(phase!=='play')return
+ if(mode!=='clash'||phase!=='play')return
  const b=e.currentTarget.getBoundingClientRect()
  const x=(e.clientX-b.left)*874/b.width+(j?1013:33),y=(e.clientY-b.top)*618/b.height+231
  const cx=j?1784:136
@@ -3582,6 +3786,10 @@ document.addEventListener('keydown',e=>{
  if(e.code==='Escape'){e.preventDefault();exit();return}
  if(phase==='over'&&e.code==='Enter'&&performance.now()-endTime<900){e.preventDefault();return}
  if(e.code==='KeyP'){e.preventDefault();if(!e.repeat)start();return}
+ if(mode!=='clash'){
+  if(e.code==='Space'){e.preventDefault();if(!e.repeat)start()}
+  return
+ }
  if(phase!=='play'){
   if(e.code==='Space'){e.preventDefault();if(!e.repeat&&(phase!=='over'||performance.now()-endTime>900))start()}
   return
@@ -3594,9 +3802,13 @@ document.addEventListener('keydown',e=>{
   return
  }
 },true)
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='play')pause()})
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden)return
+ if(phase==='play')pause()
+ clearTimeout(rematchTimer);rematchTimer=0
+})
 window.addEventListener('pagehide',()=>exit(false,true))
-window.clash={get active(){return !decks.hidden},get phase(){return phase},get match(){return game},frame:nativeFrame,fit:fitGame,toggle:start,reset:()=>{const resume=phase==='play';resetGame();if(resume)start()},singleStep,cancel:()=>exit(false,true)}
+window.clash={get mode(){return mode},get round(){return round},get active(){return !decks.hidden},get phase(){return phase},get match(){return game},frame:nativeFrame,fit:fitGame,toggle:start,reset:()=>{const resume=phase==='play';resetGame();if(resume)start()},singleStep,cancel:()=>exit(false,true)}
 let lastBadge=0,clock=0
 function animateBadges(t){
  if(window.rendering)return
@@ -3614,7 +3826,12 @@ function animateBadges(t){
 requestAnimationFrame(animateBadges)
 
 if(!nativeMode){
- const shortcut=()=>{if(location.hash==='#clash')openGame()}
+ const shortcut=()=>{
+  const target=location.hash.slice(1)
+  if(!['clash','watch','life'].includes(target))return
+  if(decks.hidden)openGame(target)
+  else if(mode!==target)switchMode(target)
+ }
  window.addEventListener('hashchange',shortcut)
  shortcut()
 }
