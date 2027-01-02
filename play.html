@@ -204,6 +204,12 @@ dialog small{font-size:12px;color:#c0bfaf}
 .routeEditor button[data-act=play]{background:#e6895b;color:#171012}
 .routeEditor p{min-height:3em;font-size:14px}
 @media(max-width:440px){dialog:has(.routeEditor){padding:15px}.routeEditor .routeGrid{gap:3px;padding:5px}}
+#rack #bpm{cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#rack #bpm[aria-disabled=true]{cursor:default}
+#rack #bpm[aria-disabled=false]:hover,#rack #bpm.scrub,#rack #bpm:focus-visible{border-color:#e4c15f;color:#fff4af}
+#rack #bpm.scrub{box-shadow:inset 0 0 18px #e4c15f30}
+#rack #syncKey{pointer-events:auto;font-size:15px;letter-spacing:0}
+#rack #syncKey[aria-pressed=true]{color:var(--mint)}
 
 #rack .modPanel[hidden],#rack .kitHidden{display:none!important}
 #rack .voiceTitle{font-size:23px;letter-spacing:-.7px}
@@ -233,6 +239,18 @@ dialog small{font-size:12px;color:#c0bfaf}
 .lfos label{flex:1;gap:6px;font-size:17px}
 .lfos input{width:163px;accent-color:var(--ink);touch-action:none}
 .lfos span{font:bold 20px monospace;min-width:61px}
+.modPanel .fieldSource[hidden]{display:none}
+#rack .modPanel.hasField{grid-template-rows:41px 39px 1fr 40px 46px;gap:4px;padding-block:6px}
+.hasField .steps small{font-size:15px}
+.fieldSource{--rd:#92ddff;align-items:center;padding-top:3px;border-top:1px solid #718c98}
+.fieldSource .fieldPower{width:107px;color:var(--cream)}
+.fieldSource .fieldPower.on{background:var(--rd);color:#071623}
+.fieldMeter{width:175px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background:#06090c;padding:4px;border-radius:5px}
+.fieldMeter i{background:linear-gradient(to top,var(--rd) var(--mass),#1a2831 var(--mass))}
+.fieldMeter i.now{outline:2px solid #ffe6a3;background:linear-gradient(to top,#ffcf66 var(--mass),#433625 var(--mass))}
+.fieldSource label{flex:1;display:flex;align-items:center;justify-content:space-between;font-size:17px}
+.fieldSource input{width:159px;accent-color:var(--rd);touch-action:none}
+.fieldSource span{min-width:85px;color:var(--rd);font:bold 18px monospace}
 
 #rack .crest{background:#12161b;border:0;cursor:pointer}
 #rack .crest canvas{width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 5px 3px #0008)}
@@ -1046,10 +1064,13 @@ const voiceKeys=['levels','tune','pan','gates','chance']
 // Six lanes per voice. Each holds 16 offsets, LFO depth, shape, rate and bypass.
 const targets=['tune','cutoff','levels','gates','pan','chance']
 const laneIndex=(i,k)=>(i*targets.length+targets.indexOf(k))*20
-const engineKeys=['kit','bend','tail','impact','mod','cutoff',...voiceKeys]
+const engineKeys=['kit','bend','tail','impact','mod','rd','cutoff',...voiceKeys]
+// Six signed depths and one drum bypass per voice. Only the depths are saved.
+const rdDefaults=()=>[.125,-.25,.25,-.25,.25,-.25,.25,.125].flatMap(tune=>[tune,-.5,0,0,0,0,0])
 const defaults={
+ rd:rdDefaults(),rdB:rdDefaults(),
  cutoff:Array(8).fill(1),cutoffB:Array(8).fill(1),mod:Array(960).fill(0),modB:Array(960).fill(0),
- routeOn:false,routeLink:true,routePoly:false,route:[1,1,1,2,1,1,2,2,2,2,1,2,1,2,2,1],
+ routeOn:true,routeLink:true,routePoly:false,route:[1,1,1,2,1,1,2,2,2,2,1,2,1,2,2,1],
  bend:0,tail:.5,impact:.5,pan:[0,.03,.35,-.29,-.39,.18,.44,0],gates:Array(8).fill(.5),chance:Array(8).fill(1),
  kitB:2,bendB:-.15,tailB:.33,impactB:.80,
  levelsB:[.94,.76,.53,.78,.62,.86,.54,.91],tuneB:[-.16,.25,.46,-.25,.25,-.41,.33,-.25],
@@ -1067,13 +1088,23 @@ function laneOffset(a,n,s){
  const wave=shape===0?Math.cos(2*Math.PI*phase):shape===1?1-4*Math.abs(phase-.5):shape===2?(phase<.5?1:-1):2*phase-1
  return a[n+s]+depth*wave
 }
+// The drum scan wraps with the pattern, independently of the 16-step lanes.
+const fieldColumn=(s,length)=>Math.floor(s%16%length*10/16)
+function modulationAt(p,i,k,j,s){
+ const z=j?'B':'',lane=laneIndex(i,k),data=p['mod'+z]
+ const steps=laneOffset(data,lane,s)
+ const field=p.field?.[j],rd=p['rd'+z]
+ if(s<0||!field||!rd||rd[i*7+6]||data?.[lane+19])return steps
+ const signal=field[(8-i)*10+fieldColumn(s,p.length)]
+ return steps+signal*rd[i*7+targets.indexOf(k)]
+}
 function voiceControl(p,i,k,j,s=-1){
  const z=j?'B':'',base=p[k+z]?.[i]??(k==='cutoff'||k==='chance'?1:0)
- const offset=laneOffset(p['mod'+z],laneIndex(i,k),s)
+ const offset=modulationAt(p,i,k,j,s)
  return clamp(base+offset,k==='pan'||k==='tune'?-1:0,1)
 }
 function voiceAt(p,i,t=p.morph||0,s=-1){
- const blend=(a,b)=>a+(b-a)*t
+ const blend=(a,b)=>t===1?b:a+(b-a)*t
  const read=k=>blend(voiceControl(p,i,k,0,s),voiceControl(p,i,k,1,s))
  return {cutoff:read('cutoff'),level:read('levels'),pan:clamp(read('pan')*p.width,-1,1),
   rate:2**((p.pitch-.5)*1.6+read('tune')+blend(p.bend,p.bendB)),
@@ -1366,7 +1397,7 @@ function beatRows(id,bar){
 }
 function showFrames(id){
  const frames=[],d=shows[id],slow=id===1,pixel=id===2
- const base={...structuredClone(factoryScenes[0].p),bpm:d.bpm,anchor:false,freeze:true,freezeB:pixel,
+ const base={...structuredClone(factoryScenes[0].p),routeOn:false,bpm:d.bpm,anchor:false,freeze:true,freezeB:pixel,
   kit:[0,1,2][id],kitB:[1,0,1][id],bend:0,bendB:0,volume:.84,life:.8,gravity:.3,
   groove:[.17,.54,.07][id],rate:slow?2/3:1/3,dna:.62,chaos:.19,
   chanceB:Array(8).fill(1),tail:slow?.65:.44,tailB:slow?.79:.39,decay:slow?.8:.64,
@@ -1675,7 +1706,7 @@ function snapshot(){return {a:[...A],b:[...B],name,nameB,p:structuredClone(p)}}
 function checkpoint(){undoStack.push(snapshot());if(undoStack.length>40)undoStack.shift()}
 function restore(s){
  A=Uint8Array.from(s.a);B=Uint8Array.from(s.b);name=s.name;nameB=s.nameB||'Custom'
- const incoming={...defaults,...s.p}
+ const incoming={...defaults,routeOn:false,...s.p}
  // Version 0.2 had one live field. Preserve the playing pattern on A.
  if(!('freezeB' in s.p)){
   if(s.p.freeze){A=B.slice();name='Captured'}else{B=A.slice();nameB=name}
@@ -1837,27 +1868,60 @@ function memoryMenu(){
  option('Recall',()=>{try{const s=JSON.parse(store.getItem('pxl-life-1'));if(!s)return notice('Save a snapshot first');checkpoint();restore(s);panel.close()}catch{notice('Snapshot unavailable')}})
 }
 function help(){
- modal('PXL LIFE','<p><strong>Clash</strong> · Choose a mode next to Help, or click a cat to duel. Watch Cats plays continuous rematches. Take Over puts you in charge of Carbon. Eight cells in one row score a line on the next beat. First to eight lines wins. Keep Beat copies both grids into your patch. Undo restores it.</p><p><strong>Game of Life</strong> · Choose Game of Life from Mode. Drag to draw or erase. Three neighbors give birth, two or three keep a cell alive. Edges wrap. Time sets the interval. Pause and tap +1 Gen to step both boards. Reseed restores your last drawing. Rack loads a drum pattern.</p><p><strong>Reaction Diffusion</strong> · Choose a preset and draw in the field. Feed and Kill change the chemistry. The brightest concentrations light up drum cells marked by dots. Time changes the simulation interval. Reseed scatters new colonies.</p><p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>A/B sequencer</strong> · Drag down the center strip to choose a deck for each sixteenth. It repeats every 16 steps. Mono plays one deck. Poly lets you turn on both decks or leave a rest. Random rewrites only this strip. Use the corner icon for larger pads.</p><p><strong>Seq + Kit</strong> uses each deck’s own sound. <strong>Seq Only</strong> switches rhythms while the lower Morph fader blends the sounds. Moving it unlinks the kits. Switch Seq off to blend both rhythms and sounds again. A Only, B Only and the numeric split restore manual mode.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Mod</strong> · Choose a drum, then MOD on its voice strip. Pick a parameter and draw across the 16 steps. Center is zero, right-drag erases. Tune uses semitones. Add a synced LFO using Depth, shape and period. The dots show the combined offset. Each drum hit takes its settings from that step. Off bypasses the selected lane. Kit returns to the sound panel. Cutoff is a low-pass filter on that drum only. Open bypasses it.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports the selected drum hits, combining matching notes.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.4.0</small><br>')
+ modal('PXL LIFE','<p><strong>Clash</strong> · Choose a mode next to Help, or click a cat to duel. Watch Cats plays continuous rematches. Take Over puts you in charge of Carbon. Eight cells in one row score a line on the next beat. First to eight lines wins. Keep Beat copies both grids into your patch. Undo restores it.</p><p><strong>Game of Life</strong> · Choose Game of Life from Mode. Drag to draw or erase. Three neighbors give birth, two or three keep a cell alive. Edges wrap. Time sets the interval. Pause and tap +1 Gen to step both boards. Reseed restores your last drawing. Rack loads a drum pattern.</p><p><strong>Reaction Diffusion</strong> · Choose a preset and draw in the field. Feed and Kill change the chemistry. The brightest concentrations light up drum cells marked by dots. Time changes the simulation interval. Each drum reads the concentration under the scan head on its row. Select a drum and a parameter, then set the signed RD depth. RD Off bypasses the field for that drum. Tune and cutoff start connected. The ten bars show the drum’s row. Reseed scatters new colonies.</p><p><strong>Tempo</strong> · Drag the BPM number up or down. Hold Shift for fine control. Click Loop to cycle lengths or Shift-click to go backwards. In the plug-in, click the BPM caption to switch between host sync and the internal clock.</p><p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>A/B sequencer</strong> · Drag down the center strip to choose a deck for each sixteenth. It repeats every 16 steps. Mono plays one deck. Poly lets you turn on both decks or leave a rest. Random rewrites only this strip. Use the corner icon for larger pads.</p><p><strong>Seq + Kit</strong> uses each deck’s own sound. <strong>Seq Only</strong> switches rhythms while the lower Morph fader blends the sounds. Moving it unlinks the kits. Switch Seq off to blend both rhythms and sounds again. A Only, B Only and the numeric split restore manual mode.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Mod</strong> · Choose a drum, then MOD on its voice strip. Pick a parameter and draw across the 16 steps. Center is zero, right-drag erases. Tune uses semitones. Add a synced LFO using Depth, shape and period. The dots show the combined offset. Each drum hit takes its settings from that step. Off bypasses the selected lane. Kit returns to the sound panel. Cutoff is a low-pass filter on that drum only. Open bypasses it.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports the selected drum hits, combining matching notes.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.4.0</small><br>')
  option('Credits & licenses',()=>{modal('Licenses','<pre></pre>');body.querySelector('pre').textContent=$('#notices').textContent})
 }
-function tempo(){
- modal('Clock','<label><span>Tempo</span><input aria-label="Tempo" type="range" min="54" max="200"><output></output></label><p>Loop length for both patterns</p>')
- const input=body.querySelector('input'),out=body.querySelector('output')
- input.onpointerdown=checkpoint
- input.oninput=()=>{p.bpm=+input.value;out.textContent=p.bpm;audio?.set(p);paint()}
- ;[8,16,32,64].forEach(n=>option(n+' steps',()=>{checkpoint();p.length=n;rewind();tempo()},p.length===n))
+function paintTempo(){
+ const locked=nativeMode&&hasHost&&p.sync
+ if(!locked)bpm.textContent=String(p.bpm)
+ bpm.setAttribute('aria-valuenow',bpm.textContent)
+ bpm.setAttribute('aria-valuetext',bpm.textContent+' BPM')
+ bpm.setAttribute('aria-disabled',String(!!locked))
  if(nativeMode){
-  body.append(document.createElement('hr'))
-  option(p.sync?'Host sync ON':'Host sync OFF',()=>{p.sync=!p.sync;tempo()},p.sync)
+  syncKey.textContent=p.sync?'BPM · SYNC':'BPM · INT'
+  syncKey.setAttribute('aria-pressed',String(p.sync))
  }
- window.syncTempo=v=>{
-  if(!input.isConnected)return
-  const locked=nativeMode&&hasHost&&p.sync
-  input.disabled=locked;input.value=locked?Math.round(v):p.bpm
-  out.textContent=locked?Math.round(v):p.bpm
-  body.querySelector('label span').textContent=locked?'DAW tempo':'Tempo'
+}
+function bindTempo(){
+ let gesture=null
+ bpm.tabIndex=0
+ for(const [key,value] of Object.entries({role:'slider','aria-label':'Tempo','aria-valuemin':54,'aria-valuemax':200,'aria-orientation':'vertical','aria-description':'Drag up or down. Hold Shift for fine adjustment.'}))bpm.setAttribute(key,value)
+ const locked=()=>nativeMode&&hasHost&&p.sync
+ function set(value){
+  const next=clamp(Math.round(value),54,200)
+  if(locked()||next===p.bpm)return
+  if(!gesture?.changed)checkpoint()
+  if(gesture)gesture.changed=true
+  p.bpm=next;audio?.set(p);paintTempo()
  }
- window.syncTempo(+bpm.textContent)
+ bpm.onpointerdown=e=>{
+  if(e.button!==0||gesture||locked())return
+  e.preventDefault();bpm.setPointerCapture(e.pointerId)
+  gesture={id:e.pointerId,y:e.clientY,value:p.bpm,changed:false}
+  bpm.classList.add('scrub')
+ }
+ bpm.onpointermove=e=>{
+  if(e.pointerId!==gesture?.id)return
+  gesture.value=clamp(gesture.value+(gesture.y-e.clientY)/(e.shiftKey?8:2),54,200)
+  gesture.y=e.clientY;set(gesture.value)
+ }
+ const end=e=>{
+  if(e.pointerId!==gesture?.id)return
+  gesture=null;bpm.classList.remove('scrub')
+ }
+ bpm.onlostpointercapture=bpm.onpointerup=bpm.onpointercancel=end
+ bpm.onkeydown=e=>{
+  const delta={ArrowUp:1,ArrowDown:-1,ArrowRight:1,ArrowLeft:-1,PageUp:10,PageDown:-10,Home:54-p.bpm,End:200-p.bpm}[e.key]
+  if(delta==null)return
+  e.preventDefault();set(p.bpm+delta)
+ }
+}
+function cycleLength(e){
+ const lengths=[8,16,32,64]
+ checkpoint()
+ p.length=lengths[(lengths.indexOf(p.length)+(e.shiftKey?3:1))%4]
+ if(window.clash?.active)paint()
+ else rewind()
 }
 const laneColors=['#d96b47','#e0a24b','#e5d060','#a3ce62','#6bd1b2','#71bbde','#aa98db','#df8aa7']
 // Opaque plates cover unused hardware in the original illustration.
@@ -1888,11 +1952,16 @@ key('UNDO',364,173,109,71,'Undo the last edit',undo)
 key('SAVE',477,173,101,71,'Save or recall a snapshot',memoryMenu)
 key('MIDI ↓',582,173,119,71,'Export one loop as MIDI',midi,amber)
 const counter=el('div','num',744,176,204,74)
-const lengthKey=key('',957,176,138,74,'Shared loop length in steps',tempo)
-lengthKey.className='num'
-const bpm=key('',1104,176,149,74,'Tempo and sync',tempo)
-bpm.className='num'
-for(const [t,x,w] of [['STEP  /  GEN',744,204],['LOOP',957,138],['BPM',1104,149]])el('div','caption',x,160,w,22,t)
+const lengthKey=key('',957,176,138,74,'Loop length · click to cycle, Shift-click to reverse',cycleLength)
+lengthKey.className='num';lengthKey.id='loopLength'
+const bpm=el('div','num',1104,176,149,74)
+bpm.id='bpm';bindTempo()
+for(const [t,x,w] of [['STEP  /  GEN',744,204],['LOOP',957,138]])el('div','caption',x,160,w,22,t)
+const syncKey=el(nativeMode?'button':'div','caption',1104,160,149,22,'BPM')
+if(nativeMode){
+ syncKey.id='syncKey';syncKey.setAttribute('aria-label','Sync tempo to DAW')
+ syncKey.onclick=()=>{checkpoint();p.sync=!p.sync;paintTempo()}
+}
 const meter=canvas('meter',1279,173,301,76)
 key('FX ↓',1752,174,99,69,'Go to pedals',()=>jump(1970),bColor)
 const grids=[],sums=[],presets=[],holdButtons=[],rowLamps=[],fractions=[],solos=[]
@@ -2057,7 +2126,7 @@ function paint(){
  advance.disabled=window.clash?.active?nativeMode||isPlaying||['arming','over'].includes(window.clash.phase):!!host;advance.textContent=host?'DAW':'+1'
  counter.textContent=String(current+1).padStart(2,'0')+'·'+String(shown).padStart(2,'0')
  lengthKey.textContent=String(p.length).padStart(2,'0')
- if(!host)bpm.textContent=p.bpm
+ paintTempo()
  on(pulse,p.anchor)
  switches.forEach((b,i)=>on(b,p.fx[i]))
  for(const j of [0,1]){
@@ -2251,6 +2320,7 @@ if(!nativeMode){
  if(id!==-1)demoMenu(id)
 }
 
+const modPanels=[]
 function cutoffText(v){
  const f=cutoffHz(v)
  return v>=1?'OPEN':f<1000?String(Math.round(f)):(f/1000).toFixed(1)+'k'
@@ -2267,20 +2337,43 @@ function mountMod(j,x,col,kitGroup){
  <div class="modTabs"></div>
  <div class="steps"></div>
  <div class="lfos"><b>LFO</b><button class="shape"></button><button class="period"></button>
- <label>DEPTH <input type="range" min="-100" max="100" step="1" value="0" aria-label="${side} LFO depth"><span></span></label></div>`
- const toggle=key('MOD',x+178,1302,94,51,'Engine '+side+' modulation sequencer',()=>{
-  box.hidden=!box.hidden
+ <label>DEPTH <input type="range" min="-100" max="100" step="1" value="0" aria-label="${side} LFO depth"><span></span></label></div>
+ <div class="fieldSource" hidden>
+  <button class="fieldPower" title="Toggle Reaction Diffusion for this drum"></button>
+  <div class="fieldMeter" aria-hidden="true"></div>
+  <label>DEPTH <input type="range" min="-100" max="100" step="1" value="0"><span></span></label>
+ </div>`
+ const toggle=key('MOD',x+178,1302,94,51,'Engine '+side+' modulation sequencer',()=>open(box.hidden))
+ function open(show){
+  box.hidden=!show
   for(const node of kitGroup)node.classList.toggle('kitHidden',!box.hidden)
   on(toggle,!box.hidden);toggle.textContent=box.hidden?'MOD':'KIT'
   toggle.setAttribute('aria-label',box.hidden?'Engine '+side+' modulation sequencer':'Back to kit '+side)
   render()
- })
+ }
  toggle.id='modToggle'+side;toggle.setAttribute('aria-controls',box.id);toggle.style.setProperty('--h',col)
  const get=s=>box.querySelector(s)
  const grid=get('.steps'),out=get('output'),depth=get('input'),shape=get('.shape'),period=get('.period'),bypass=get('.bypass')
  const shapeNames=['SINE','TRI','SQUARE','RAMP']
  let k=0,edit=-1
  const base=()=>laneIndex(selected[j],targets[k])
+ const rd=p['rd'+z],fieldPower=get('.fieldPower'),amount=get('.fieldSource input')
+ const meters=Array.from({length:10},()=>get('.fieldMeter').appendChild(document.createElement('i')))
+ let lastPanel=null
+ function diffusion(enabled){
+  if(enabled&&!lastPanel){
+   lastPanel={k,hidden:box.hidden}
+   k=j;open(true)
+  }else if(!enabled&&lastPanel){
+   k=lastPanel.k;open(!lastPanel.hidden);lastPanel=null
+  }
+  render()
+ }
+ fieldPower.onclick=()=>write(()=>{const n=selected[j]*7+6;rd[n]=1-rd[n]})
+ amount.onpointerdown=checkpoint
+ amount.onkeydown=e=>{if(!e.repeat&&/^(Arrow|Page|Home|End)/.test(e.key))checkpoint()}
+ amount.oninput=()=>{rd[selected[j]*7+k]=+amount.value/100;render()}
+ amount.ondblclick=()=>write(()=>rd[selected[j]*7+k]=0)
  const tabs=labels.map((label,i)=>{
   const b=document.createElement('button');b.textContent=label.toUpperCase()
   b.onclick=()=>{k=i;render()}
@@ -2290,11 +2383,11 @@ function mountMod(j,x,col,kitGroup){
  shape.title='LFO shape'
  period.title='Steps per LFO cycle'
  bypass.title='Enable or bypass this lane'
- get('.resetLane').title='Reset this lane including the LFO'
+ get('.resetLane').title='Clear steps, LFO and active field depth for this lane'
  shape.onclick=()=>write(n=>{data[n+17]=(data[n+17]+1)%4})
  period.onclick=()=>write(n=>{data[n+18]=(data[n+18]+1)%4})
  bypass.onclick=()=>write(n=>{data[n+19]=1-data[n+19]})
- get('.resetLane').onclick=()=>write(n=>data.fill(0,n,n+20))
+ get('.resetLane').onclick=()=>write(n=>{data.fill(0,n,n+20);if(window.clash?.field)rd[selected[j]*7+k]=0})
  depth.onpointerdown=checkpoint
  depth.onkeydown=e=>{if(!e.repeat&&e.key.startsWith('Arrow'))checkpoint()}
  depth.oninput=()=>{data[base()+16]=+depth.value/100;render()}
@@ -2337,30 +2430,46 @@ function mountMod(j,x,col,kitGroup){
  grid.oncontextmenu=e=>e.preventDefault()
  function render(){
   const drum=selected[j],n=base()
-  const active=i=>{const a=laneIndex(drum,targets[i]);return !data[a+19]&&data.slice(a,a+17).some(Boolean)}
+  const field=window.clash?.field,params=field?{...p,field}:p
+  const offset=drum*7,enabled=field&&!rd[offset+6]
+  const active=i=>{const a=laneIndex(drum,targets[i]);return !data[a+19]&&(data.slice(a,a+17).some(Boolean)||(enabled&&rd[offset+i]!==0))}
   toggle.classList.toggle('programmed',box.hidden&&targets.some((_,i)=>active(i)))
   if(box.hidden)return
   const idx=edit>=0?edit:Math.max(routeStep,0)
   const name=side+' / '+voiceNames[drum].toUpperCase()
+  get('.fieldSource').hidden=!field;box.classList.toggle('hasField',!!field)
+  if(field){
+   fieldPower.textContent=enabled?'RD ON':'RD OFF';on(fieldPower,!!enabled)
+   fieldPower.setAttribute('aria-label',name+' Reaction Diffusion')
+   amount.disabled=!enabled||!!data[n+19]
+   amount.setAttribute('aria-label',name+' '+labels[k]+' RD depth')
+   amount.value=Math.round(rd[offset+k]*100)
+   const value=k===0?semi(rd[offset+k])+' st':(amount.value>0?'+':'')+amount.value+'%'
+   amount.nextElementSibling.textContent=value;amount.setAttribute('aria-valuetext',value)
+   meters.forEach((bar,i)=>{
+    bar.style.setProperty('--mass',Math.round(100*field[j][(8-drum)*10+i])+'%')
+    bar.classList.toggle('now',i===fieldColumn(idx,p.length))
+   })
+  }
   get('strong').textContent=name
-  out.textContent=String(idx+1).padStart(2,'0')+'  ·  '+fmt(voiceControl(p,drum,targets[k],j,idx))
+  out.textContent=String(idx+1).padStart(2,'0')+'  ·  '+fmt(voiceControl(params,drum,targets[k],j,idx))
   tabs.forEach((b,i)=>{on(b,i===k);b.classList.toggle('programmed',active(i))})
   bypass.textContent=data[n+19]?'OFF':'ON';on(bypass,!data[n+19])
   box.classList.toggle('mutedLane',!!data[n+19])
   depth.value=Math.round(data[n+16]*100);get('label span').textContent=depth.value+'%'
   shape.textContent=shapeNames[data[n+17]];period.textContent=(16>>data[n+18])+' STEPS'
   cells.forEach((cell,i)=>{
-   const v=data[n+i],combined=clamp(laneOffset(data,n,i),-1,1)
+   const v=data[n+i],combined=clamp(modulationAt(params,drum,targets[k],j,i),-1,1)
    cell.setAttribute('aria-label',name+' '+labels[k]+' step '+(i+1))
    cell.setAttribute('aria-valuenow',v.toFixed(3))
-   cell.setAttribute('aria-valuetext',fmt(voiceControl(p,drum,targets[k],j,i)))
+   cell.setAttribute('aria-valuetext',fmt(voiceControl(params,drum,targets[k],j,i)))
    cell.classList.toggle('now',routeStep===i)
    cell.style.setProperty('--top',(41-37*Math.max(0,v))+'%')
    cell.style.setProperty('--height',Math.max(1,37*Math.abs(v))+'%')
    cell.style.setProperty('--dot',(41-37*combined)+'%')
   })
  }
- refreshers.push(render);dials.push(render)
+ modPanels.push({render,diffusion});refreshers.push(render);dials.push(render)
 }
 
 const initialPatch=structuredClone(p),selected=[0,0],refreshers=[]
@@ -2385,7 +2494,9 @@ function repaintEngines(){dials.forEach(d=>d());paint();lights()}
 async function audition(j,i){
  selected[j]=i;repaintEngines()
  if(nativeMode)return post({tap:i+1+8*j})
- await arm();audio.play(voiceNames.map((_,k)=>+(k===i)),audio.c.currentTime,{...p,morph:j})
+ await arm()
+ const field=window.clash?.field
+ audio.play(voiceNames.map((_,k)=>+(k===i)),audio.c.currentTime,{...p,field},j,1,field?Math.max(0,routeStep):-1)
 }
 const drumColors=laneColors
 for(let j=0;j<2;j++){
@@ -3019,7 +3130,7 @@ function makeDiffusion(interval,random=Math.random){
   up[n]=(n+size-N)%size;down[n]=(n+N)%size
   pad[n]=Math.floor(n/(N*9))*10+Math.floor(n%N/9)
  }
- const sides=[0,1].map(j=>({j,pile:new Uint8Array(100),mass:new Float32Array(100),
+ const sides=[0,1].map(j=>({j,pile:new Uint8Array(100),mass:new Float32Array(100),signal:new Float32Array(100),
   u:new Float32Array(size),v:new Float32Array(size),a:new Float32Array(size),b:new Float32Array(size),revision:0}))
  function dab(s,x,y,erase=false){
   const radius=erase?7:4
@@ -3035,7 +3146,11 @@ function makeDiffusion(interval,random=Math.random){
   for(let n=0;n<size;n++)mass[pad[n]]+=v[n]
   // Rank against local background, without producing triggers on a blank field.
   const sorted=mass.slice().sort(),threshold=Math.max(4,sorted[70])
-  for(let k=0;k<100;k++)pile[k]=+(mass[k]>=threshold)
+  // Read concentration before thresholding. A mean V of 0.32 is full scale.
+  for(let k=0;k<100;k++){
+   s.signal[k]=Math.min(1,mass[k]/(81*.32))
+   pile[k]=+(mass[k]>=threshold)
+  }
   s.revision++
  }
  function integrate(s,steps){
@@ -3238,6 +3353,11 @@ function clashSurface(waves,sync=null,live=null){
    tile(l,h,palette[state.d.id],60,true);g.shadowBlur=0
   }
   const u=x+60*head
+  if(state.diffusion&&state.probe!=null){
+   const h=Y+60*state.probe
+   stroke(x+1,h+1,598,58,4,tint[j]+'ab',2)
+   stroke(u+6,h+6,48,48,8,cream,4)
+  }
   rect(u+1,Y,58,600,4,'#fff4be14')
   stroke(u+1,Y,58,600,4,'#fff1c985',2)
   rect(u+2,Y-4,56,5,1,cream);rect(u+2,Y+599,56,5,1,cream)
@@ -3903,10 +4023,17 @@ function ui(msg){
  demoButton.disabled=true
 }
 function boardsNow(){return game.sides.map(v=>Uint8Array.from(game.board(v),x=>+!!x))}
+function liveField(){
+ return !decks.hidden&&mode==='diffusion'?game.sides.map(v=>v.signal):null
+}
 function publish(){
+ const field=liveField()
+ if(field)modPanels.forEach(panel=>panel.render())
  if(!nativeMode)return
  const [a,b]=boardsNow()
- post({arcade:phase==='play'?2:1,a:[...a],b:[...b]})
+ const message={arcade:phase==='play'?2:1,a:[...a],b:[...b]}
+ if(field){message.fieldA=[...field[0]];message.fieldB=[...field[1]]}
+ post(message)
 }
 function sendSound(j,k){
  if(nativeMode)return post({tap:1+8*j+k})
@@ -3939,7 +4066,7 @@ function command(j,k){
  if(mode!=='clash'||phase!=='play'||(cpu&&j===1))return
  if(game.move(j,actions[k]))changes()
 }
-function gameParams(){return {...p,freeze:true,freezeB:true}}
+function gameParams(){return {...p,field:liveField(),freeze:true,freezeB:true}}
 function webTick(time){
  game.advance()
  const [a,b]=boardsNow(),s=game.step%p.length
@@ -4037,6 +4164,7 @@ function switchMode(nextMode,run=false){
  if(nextMode==='diffusion')for(const {erase} of chemicalControls){on(erase,false);erase.textContent='ERASE'}
  mode=nextMode;round=1;wins=[0,0]
  resetGame()
+ modPanels.forEach(panel=>panel.diffusion(mode==='diffusion'))
  if(run)start()
 }
 function openGame(initial='clash'){
@@ -4060,6 +4188,7 @@ function exit(keep=false,cancel=false){
  if(nativeMode)post({arcade:0})
  else {audio?.set(p);({current,routeStep,hits,hitsA,hitsB}=savedClock)}
  decks.hidden=true;legend.textContent=instrumentTitle
+ modPanels.forEach(panel=>panel.diffusion(false))
  rack.classList.remove('clashing')
  markMode();play.setAttribute('aria-label',playLabel)
  demoButton.disabled=false
@@ -4111,6 +4240,7 @@ function drawGame(now){
   const state=game.view(v,q),beat=q/4
   if(state.life){
    state.role='LIFE'
+   if(state.diffusion)state.probe=8-selected[v.j]
    state.face=!state.score?48+now/1000%8:!playing?now/1000%16:state.births>5?60+beat%15:24+beat%4
    return state
   }
@@ -4171,7 +4301,7 @@ document.addEventListener('keydown',e=>{
  if(e.code==='KeyC'&&!e.repeat){e.preventDefault();exit();return}
  if(e.code==='KeyZ'){if(!e.repeat)zoom();e.stopImmediatePropagation();return}
  if(e.code==='KeyH'||e.key==='?'){if(!e.repeat)help();e.stopImmediatePropagation();return}
- if(e.target.matches('[role=slider],input[type=range]')&&e.code.startsWith('Arrow'))return
+ if(e.target.matches('[role=slider],input[type=range]')&&/^(Arrow|Page|Home|End|Delete)/.test(e.code))return
  e.stopImmediatePropagation()
  if(e.code==='Escape'){e.preventDefault();exit();return}
  if(phase==='over'&&e.code==='Enter'&&performance.now()-endTime<900){e.preventDefault();return}
@@ -4198,7 +4328,7 @@ document.addEventListener('visibilitychange',()=>{
  clearTimeout(rematchTimer);rematchTimer=0
 })
 window.addEventListener('pagehide',()=>exit(false,true))
-window.clash={get mode(){return mode},get round(){return round},get active(){return !decks.hidden},get phase(){return phase},get match(){return game},frame:nativeFrame,fit:fitGame,toggle:start,reset:()=>{const resume=phase==='play';resetGame();if(resume)start()},singleStep,cancel:()=>exit(false,true)}
+window.clash={get field(){return liveField()},get mode(){return mode},get round(){return round},get active(){return !decks.hidden},get phase(){return phase},get match(){return game},frame:nativeFrame,fit:fitGame,toggle:start,reset:()=>{const resume=phase==='play';resetGame();if(resume)start()},singleStep,cancel:()=>exit(false,true)}
 let lastBadge=0,clock=0
 function animateBadges(t){
  if(window.rendering)return

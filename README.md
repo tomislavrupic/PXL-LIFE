@@ -8,9 +8,13 @@ A cellular drum machine by Pixel Records. Two independent grids share a clock. D
 
 In the web player, **Mode** beside Help switches both decks between Sequencer, Catnip Clash, Watch Cats, Game of Life and [Reaction Diffusion](https://tomislavrupic.github.io/PXL-LIFE/clash/#diffusion). All five use the same drum controls.
 
+Drag the **BPM** digits up or down to change the tempo. Hold Shift for fine adjustment. Click **Loop** to cycle between 8, 16, 32 and 64 steps. Shift-click reverses direction. New web sessions start with the center A/B sequencer on. Saved patches keep their routing settings.
+
 Pick a drum on either deck. **Cut** adjusts that instrument’s low-pass cutoff. Open bypasses the filter. Select **Mod** to draw 16 steps for Tune, Cutoff, Level, Decay, Pan or Odds. Draw above or below center to offset the knob. Right-drag erases. Tune snaps to semitones. Add a synced LFO using shape, cycle length in steps and signed depth. The dots show the combined offset. Each drum hit takes its settings at the start of the step. **Off** bypasses a lane, **Clear** resets it, and **Kit** goes back to the drum kit controls. Each instrument on A and B has independent lanes, saved with the patch.
 
 **Reaction Diffusion** runs a pair of Gray–Scott simulations. Draw into either field or choose Spots, Maze, Coral or Waves. Feed replenishes the first chemical and Kill removes the second. Bright dots mark the concentrations that drive the drum grid. Time changes the update interval. Reseed scatters new colonies. Keep Beat copies the two grids into held patterns.
+
+The two modulation panels open automatically in Reaction Diffusion. Each drum reads the chemical concentration on its own row at the current column. The ten bars show the row, with the current column in gold. Select a drum and a target, then adjust the blue **RD Depth** slider. Positive values raise the parameter and negative values lower it. Tune and Cutoff are connected by default. **RD Off** bypasses the field for that drum while keeping its steps and LFO. The depths are saved with the patch. The field only runs in Reaction Diffusion.
 
 ## [Play Catnip Clash](https://tomislavrupic.github.io/PXL-LIFE/clash/)
 
@@ -28,7 +32,7 @@ Press Space in the browser or start your DAW transport. Drawing on a grid holds 
 
 ## 16-step A/B sequencer
 
-Paint the center strip or click **Random** to start switching between decks. The corner icon opens larger pads. **Mono** selects one deck per step. Switch to **Poly** to layer both decks or leave a rest. **Seq + Kit** follows each deck’s sound. **Seq Only** switches rhythms and lets Morph blend the sounds. Turn the strip off to return to manual Morph without losing your steps.
+The web player starts with **Seq On** and **Seq + Kit**. Paint the center strip or click **Random** to change the pattern. The corner icon opens larger pads. **Mono** selects one deck per step. Switch to **Poly** to layer both decks or leave a rest. **Seq + Kit** follows each deck’s sound. **Seq Only** switches rhythms and lets Morph blend the sounds. Turn the strip off to return to manual Morph without losing your steps.
 
 For offline browser use, choose **Download offline web app** on the [PXL LIFE page](https://tomislavrupic.github.io/PXL-LIFE/) and open the saved HTML file in desktop Chrome. The web app includes its artwork, BLOOD WebAssembly engine, demos and third-party notices.
 
