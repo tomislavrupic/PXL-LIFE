@@ -6,7 +6,7 @@ A cellular drum machine by Pixel Records. Two independent grids share a clock. D
 
 ## [Play Catnip Clash](https://tomislavrupic.github.io/PXL-LIFE/clash/)
 
-The web edition includes a falling-block duel. Play against Plasma or a second player. Fill eight cells in a row to clear it on the next beat. First to eight lines wins. Use **Keep Beat** to bring your boards back to the drum machine.
+Press **C** or click a cat to turn the two pattern decks into a falling-block duel. The tempo, routing, kits and pedals stay live. Play against Plasma or a second player. Fill eight cells in a row to clear it on the next beat. First to eight lines wins. Use **Keep Beat** to bring your boards back to the drum machine.
 
 Carbon uses A and D to move, W to rotate, S to lower and Space to drop. Plasma uses the arrow keys and Enter. In solo mode either set works. You can also tap the controls. Press P to pause or Esc to return to the rack.
 
