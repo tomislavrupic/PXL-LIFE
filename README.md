@@ -8,6 +8,8 @@ A cellular drum machine by Pixel Records. Two independent grids share a clock. D
 
 In the web player, **Mode** beside Help switches both decks between Sequencer, Catnip Clash, Watch Cats, Game of Life and [Reaction Diffusion](https://tomislavrupic.github.io/PXL-LIFE/clash/#diffusion). All five use the same drum controls.
 
+**Mode → Pixel Glitch** lets the drums take over both displays. Panic runs the sprites at double speed and switches them on accents. Beat gives them more space. Off keeps the grids clear. Drawing takes priority, and playable Clash matches always keep both boards visible. The web player remembers your choice.
+
 Drag the **BPM** digits up or down to change the tempo. Hold Shift for fine adjustment. Click **Loop** to cycle between 8, 16, 32 and 64 steps. Shift-click reverses direction. New web sessions start with the center A/B sequencer on. Saved patches keep their routing settings.
 
 Pick a drum on either deck. **Cut** adjusts that instrument’s low-pass cutoff. Open bypasses the filter. Select **Mod** to draw 16 steps for Tune, Cutoff, Level, Decay, Pan or Odds. Draw above or below center to offset the knob. Right-drag erases. Tune snaps to semitones. Add a synced LFO using shape, cycle length in steps and signed depth. The dots show the combined offset. Each drum hit takes its settings at the start of the step. **Off** bypasses a lane, **Clear** resets it, and **Kit** goes back to the drum kit controls. Each instrument on A and B has independent lanes, saved with the patch.
