@@ -8,7 +8,7 @@ A cellular drum machine by Pixel Records. Two independent grids share a clock. D
 
 In the web player, **Mode** beside Help switches both decks between Sequencer, Catnip Clash, Watch Cats, Game of Life and [Reaction Diffusion](https://tomislavrupic.github.io/PXL-LIFE/clash/#diffusion). All five use the same drum controls.
 
-**Mode → Pixel Glitch** lets the drums take over both displays. Panic runs the sprites at double speed and switches them on accents. Beat gives them more space. Off keeps the grids clear. Drawing takes priority, and playable Clash matches always keep both boards visible. The web player remembers your choice.
+**Mode → Pixel Glitch** reacts to sudden drum fills, strong returns after a break and line clears in Watch Cats. The grids stay clear for the first two bars. Panic keeps the fast animation and waits at least eight bars between appearances. Beat waits at least twelve. Both need a fresh event. Choose Off to keep the grids clear. Drawing takes priority, and playable Clash matches always keep both boards visible. The web player remembers your choice.
 
 Drag the **BPM** digits up or down to change the tempo. Hold Shift for fine adjustment. Click **Loop** to cycle between 8, 16, 32 and 64 steps. Shift-click reverses direction. New web sessions start with the center A/B sequencer on. Saved patches keep their routing settings.
 

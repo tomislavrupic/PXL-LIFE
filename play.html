@@ -1876,7 +1876,7 @@ function memoryMenu(){
  option('Recall',()=>{try{const s=JSON.parse(store.getItem('pxl-life-1'));if(!s)return notice('Save a snapshot first');checkpoint();restore(s);panel.close()}catch{notice('Snapshot unavailable')}})
 }
 function help(){
- modal('PXL LIFE','<p><strong>Mode → Pixel Glitch</strong> · Panic cuts between sprites on drum hits. Beat waits for bigger accents. Choose Off to keep the grids clear. Drawing clears them immediately. The effect stays off during playable Clash matches and leaves your sound untouched.</p><p><strong>Clash</strong> · Choose a mode next to Help, or click a cat to duel. Watch Cats plays continuous rematches. Take Over puts you in charge of Carbon. Eight cells in one row score a line on the next beat. First to eight lines wins. Keep Beat copies both grids into your patch. Undo restores it.</p><p><strong>Game of Life</strong> · Choose Game of Life from Mode. Drag to draw or erase. Three neighbors give birth, two or three keep a cell alive. Edges wrap. Time sets the interval. Pause and tap +1 Gen to step both boards. Reseed restores your last drawing. Rack loads a drum pattern.</p><p><strong>Reaction Diffusion</strong> · Choose a preset and draw in the field. Feed and Kill change the chemistry. The brightest concentrations light up drum cells marked by dots. Time changes the simulation interval. Each drum reads the concentration under the scan head on its row. Select a drum and a parameter, then set the signed RD depth. RD Off bypasses the field for that drum. Tune and cutoff start connected. The ten bars show the drum’s row. Reseed scatters new colonies.</p><p><strong>Tempo</strong> · Drag the BPM number up or down. Hold Shift for fine control. Click Loop to cycle lengths or Shift-click to go backwards. In the plug-in, click the BPM caption to switch between host sync and the internal clock.</p><p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>A/B sequencer</strong> · Drag down the center strip to choose a deck for each sixteenth. It repeats every 16 steps. Mono plays one deck. Poly lets you turn on both decks or leave a rest. Random rewrites only this strip. Use the corner icon for larger pads.</p><p><strong>Seq + Kit</strong> uses each deck’s own sound. <strong>Seq Only</strong> switches rhythms while the lower Morph fader blends the sounds. Moving it unlinks the kits. Switch Seq off to blend both rhythms and sounds again. A Only, B Only and the numeric split restore manual mode.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Mod</strong> · Choose a drum, then MOD on its voice strip. Pick a parameter and draw across the 16 steps. Center is zero, right-drag erases. Tune uses semitones. Add a synced LFO using Depth, shape and period. The dots show the combined offset. Each drum hit takes its settings from that step. Off bypasses the selected lane. Kit returns to the sound panel. Cutoff is a low-pass filter on that drum only. Open bypasses it.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports the selected drum hits, combining matching notes.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.4.0</small><br>')
+ modal('PXL LIFE','<p><strong>Mode → Pixel Glitch</strong> · The cats react to sudden fills, strong returns after a break and line clears in Watch Cats. Panic waits at least 8 bars between appearances and Beat waits 12. Drawing dismisses the art. Choose Off to keep the grids clear. The effect stays off during playable Clash matches and leaves your sound untouched.</p><p><strong>Clash</strong> · Choose a mode next to Help, or click a cat to duel. Watch Cats plays continuous rematches. Take Over puts you in charge of Carbon. Eight cells in one row score a line on the next beat. First to eight lines wins. Keep Beat copies both grids into your patch. Undo restores it.</p><p><strong>Game of Life</strong> · Choose Game of Life from Mode. Drag to draw or erase. Three neighbors give birth, two or three keep a cell alive. Edges wrap. Time sets the interval. Pause and tap +1 Gen to step both boards. Reseed restores your last drawing. Rack loads a drum pattern.</p><p><strong>Reaction Diffusion</strong> · Choose a preset and draw in the field. Feed and Kill change the chemistry. The brightest concentrations light up drum cells marked by dots. Time changes the simulation interval. Each drum reads the concentration under the scan head on its row. Select a drum and a parameter, then set the signed RD depth. RD Off bypasses the field for that drum. Tune and cutoff start connected. The ten bars show the drum’s row. Reseed scatters new colonies.</p><p><strong>Tempo</strong> · Drag the BPM number up or down. Hold Shift for fine control. Click Loop to cycle lengths or Shift-click to go backwards. In the plug-in, click the BPM caption to switch between host sync and the internal clock.</p><p><strong>A + B</strong> run two patterns on one clock. Choose a pattern by name or drag across a grid. The first cell sets draw or erase for the stroke. Right-drag erases. Copy replaces only the other pattern. Undo reverses an edit.</p><p><strong>A/B sequencer</strong> · Drag down the center strip to choose a deck for each sixteenth. It repeats every 16 steps. Mono plays one deck. Poly lets you turn on both decks or leave a rest. Random rewrites only this strip. Use the corner icon for larger pads.</p><p><strong>Seq + Kit</strong> uses each deck’s own sound. <strong>Seq Only</strong> switches rhythms while the lower Morph fader blends the sounds. Moving it unlinks the kits. Switch Seq off to blend both rhythms and sounds again. A Only, B Only and the numeric split restore manual mode.</p><p><strong>Pattern or evolution</strong> · The scan reads ten columns over sixteen steps. Each row biases one drum. The outer rows add accents. Pulse adds a backbeat, nearby ghost notes and chance hits on populated boards. With Pulse off, empty cells never trigger. Drawing or pressing HOLD captures the current generation. EVOLVE resumes from that pattern. Each deck returns to its own pattern at loop start. Empty grids stay silent.</p><p><strong>Mod</strong> · Choose a drum, then MOD on its voice strip. Pick a parameter and draw across the 16 steps. Center is zero, right-drag erases. Tune uses semitones. Add a synced LFO using Depth, shape and period. The dots show the combined offset. Each drum hit takes its settings from that step. Off bypasses the selected lane. Kit returns to the sound panel. Cutoff is a low-pass filter on that drum only. Open bypasses it.</p><p><strong>Shared macros</strong> · Life sets hit density. Chaos mutates cells, Gravity preserves clusters, DNA restores parts of each original pattern. Time spaces generations. Groove adds swing by delaying offbeats. Beast adds instability and drive.</p><p><strong>Drums</strong> · Tap a pad to edit and hear one side. Mute and Solo act on the blended drum. Click a kit name to cycle sounds. Drag knobs vertically, hold Shift for precision or double-click to reset. Click any pedal name for the XY pad.</p><p><strong>Scenes</strong> · Store then a letter saves both decks, the blend and effects. The eight slots also respond to keys 1–8. MIDI ↓ exports the selected drum hits, combining matching notes.</p><p><strong>Demo</strong> offers three eight-bar recordings made with PXL LIFE alone. Stop to return to your patch. Try Pixel Riot, then choose Pixel Cat from either pattern menu to play the drawing yourself.</p><p>Space · play / pause &nbsp; Z · zoom &nbsp; F · hold A &nbsp; Shift F · hold B &nbsp; ⌘ Z · undo</p><small>BLOOD · '+(nativeMode?'Native':'WebAssembly')+' · 0.4.0</small><br>')
  option('Credits & licenses',()=>{modal('Licenses','<pre></pre>');body.querySelector('pre').textContent=$('#notices').textContent})
 }
 function paintTempo(){
@@ -3215,11 +3215,14 @@ function drawPixels(ctx,j,x,y,type,beat,t,dt,i,e,edgeBeats=.66,punch=null){
   ctx.restore()
 }
 
-// Only the rendered master signal can trigger a cameo. The clock sets its length.
-function pixelDetector(panic=false){
- let floor=0,last=0,peak=0,until=0,active=null,quiet=0,count=0,previous=''
+// Learn the groove before accepting an event. Ordinary attacks animate an
+// existing sprite, but never start one on their own.
+function pixelDetector(panic=false,rest=0){
+ let floor=0,last=0,peak=0,until=Math.max(8,rest),active=null,quiet=0,count=0,previous=''
+ const attacks=[]
+ let lastSound=-Infinity,established=false
  const bass=['cat','heart','fish','love'], treble=['alien','note','love','sleep']
- return function sample(now,beat,waves,scale){
+ return function sample(now,beat,waves,scale,cleared=false){
   let sum=0,edge=0,n=0
   for(const w of waves){
    let prev=w[0]
@@ -3236,16 +3239,34 @@ function pixelDetector(panic=false){
   peak=Math.max(peak*.976,rms)
   floor+=(rms-floor)*.085
   last=rms
-  if(rms>.001)quiet=now
-  if(active&&(beat-active.start>=active.length||now-quiet>170))active=null
+  const audible=rms>.003
   const hit=onset&&force>(panic ? .19:.27)
-  if(!active&&beat>=until&&hit){
+  const comeback=hit&&force>.65&&established&&beat-lastSound>=2
+  if(rms>.001){
+   if(beat-lastSound>=2)established=false
+   lastSound=beat;quiet=now
+  }
+  if(active&&(beat-active.start>=active.length||now-quiet>170))active=null
+
+  // Count distinct attacks, not successive samples of a single drum.
+  // Four in a beat only count as a fill if the preceding groove was sparser.
+  let fill=false
+  if(hit&&(!attacks.length||beat-attacks.at(-1)>=.16)){
+   while(attacks.length&&beat-attacks[0]>9)attacks.shift()
+   attacks.push(beat)
+   const recent=attacks.filter(t=>beat-t<1).length
+   const prior=attacks.length-recent
+   const familiar=attacks.some((t,i)=>i>=3&&i<prior&&t-attacks[i-3]<1)
+   fill=recent>=4&&!familiar&&force>.45&&prior>=4&&recent>1.8*prior/8
+   if(attacks.length>=4&&beat-attacks.at(-4)<=4)established=true
+  }
+  if(!active&&beat>=until&&(fill||comeback||(cleared&&audible))){
    const palette=bright?treble:bass
    let type=count===0?'cat':palette[count%palette.length]
    if(type===previous)type=palette[(count+1)%palette.length]
    previous=type;count++
    active={type,start:beat,length:force>.85?2:1.5,cut:beat,impact:now}
-   until=beat+(panic?(force>.85?3:4):(force>.85?7:9))
+   until=beat+(panic?32:48)
   }else if(active&&panic&&hit){
    // Cut to the answering sprite on a new attack, never on a free-running timer.
    if(beat-active.cut>=.58&&now-active.impact>=185&&active.start+active.length-beat>.38){
@@ -3255,7 +3276,7 @@ function pixelDetector(panic=false){
    active.impact=now
   }
   if(!active)return null
-  return {...active,energy:clamp(force),age:beat-active.start,punch:panic?Math.exp(-(now-active.impact)/95):0}
+  return {...active,until,energy:clamp(force),age:beat-active.start,punch:panic?Math.exp(-(now-active.impact)/95):0}
  }
 }
 function makePixelGlitch(menu,fields){
@@ -3274,7 +3295,7 @@ function makePixelGlitch(menu,fields){
   button.setAttribute('role','menuitemradio')
   button.setAttribute('aria-label','Pixel Glitch '+value)
   button.textContent=value.toUpperCase()
-  button.title=['No pixel art','Occasional pixel art on accents','Fast, music-reactive sprite bursts'][i]
+  button.title=['No pixel art','Rare reactions · at least 12 bars apart','Fast reactions · at least 8 bars apart'][i]
   button.onclick=()=>{
    speed=value;update();reset()
    try{store.setItem(key,speed)}catch{}
@@ -3297,14 +3318,17 @@ function makePixelGlitch(menu,fields){
   c.after(layer)
   return layer.getContext('2d')
  })
- let detector=null,step=-1,total=0,changed=0,blocked=0,visible=false
+ let detector=null,step=-1,total=0,changed=0,blocked=0,visible=false,rest=0
  const drawing=new Set()
  function hide(){
   if(visible)for(const g of layers)g.canvas.hidden=true
   visible=false
  }
  function reset(){
-  hide();detector=null;step=-1;total=0
+  hide()
+  // Switching decks, pausing and drawing must not bypass the cooldown.
+  rest=Math.max(0,rest-total/4)
+  detector=null;step=-1;total=0
  }
  for(const c of [...grids.map(g=>g.canvas),...fields]){
   c.addEventListener('pointerdown',e=>{
@@ -3319,17 +3343,18 @@ function makePixelGlitch(menu,fields){
  }
  window.addEventListener('blur',()=>{drawing.clear();reset()})
  document.addEventListener('visibilitychange',reset)
- function frame(now,index,bpm,waves,scale,surface){
+ function frame(now,index,bpm,waves,scale,surface,cleared=false){
   if(speed==='off'||drawing.size||now<blocked||document.hidden||panel.open||p.volume===0)return reset()
   const panic=speed==='panic'
-  if(!detector)detector=pixelDetector(panic)
+  if(!detector)detector=pixelDetector(panic,rest)
   if(index!==step){
    if(step>=0)total+=(16+index-step)%16
    step=index;changed=now
   }
   const beat=(total+clamp((now-changed)*bpm/15000))/4
-  const cue=detector(now,beat,waves,scale)
+  const cue=detector(now,beat,waves,scale,cleared)
   if(!cue)return hide()
+  rest=cue.until
   for(let j=0;j<2;j++){
    const ctx=surface||layers[j]
    if(!surface){
@@ -4492,7 +4517,9 @@ function drawGame(now){
  })
  surface.paint(states,{...hitFrame,s:hitFrame.s%16},q,gl,elapsed)
  if(playing&&mode!=='clash'&&(!nativeMode||running&&now-lastTime<stepMs+150)){
-  glitch.frame(now,shownStep%16,live.bpm,live.wave,125,surface.canvas.getContext('2d'))
+  // Let the line-clear animation finish before the cats celebrate.
+  const cleared=mode==='watch'&&jamTime>0&&now-jamTime>=125&&now-jamTime<325
+  glitch.frame(now,shownStep%16,live.bpm,live.wave,125,surface.canvas.getContext('2d'),cleared)
  }else glitch.reset()
  renderFields(states,elapsed)
  for(const [j,g] of scopes.entries())g.drawImage(surface.canvas,j?1217:391,30,312,91,0,0,296,106)
